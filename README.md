@@ -45,9 +45,9 @@ We model memory as a **communication channel**. A transmitter writes events into
 $Z$ of that state is handed to a receiver, and the receiver produces an answer $\hat U$. At fixed parameters, data
 processing along $U \to M_t \to Z \to \hat U$ gives
 
-$$
+```math
 I(U;\hat U)\;\le\;I(U;Z)\;\le\;I(U;M_t).
-$$
+```
 
 We measure all three links on the same trained systems, using information measures, controlled interventions and
 $z$-domain analysis. They give different answers.
@@ -109,15 +109,15 @@ is nested in the state as relations among events.
 
 For a leaky memory with pole $\alpha$ over a long session, the evidence about a sign rotating at frequency $\Omega$ is
 
-$$
+```math
 n_{\mathrm{eff}}(\Omega)\;=\;\operatorname{Re}\frac{1+\alpha e^{-i\Omega}}{1-\alpha e^{-i\Omega}}\;=\;1+2\,\delta(\Omega),
-$$
+```
 
 which is one round for the newest write plus twice the group delay $\delta$ (Prop. 8). The imaginary part depends only on
 earlier writes, so it exists only because the response is causal.
 
 - **A conserved budget.** For any weights on $j$ rounds, the evidence summed over the $j$ harmonics equals $j$ (Prop. 7). All of it lands on a constant sign *only* under equal weights, and equal weights erase order.
-- **Collisions are polynomial roots.** Two histories reach the same state exactly when the pole is a root of their difference polynomial, whose coefficients lie in $\{-1,0,1\}$ (Prop. 10). A unit-circle pole off every collision root separates all histories. At $e^{i75^\circ}$, **8.00 bits** survive eight blanks at noise 0.1, against **4.56** for the best pair of RC poles, but that pole carries only 0.38 rounds of evidence where summation carries 7.00.
+- **Collisions are polynomial roots.** Two histories reach the same state exactly when the pole is a root of their difference polynomial, whose coefficients lie in $\lbrace -1,0,1\rbrace$ (Prop. 10). A unit-circle pole off every collision root separates all histories. At $e^{i75^\circ}$, **8.00 bits** survive eight blanks at noise 0.1, against **4.56** for the best pair of RC poles, but that pole carries only 0.38 rounds of evidence where summation carries 7.00.
 - **Reduced circuits lose bits in the write, not the discharge.** For GRU and LSTM, single-pole and FIR models forecast **2.83** and **3.33** of the observed **7.71** and **7.50** bits. Carried from the true post-write state, the linear discharge keeps 7.89 and 7.81 bits, and a state-dependent write forecasts **6.87** and **7.17**.
 
 <p align="center">
