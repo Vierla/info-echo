@@ -110,7 +110,7 @@ is nested in the state as relations among events.
 For a leaky memory with pole $\alpha$ over a long session, the evidence about a sign rotating at frequency $\Omega$ is
 
 ```math
-n_{\mathrm{eff}}(\Omega)\;=\;\operatorname{Re}\frac{1+\alpha e^{-i\Omega}}{1-\alpha e^{-i\Omega}}\;=\;1+2\,\delta(\Omega),
+n_{\mathrm{eff}}(\Omega)\;=\;\mathrm{Re}\,\frac{1+\alpha e^{-i\Omega}}{1-\alpha e^{-i\Omega}}\;=\;1+2\,\delta(\Omega),
 ```
 
 which is one round for the newest write plus twice the group delay $\delta$ (Prop. 8). The imaginary part depends only on
