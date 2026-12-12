@@ -1,0 +1,2 @@
+# Preserve the exact bytes used in the integrity manifest on all platforms.
+reproducibility/** -text

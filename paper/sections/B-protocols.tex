@@ -1,0 +1,126 @@
+\section{Distillation protocols, controls and analysis plan}\label{app:protocols}
+
+\paragraph{Preparation.}
+For each of the four architectures, the teacher and initial receiver train on separate streams for $2{,}000$ Adam updates (learning rate $0.001$, batch size $128$). Batches alternate between zero and four blanks. Two independent fair draws per episode select clean or noisy writes ($\epsilon=0.1$ for noisy writes) and true or random prefixes. A random prefix replaces each token independently with a uniform symbol. Training predicts the clean symbols. The JEPA-style GRU adds $0.25$ times the squared distance between normalised predicted and target representations. After each update the target parameters move $1\%$ of the way towards the online parameters.
+
+\paragraph{Episode and students.}
+Each event has $16$ fields: four address indicators, two bipolar payload fields, three event flags, four previous-answer indicators and three reserved zeros. A fixed $32\times16$ map has orthonormal columns. The thirteen readings comprise the initial state, four writes, four blanks and four queries. Only the immediately preceding answer enters the current query. The four-architecture study uses an adaptation bank of $8{,}192$ tables and orders per seed. It draws minibatch indices and independent flips for $1{,}000$ updates and saves checkpoints every $50$ updates.
+
+\begin{table*}[t]
+\centering\small
+\caption{\textbf{Distilled students.} Parameter counts cover the encoder and native head. Accuracy: six-seed mean per-tag accuracy of the prepared receiver on fresh noisy episodes (Bayes ceiling $81\%$, chance $25\%$).}
+\label{tab:students}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Student & Parameters & Prepared accuracy & Representation read as ``state''\\
+\midrule
+GRU, 32 units & 6{,}468 & $80.8\%$ & hidden state\\
+JEPA-style GRU, 16 units & 2{,}468 & $64.8\%$ & hidden state\\
+One-block attention, width 16 & 3{,}012 & $80.9\%$ & last token; cache read separately\\
+Vanilla RNN, 16 units & 868 & $41.6\%$ & hidden state\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{The ten GRU arms.}
+\Cref{tab:conditions} lists the fresh-content arms of the GRU study. All ten were replayed from frozen checkpoints and agree with the stored values to within $0.00025$ bits. The four intact arms are indistinguishable in greedy accuracy; the self-teacher gives a slightly lower loss than the independent teacher ($1.002$ against $1.009$ bits per tag), and replayed and on-policy prefixes differ by $-0.0003$ bits per tag ($[-0.0006,0.0001]$). Intact teaching moved mean confidence from $0.874$ to $0.712$ while greedy accuracy stayed near the optimum. In students of an intact teacher, resetting the student's own state just before the first query raises its loss by $1.42$ bits per tag.
+
+\begin{table*}[t]
+\centering\small
+\caption{\textbf{The ten fresh-content arms of the GRU study} after $1{,}000$ updates (means over six seeds): greedy accuracy per tag and for the whole table, mean confidence of the top answer, true-prefix loss (bits per tag), and the frequency of a whole table sampled at temperature one. ``Self'' is a frozen copy of the student's initial weights reading the clean writes.}
+\label{tab:conditions}
+\begin{tabular}{@{}lll rrrrr@{}}
+\toprule
+Memory & Teacher & Prefixes & Per tag (\%) & Table (\%) & Confidence & Loss & Sampled (\%)\\
+\midrule
+\csname @@input\endcsname tables/table-conditions.tex 
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Controls.}
+\Cref{tab:controls} varies one factor at a time. Rescaling the recording to the student's own final scale instead of the prepared one changes the cleared GRU's reading by at most $0.07$ bits. Masking one written bit removes exactly its $0.53$ bits, and the recorded states are identical under flips of the masked bit. For the fixed order $1,2,3,4$, we enumerate all sampled answer paths. Sampled answers carry less information here than greedy ones do. Under cleared forward KL the GRU's sampled answer sequence carries $0.002$ bits against $0.20$ for greedy answers.
+
+\begin{table*}[t]
+\centering\footnotesize
+\caption{\textbf{Controls, one factor at a time.} Bits about the table, seed means. Recording noise: cleared teacher, forward KL, state after the fourth blank, at $\eta=0.05$, $0.1$ and $0.2$ times the prepared network's uncentred scale, the student's own final scale, or the round-referenced amplitude. Reference networks are read after the fourth write (W4) and the fourth blank (B4). Sampled answers use order $1,2,3,4$.}
+\label{tab:controls}
+\setlength{\tabcolsep}{2.6pt}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}l *{4}{S[table-format=1.3]S[table-format=1.3]S[table-format=1.3]@{\hspace{8pt}}}@{\hspace{-8pt}}}
+\toprule
+& \multicolumn{3}{c}{GRU} & \multicolumn{3}{c}{JEPA-style GRU} & \multicolumn{3}{c}{Attention} & \multicolumn{3}{c}{RNN}\\
+\cmidrule(lr{8pt}){2-4}\cmidrule(lr{8pt}){5-7}\cmidrule(lr{8pt}){8-10}\cmidrule(l){11-13}
+\rowcolor{tabband}\itshape Recording noise $\eta$ & {\itshape 0.05} & {\itshape 0.1} & {\itshape 0.2} & {\itshape 0.05} & {\itshape 0.1} & {\itshape 0.2} & {\itshape 0.05} & {\itshape 0.1} & {\itshape 0.2} & {\itshape 0.05} & {\itshape 0.1} & {\itshape 0.2}\\
+\quad prepared scale & 4.25 & 4.17 & 3.54 & 3.97 & 3.03 & 1.83 & 2.38 & 1.69 & 1.11 & 0.90 & 0.41 & 0.14\\
+\quad student's own final scale & 4.25 & 4.17 & 3.61 & 3.98 & 3.03 & 1.82 & 2.42 & 1.73 & 1.15 & 0.73 & 0.32 & 0.11\\
+\quad round-referenced & 4.14 & 3.41 & 1.99 & 3.58 & 2.37 & 1.27 & 1.39 & 0.87 & 0.49 & 0.43 & 0.15 & 0.04\\
+\rowcolor{tabband}\itshape Reference networks & {\itshape W4} & {\itshape B4} & & {\itshape W4} & {\itshape B4} & & {\itshape W4} & {\itshape B4} & & {\itshape W4} & {\itshape B4} & \\
+\quad untrained & 2.69 & 0.26 & & 2.42 & 0.23 & & 1.91 & 0.58 & & 3.92 & 0.73 & \\
+\quad prepared, before distillation & 4.25 & 4.25 & & 4.24 & 4.23 & & 1.75 & 3.43 & & 4.24 & 2.58 & \\
+\quad first address, high bit masked & 3.72 & & & 3.72 & & & 1.58 & & & 3.71 & & \\
+\rowcolor{tabband}\itshape Answers, forward KL & {\itshape greedy} & {\itshape sampled} & & {\itshape greedy} & {\itshape sampled} & & {\itshape greedy} & {\itshape sampled} & & {\itshape greedy} & {\itshape sampled} & \\
+\quad cleared teacher & 0.20 & 0.002 & & 0.16 & 0.003 & & 0.06 & 0.000 & & 0.04 & 0.000 & \\
+\quad intact teacher & 4.25 & 1.78 & & 3.51 & 0.92 & & 4.25 & 2.05 & & 1.86 & 0.44 & \\
+\quad cleared teacher's own answers & 0.00 & & & 0.00 & & & 0.00 & & & 0.00 & & \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table*}
+
+\paragraph{Recording scale.}
+For the distilled students, the round-referenced amplitude squared is the prepared state's mean squared distance from its order-specific mean after one write, divided by two payload bits. The centred scale instead uses the current network's coordinate RMS about its order-specific mean at the read. After $32$ blanks the cleared GRU group reads $3.91$ bits centred and $1.44$ uncentred (\cref{tab:snr}). The difference grows with delay as the table-dependent variation contracts.
+
+\begin{table*}[t]
+\centering\small
+\caption{\textbf{The effect of waiting depends on the recording scale.} Recorded bits about the clean table after the indicated number of blank events, $\eta=0.1$. Six GRU seed means in the ten-arm study, pooling teacher identity and prefix protocol within the intact and cleared groups. The donor uses another episode's writes. At each delay we recompute the RMS from each evaluated network, using the full state for the uncentred scale and deviations from the order-specific mean for the centred scale. The weights stay fixed.}
+\label{tab:snr}
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+Teacher & Scale & 0 & 1 & 2 & 4 & 8 & 16 & 32\\
+\midrule
+\csname @@input\endcsname tables/delay.tex
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Per-seed endpoints.}
+\Cref{tab:perseed} gives the original endpoint readings. The main uncentred estimate uses $256$ independent received-table and Gaussian draws per order (largest standard error $0.01153$ bits). The checkpoint series uses $48$ draws at the endpoints and $12$ between them, with standard errors up to $0.0605$ bits overall and $0.0275$ at update $1{,}000$. The original paired calculation in \cref{tab:main} uses $128$ draws per order for both the joint read and the answer-class entropy. The printed Ans.\ column separately enumerates all classes. These sampling designs explain small differences between tables.
+
+\paragraph{Balanced replay.}
+For \cref{tab:lookback} we visit every combination of $24$ orders and $256$ received tables. We compute the greedy answer distribution exactly and repeat the state and paired reads with four independent Gaussian noise arrays ($24{,}576$ recordings per network). We use the sample standard deviation of the four conditional estimates divided by two as a numerical standard error. It ranges from $0.00007$ to $0.00448$ bits across the cleared runs. This measures integration error, separately from the six-seed intervals. Cache plus answers retains the original $128$-draw protocol, with noise equal to $0.1$ times the prepared cache RMS multiplied by $\sqrt{256/16}$.
+
+\paragraph{Uncertainty.}
+Intervals for means use Student's $t$ statistic across independent seed summaries. The archived summary files retain unconstrained limits, including impossible negative values and upper limits beyond the input budget. We supply a separate summary intersecting these intervals with the feasible range for absolute information. Signed contrasts remain unconstrained. No simultaneous coverage is implied.
+
+\begin{table*}[t]
+\centering\scriptsize
+\caption{\textbf{State (\emph{St.}) and answer (\emph{Ans.}) bits for each seed} at update $1{,}000$ (state after the fourth blank, $\eta=0.1$; answers exact). Intact-teacher rows shaded.}
+\label{tab:perseed}
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lll *{6}{S[table-format=1.2]S[table-format=1.2]@{\hspace{6pt}}}@{\hspace{-6pt}}}
+\toprule
+& & & \multicolumn{2}{c}{seed 0} & \multicolumn{2}{c}{seed 1} & \multicolumn{2}{c}{seed 2} & \multicolumn{2}{c}{seed 3} & \multicolumn{2}{c}{seed 4} & \multicolumn{2}{c}{seed 5}\\
+\cmidrule(lr{6pt}){4-5}\cmidrule(lr{6pt}){6-7}\cmidrule(lr{6pt}){8-9}\cmidrule(lr{6pt}){10-11}\cmidrule(lr{6pt}){12-13}\cmidrule(l){14-15}
+Arch. & Objective & Teacher & {St.} & {Ans.} & {St.} & {Ans.} & {St.} & {Ans.} & {St.} & {Ans.} & {St.} & {Ans.} & {St.} & {Ans.}\\
+\midrule
+\csname @@input\endcsname tables/table-perseed.tex 
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[tbp]
+\centering
+\fitfig{figures/fig-allbits}
+\caption{\textbf{Every written bit through the episode.} Rows give the two bits at each address; columns give recordings before and after writes, blanks and queries, and the separate \textbf{Ans} column uses the complete greedy answer sequence. In the GRU the first bit contributes $0.531$ bits after its write, $0.514$ after four blanks and $0.004$ in the answers. Fixed write order, cleared forward KL, update $1{,}000$; six-seed means.}
+\label{fig:allbits}
+\end{figure*}
+
+\paragraph{Kernel-test budgets.}
+For the first-written high bit, MMD, ridge Pearson and JS-kernel MMD use $48$ records per bit value and $511$ permutations. DrMMD and KALE use $32$ joint and $32$ product pairs with $99$ permutations and regularisation $0.05$. We combine six seed $p$-values by Fisher's method, then apply Holm's correction across $13$ steps for each test and condition. The separate all-bit screen uses $96$ episodes and $255$ permutations per cell, correcting over $104$ bit--step pairs per architecture.
+
+\paragraph{Endpoint repeat.}
+At update $1{,}000$ we retest the first-written high bit with $256$ observations and $999$ permutations for the conditional tests and $128$ pairs per group and $199$ permutations for DrMMD and KALE. After combining seeds we apply Holm's correction across $80$ comparisons (four architectures, two teacher conditions, two reads and five tests under forward KL). At the fourth blank under cleared teaching, three tests initially rejected independence at $5\%$ for the GRU, JEPA-style GRU and attention encoder alike. In the repeat DrMMD and KALE also rejected, bringing each count to five. For the RNN the count rose from zero to one (JS-kernel MMD). Both the sample budgets and the correction family changed.
+
+\paragraph{Analysis plan.}
+The run tests four questions: (H1)~a positive state-minus-answer gap under cleared teaching for every output objective; (H2)~a cleared forward-KL state above the untrained state; (H3)~weak rank correlation of DrMMD and KALE with state information; (H4)~an effect of the objective on what is expressed. H1 holds in all $96$ runs at the endpoint (some individual RNN gaps cross zero at intermediate checkpoints). H2 holds for the GRU, the JEPA-style GRU and the attention last token, but not for the RNN, whose point estimate is lower and whose interval includes zero. For H3, DrMMD and KALE reach at most $0.34$ under the original sample budgets. H4 holds in part: reverse KL lowers the answer bits and the sampled-token objective raises them. The JEPA-style GRU, the attention encoder and the RNN were added after the GRU study was planned, checkpoints were saved every $50$ updates rather than every update, and no pilot or power run preceded the study. The lookback, per-address, ratio and calibration analyses and the higher-budget kernel repeat were specified after the run and use only its saved weights.

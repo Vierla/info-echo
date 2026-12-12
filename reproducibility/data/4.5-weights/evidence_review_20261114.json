@@ -1,0 +1,161 @@
+{
+  "date": "2026-11-14",
+  "kind": "descriptive reanalysis of existing result rows; no new training or evaluation",
+  "interval": "paired seed-level t interval, df=9; unadjusted",
+  "stable": {
+    "OUT": {
+      "n_seeds": 10,
+      "mean": 0.3797547250986099,
+      "se": 0.00121092766955697,
+      "ci95": [
+        0.37701541639736036,
+        0.38249403379985947
+      ]
+    },
+    "OFF_OUT": {
+      "n_seeds": 10,
+      "mean": 0.00018948981160065158,
+      "se": 0.00031191938698309175,
+      "ci95": [
+        -0.0005161208638609287,
+        0.0008951004870622317
+      ]
+    },
+    "NONE": {
+      "n_seeds": 10,
+      "mean": 0.0,
+      "se": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "stable_OUT_minus_OFF_OUT": {
+    "n_seeds": 10,
+    "mean": 0.37956523528700925,
+    "se": 0.0012402016753911302,
+    "ci95": [
+      0.37675970418377985,
+      0.38237076639023865
+    ]
+  },
+  "later": {
+    "conditions-run2/None": {
+      "NONE": {
+        "n_seeds": 10,
+        "mean": 0.77552490234375,
+        "se": 0.008965207353179558,
+        "ci95": [
+          0.7552441943142967,
+          0.7958056103732034
+        ]
+      },
+      "LATER": {
+        "n_seeds": 10,
+        "mean": 0.847637939453125,
+        "se": 0.0016671041570105148,
+        "ci95": [
+          0.8438666878433084,
+          0.8514091910629417
+        ]
+      },
+      "paired_gain": {
+        "n_seeds": 10,
+        "mean": 0.072113037109375,
+        "se": 0.008692439871486714,
+        "ci95": [
+          0.052449371992395945,
+          0.09177670222635406
+        ]
+      }
+    },
+    "conditions-slice-run3/slice": {
+      "NONE": {
+        "n_seeds": 10,
+        "mean": 0.75037841796875,
+        "se": 0.007191720082986012,
+        "ci95": [
+          0.734109616870595,
+          0.7666472190669051
+        ]
+      },
+      "LATER": {
+        "n_seeds": 10,
+        "mean": 0.847625732421875,
+        "se": 0.0016143834082587595,
+        "ci95": [
+          0.8439737434314722,
+          0.8512777214122778
+        ]
+      },
+      "paired_gain": {
+        "n_seeds": 10,
+        "mean": 0.097247314453125,
+        "se": 0.007018943011912813,
+        "ci95": [
+          0.0813693622438556,
+          0.11312526666239439
+        ]
+      }
+    },
+    "conditions-slice-run3/slice_with_outcome": {
+      "NONE": {
+        "n_seeds": 10,
+        "mean": 0.7895263671875,
+        "se": 0.006312740184969256,
+        "ci95": [
+          0.775245956761549,
+          0.8038067776134511
+        ]
+      },
+      "LATER": {
+        "n_seeds": 10,
+        "mean": 0.8368408203125,
+        "se": 0.0011291705522083278,
+        "ci95": [
+          0.8342864590598656,
+          0.8393951815651343
+        ]
+      },
+      "paired_gain": {
+        "n_seeds": 10,
+        "mean": 0.047314453125,
+        "se": 0.006038943367534623,
+        "ci95": [
+          0.03365341413074435,
+          0.06097549211925565
+        ]
+      }
+    }
+  },
+  "source_sha256": {
+    "recurrent-echo/04-conditions/results/conditions-run2/rows.jsonl": "8bad41928cfddf7270487d60a3253d161af162e8425f9c03466f21a31f30d2d1",
+    "recurrent-echo/04-conditions/results/conditions-slice-run3/rows.jsonl": "1d58e74f04773ecf3f3ae9ce37d158e213bab7ef170855d289bce63347110ebd",
+    "recurrent-echo/05-slice-everywhere/results/sliceall-run2/rows.jsonl": "4cb467744888806089129c8d476576772a5def0c76fd965365a8244627495d2a"
+  },
+  "slice_max_differences": {
+    "slice/NONE": {
+      "absolute_paired_mean_accuracy_difference": 0.002685546875,
+      "setting": [
+        16,
+        "linear",
+        1.0,
+        4,
+        "slice",
+        "FEAT"
+      ]
+    },
+    "with_outcome/FEAT": {
+      "absolute_paired_mean_accuracy_difference": 0.004144287109375,
+      "setting": [
+        8,
+        "linear",
+        0.7,
+        3,
+        "slice",
+        "FEAT"
+      ]
+    }
+  }
+}

@@ -1,0 +1,58 @@
+\section{Proofs and further exact results}\label{app:proofs}
+
+\paragraph{Proof of \cref{prop:identify}.}
+(i)~Given the public tags and the rounds before it, the recording depends on $X_i$ only through $Y_i$, so data processing gives $\I(X_i;Z\mid X_{<i})\le c_i$, and $\I(X_i;Z)\le\I(X_i;Z\mid X_{<i})$ for independent rounds, as in \cref{prop:buildup}(iii).
+(ii)~If the survivor set is $S$ and the measured total $I$ satisfies $0\le c(S)-I<\Delta/2$, any other allowed set $S'$ has $|c(S')-c(S)|\ge\Delta$, so $|c(S')-I|>\Delta/2>|c(S)-I|$ and $S$ is the unique nearest budget. Suffixes of a fixed order are nested and each longer suffix adds a positive $c_i$, so their totals differ by at least $\min_i c_i$. With $c_i\propto2^{i-1}$ each subset sum is a distinct binary number.
+(iii)~is \cref{prop:routes}(i)--(ii) with $c(S)$ in place of the full budget.
+(iv)~Each state is a function of the previous state and the current event, so equal states followed by equal events give equal states.
+(v)~The identity is the chain rule for mutual information, and a conditional mutual information is non-negative and vanishes exactly under conditional independence. The first term depends only on the joint law of $X$ and $A$, so it is the same for two memories whose answers have the same law given every history. \qed
+
+\paragraph{Proof of \cref{prop:count}.}
+Write $F_J$ for the rounds that reach a recording $Z$. By the chain rule and the independence of rounds, $\I(F;Z\mid\Pi)=\sum_i \I(F_i;Z\mid F_{<i},\Pi)$. Given $F_{<i}$ and $\Pi$, the recording depends on $F_i$ only through its received copy $G_i$, so each term is at most $\I(F_i;G_i)=c(\epsilon)$, and rounds that do not reach $Z$ contribute zero. Hence $I\le c(\epsilon)\,|J|$, and at least $\lceil I/c(\epsilon)\rceil$ rounds contribute. If $0\le k\,c(\epsilon)-I<c(\epsilon)/2$, then $k-\tfrac12<I/c(\epsilon)\le k$, so $\operatorname{round}(I/c(\epsilon))=k$. For $\epsilon=0.1$ and $k\le16$, $k\,c(\epsilon)\in[k,k+1)$. \qed
+
+\paragraph{Proof of \cref{prop:suffix}.}
+For a fixed order, the suffixes are nested, and each longer suffix adds a round of positive entropy, so suffix totals are strictly increasing in the suffix length and distinct suffixes have distinct totals. With entropies $1,2,3,4$ in write order the suffixes $\emptyset,\{4\},\{3,4\},\{2,3,4\},\{1,2,3,4\}$ total $0,4,7,9,10$. With periodic resets at public phase $P$, a reset after the last write outside $J$ makes the recording a function of $F_J$, the public events and independent noise, so $F\to F_J\to Z$ is a Markov chain and $\I(F;Z\mid\Pi,P)\le H(F_J\mid\Pi,P)$. \qed
+
+\paragraph{Proof of \cref{prop:routes}.}
+(i)~Given $\Pi$, the student's output on a fresh episode is $O=g(G,E,W)$, where $E$ are public events and $W$ the weights. If $W$ is independent of $(F,G,\Pi)$ and $E$ is fixed given $\Pi$, then $(E,W)$ is independent of $(F,G)$ given $\Pi$, and $O$ depends on $F$ only through $G$. So $F\to G\to O$ is a Markov chain given $\Pi$; data processing gives $\I(F;O\mid\Pi)\le\I(F;G\mid\Pi)\approx\ceil$ bits, and conditional independence gives $\I(F;O\mid G,\Pi)=0$.
+(ii)~is the contrapositive of (i).
+(iii)~The receiver's output $R$ is a function of $(r_k,M)$ and of weights independent of the session. Since $S_{<k}$ is independent of $r_k$, $\I(S_{<k};R)\le \I(S_{<k};r_k,M)=\I(S_{<k};M\mid r_k)$, which is zero if $M$ carries nothing about $S_{<k}$ beyond $r_k$. \qed
+
+\paragraph{Proof of \cref{prop:buildup}.}
+(i)~By induction $M_{t-1}$ is a function of $X_{1:t-1}$. Given $X_t=x$, $M_t=f_t(M_{t-1},x)$ is a function of $M_{t-1}$, so $X_{1:t-1}\to M_{t-1}\to M_t$ is a Markov chain conditionally on $X_t$; data processing applies for each $x$.
+(ii)~If the state is reset immediately before the last write $W$ and later events carry no payload, then given $\Pi$ the recording depends on the table only through $W$, so $\I(F;Z\mid\Pi)\le H(W\mid\Pi)=2$ bits.
+(iii)~By the chain rule $\I(F;Z\mid\Pi)=\sum_i\I(F_i;Z\mid F_{<i},\Pi)$. Since $F_i$ is independent of $F_{<i}$ given $\Pi$, $\I(F_i;Z\mid F_{<i},\Pi)=\I(F_i;Z,F_{<i}\mid\Pi)\ge\I(F_i;Z\mid\Pi)$. \qed
+
+\paragraph{Proof of \cref{prop:collide}.}
+(i)~Two sign histories $x,x'$ reach states $\sum_k\zeta^kx_k$ and $\sum_k\zeta^kx'_k$; half their difference is $\sum_k\zeta^k(x_k-x'_k)/2$ with coefficients in $\{-1,0,1\}$, not all zero, and the states agree exactly when it vanishes. For degree at most three, the roots in $(0,1)$ solve $1=\alpha+\alpha^2+\alpha^3$, $1=\alpha+\alpha^2$, $1=\alpha+\alpha^3$ and $1=\alpha^2+\alpha^3$, giving $0.5437$, $0.6180$, $0.6823$ and $0.7549$; enumerating all such polynomials of degree at most three shows that no other root lies in $(0,1)$, and $\zeta=1$ is the remaining root in $(0,1]$. At these four retentions the noiseless information of two payload coordinates falls to $7.75$, $7$, $7.5$ and $7.5$ bits.
+(ii)~Let $j_0$ be the smallest age where two histories differ. After division by $2\zeta^{j_0}$ the leading term has modulus one and the tail is bounded by $\sum_{j=1}^{n-1-j_0}\zeta^j<\zeta/(1-\zeta)\le1$ for $0<\zeta\le\tfrac12$.
+(iii)~With equal weights each payload coordinate is a sum of four independent fair signs and takes five values with probabilities $\binom4c2^{-4}$; the two coordinates are independent, so the payload part of the state has entropy $2H(\mathrm{Bin}(4,\tfrac12))=2\times2.0306=4.0613$ bits, and data processing bounds every recording by it. Knowing one write leaves three free signs per coordinate, so each write carries $2[H(\mathrm{Bin}(4,\tfrac12))-H(\mathrm{Bin}(3,\tfrac12))]=0.4387$ bits, and the four writes sum to $1.755$. \qed
+
+\paragraph{Proof of \cref{prop:snapshot}.}
+The current observation projected on $u$ and the previous writer state projected on $Pu$ are two conditionally independent Gaussian measurements of $y$, with squared signal-to-noise ratios $a^2$ and $a^2S_j^2/Q_j$, where $a=\gamma/\sigma$, $S_j=\sum_{k<j}\alpha^k$ and $Q_j=\sum_{k<j}\alpha^{2k}$. The remaining coordinates depend only on independent facts and noise, so these projections are sufficient for $y$; their log-likelihood ratios add, giving Bayes accuracy $\Phi(a\sqrt{1+S_j^2/Q_j})$. Summing the geometric series gives \cref{eq:neff}. Any output computed from the snapshot is a function of it and adds nothing. \qed
+
+\begin{proposition}[Discharge on blank events]\label{prop:discharge}
+Let $M_t=A(X_t)M_{t-1}+b(X_t)$ with $A$ and $b$ depending only on the current event, and let every blank supply the same input $x_b$. Over consecutive blanks the states of any two histories satisfy $M_{t+n}-M'_{t+n}=A(x_b)^n(M_t-M'_t)$. For a selective state-space memory $A(x_b)$ is diagonal with entries in $(0,1)$; for Hebbian memory $A=I$; and for a delta rule with decay $\Lambda=\mathrm{diag}(\alpha)$, $0<\alpha_i<1$, unit key $k$ and $0\le\beta<1$, the matrix $(I-\beta kk^\top)\Lambda$ is similar to a symmetric matrix, so its poles are real and lie in $[(1-\beta)\min_i\alpha_i,\max_i\alpha_i]$.
+\end{proposition}
+\begin{proof}
+Subtracting the two recursions at a blank cancels $b(x_b)$, and iterating gives $A(x_b)^n$. For the delta rule, $(I-\beta kk^\top)\Lambda=\Lambda^{-1/2}S\Lambda^{1/2}$ with $S=\Lambda^{1/2}(I-\beta kk^\top)\Lambda^{1/2}$ symmetric; since $(1-\beta)I\preceq I-\beta kk^\top\preceq I$, we have $(1-\beta)\Lambda\preceq S\preceq\Lambda$, which bounds the Rayleigh quotient.
+\end{proof}
+
+\begin{proposition}[Evidence for a rotating signal]\label{prop:evidence}
+Consider a planar Gaussian signal with mean $\gamma y(\cos(t\Omega),\sin(t\Omega))$ and independent isotropic noise of variance $\sigma^2$ per coordinate. Sum $j$ observations with real weights $w_0,\dots,w_{j-1}$, not all zero, indexed by age. \textup{(i)}~The state's evidence is $n_{\mathrm{eff}}(\Omega)=|\sum_kw_ke^{-i\Omega k}|^2/\sum_k|w_k|^2$ observations, and $\sum_{m=0}^{j-1}n_{\mathrm{eff}}(2\pi m/j)=j$. \textup{(ii)}~At $\Omega=0$, $n_{\mathrm{eff}}\le j$, with equality exactly for equal weights, which make the state independent of the order of its events. \textup{(iii)}~For geometric weights with $0\le\alpha<1$ in the infinite-history limit, $n_{\mathrm{eff}}(\Omega)=\mathrm{Re}\,\frac{1+\alpha e^{-i\Omega}}{1-\alpha e^{-i\Omega}}=1+2\delta(\Omega)$, with $\delta$ the group delay; at $\Omega=0$ and $\alpha=0.7$ this is $5.67$.
+\end{proposition}
+\begin{proof}
+(i)~The signal is $\gamma y\,\hat w(\Omega)$ with $\hat w(\Omega)=\sum_kw_ke^{-i\Omega k}$, and the noise is isotropic with variance $\sigma^2\sum_k|w_k|^2$; the matched filter's squared signal-to-noise ratio is $a^2|\hat w|^2/\sum_k|w_k|^2$, and Parseval's identity gives the sum. (ii)~Cauchy--Schwarz. (iii)~With $w_k=\alpha^k$, $n_{\mathrm{eff}}=(1-\alpha^2)|1-\alpha e^{-i\Omega}|^{-2}=\mathrm{Re}\,\frac{1+\alpha e^{-i\Omega}}{1-\alpha e^{-i\Omega}}$, and the group delay of $T=1/(1-\alpha e^{-i\Omega})$ is $\mathrm{Re}\,\frac{\alpha e^{-i\Omega}}{1-\alpha e^{-i\Omega}}$.
+\end{proof}
+Equal weights collect the most evidence about a repeated sign exactly because they make the state a symmetric function of its events: the same property that maximises evidence erases order (\cref{prop:collide}(iii)).
+
+\begin{proposition}[Information available to an optimal student]\label{prop:chance}
+Let $H$ be the student's full history at query $j$, including a context $K_j$. Suppose the teacher's expected target distribution given $H$ is $g(K_j)$. The population forward-KL optimum over unrestricted predictors of $H$ equals $g(K_j)$ almost surely. For any decision $d$ based only on this distribution, (i) if $K_j$ is independent of the uniform four-way symbol $F_j$, accuracy is $1/4$, and (ii) in general $\I(F_j;d)\le\I(F_j;K_j)$. Both statements hold at fixed public order.
+\end{proposition}
+\begin{proof}
+Up to a constant, expected forward KL is cross-entropy against the conditional mean target. Its pointwise minimiser is $g(K_j)$. Hence $F_j\to K_j\to d$ is a Markov chain. Independence gives (i) and data processing gives (ii).
+\end{proof}
+A teacher cleared before every event sees only the query and, after the first query, the previous token. These form $K_j$. Sampling that token from a receiver with access to every write allows dependence on $F_j$. \Cref{sec:cleared} measures this dependence under replay. Neither conclusion bounds a finite student's deviations from the optimum or its behaviour under a different prefix law.
+
+\paragraph{Machine-checked statements.}
+Selected linear-memory identities are checked in Lean~4 with Mathlib: the closed form of \cref{eq:neff} for $0<\alpha<1$; the additivity of precision-weighted signal-to-noise ratios used in the proof of \cref{prop:snapshot} (not its Bayes optimality); the similarity of the delta-rule transition to a symmetric matrix and the containment of its spectrum in $[0,1]$ (not the sharper interval of \cref{prop:discharge}); and the delta-write relaxation identity. The other propositions are proved on paper only.

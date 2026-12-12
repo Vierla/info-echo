@@ -1,0 +1,73 @@
+\section{What a reader can recover}\label{sec:measure}
+
+\subsection{The carried state}
+
+Let $M_t$ be the state available after event $X_t$, updated by \cref{eq:update}. A recurrent network carries a fixed-size vector. A transformer that decodes one token at a time carries its key--value cache, which grows by appending the new token's keys and values: $M_t=[M_{t-1},\,\varphi(X_t,M_{t-1})]$, where $\varphi$ depends on the cache in every layer after the first. A \emph{blank} event carries no payload; it applies the update once more with a fixed input, so it feeds the state back into the memory without new content. A \emph{reset} replaces $M_{t-1}$ by the initial state $M_0$ before the update.
+
+Let $U$ be the quantity a reader is asked about, $Z$ a recording of the final state, and $\hat U$ an answer computed from $Z$. Because the past reaches the reader only through $M_t$,
+\begin{equation}\label{eq:dpi}
+\I(U;\hat U)\le \I(U;Z)\le \I(U;M_t)
+\end{equation}
+by the data-processing inequality~\citep{cover2006}. In the distillation experiments the recording and the model's own answer head read the same state in parallel: the recording is noisy and the answers come from the unperturbed state, so each is bounded by the information in the state, but the two are not ordered and their difference can take either sign. Pairing both reads on one episode lets us ask what the recording contributes beyond the answers. For answers $A$ and a recording $Z$,
+\begin{equation}\label{eq:pair}
+\I(U;Z,A)=\underbrace{\I(U;A)}_{\text{expressed}}+\underbrace{\I(U;Z\mid A)}_{\text{state adds}} .
+\end{equation}
+The first term measures what the answers express. The second measures what an observer who already knows the answers learns from the recording. It vanishes exactly when $U$ and $Z$ are conditionally independent given $A$. In the opening example, with a noiseless read, the two memories score $(0,1)$ and $(0,0)$. With a noisy read the first memory can score anywhere between these extremes.
+
+\paragraph{Accounting for the whole input.}
+Let $F$ be a clean table, $G$ the student's received table and $\Pi$ the public order. On a fresh episode both reads depend on $F$ only through $G$, given $\Pi$. Write $C=\I(F;G\mid\Pi)$. Applying the chain rule twice to $\I(F;G,A,Z\mid\Pi)$ gives
+\begin{equation*}
+\begin{aligned}
+C={}&\underbrace{\I(F;A\mid\Pi)}_{\text{expressed}}
++\underbrace{\I(F;Z\mid A,\Pi)}_{\text{recording adds}}\\
+&+\underbrace{\I(F;G\mid A,Z,\Pi)}_{\text{unresolved by the pair}} .
+\end{aligned}
+\end{equation*}
+All three terms are nonnegative. The last measures how much more the original input would tell an observer with both reads. It excludes the information lost before $G$ arrived. It includes distinctions hidden by recording noise, so it need not represent irreversible forgetting. The order of the first two terms reflects the question we ask. Reversing them asks what the answers add to a recording.
+
+\subsection{Three readers of one state}\label{sec:readers}
+
+We read a final state in three ways (\cref{fig:overview}A).
+\begin{itemize}
+\item \textbf{Noisy recording.} An outside observer records $Z_t=\mu_t+\sigma\xi$, where $\mu_t$ is the noiseless state (or a declared part of it, such as an attention encoder's last token or its cache) and $\xi\sim\mathcal N(0,I)$. The noise sets the resolution at which two histories count as different (\cref{sec:scale}). Without it, information about a finite source in a deterministic state is trivially maximal whenever histories map to distinct states; adding noise to make it meaningful follows the noisy-network framework of \citet{goldfeld2019}. The source design links this measurement to particular writes and access conditions.
+\item \textbf{Native answers.} The model answers the queries with its own trained head, greedily and from the unperturbed state.
+\item \textbf{Fresh receiver.} A separate network that never saw the episode receives the state together with the current observation, and readouts fitted on other sessions decode from its representation (\cref{sec:producer}).
+\end{itemize}
+We enumerate the tagged source for the first two readers. For the third, we compare a trained reader with a closed-form prediction on a Gaussian source.
+
+\subsection{Exact posteriors and numerical averages}\label{sec:enum}
+
+On the tagged source of \cref{sec:design} the table $F$ takes $256$ values, the write order $\Pi$ is public, and the learner receives a flipped copy $G$. At a fixed order the trained network's state is a deterministic function $\mu_t(G,\Pi)$, and we record
+\begin{equation}\label{eq:read}
+Z_t=\mu_t(G,\Pi)+\eta\,s\,\xi,\qquad \xi\sim\mathcal N(0,I),
+\end{equation}
+with noise multiplier $\eta$ ($0.1$ unless stated) and scale $s$ (\cref{sec:scale}). Enumerating the $256$ received tables gives the exact posterior over $F$ for every recording, and
+\begin{equation}\label{eq:joint}
+\I(F;Z_t\mid\Pi)=8-\mathbb E_{z,\pi}\,H(F\mid z,\pi),
+\end{equation}
+where we average over orders and recordings. At fixed order the $256$ received tables are equiprobable. For a recording $z$ we weight each $g$ by its Gaussian likelihood, normalise, then multiply by $P(F\mid G)$ to obtain the clean-table posterior. For a paired read $(z,a)$ we first zero the likelihoods of all $g$ whose greedy answers differ from $a$. For answers alone we sum the probabilities of each answer class directly. This last calculation requires no sampling.
+
+Explicitly, for a fixed order, let $a(g)$ be the greedy answer sequence and $L_g(z)$ the Gaussian density in \cref{eq:read}. The paired posterior is
+\[
+ P(f\mid z,a)=
+ \frac{\sum_{g:a(g)=a}L_g(z)P(f\mid g)}
+      {\sum_{g:a(g)=a}L_g(z)}.
+\]
+Dropping the answer constraint gives the state-only posterior. For each recording these posteriors are exact under the model. The noisy-state expectation uses Monte Carlo. Our main paired reanalysis visits every $g$ in every order and repeats the Gaussian draw four times. The original estimates also sampled $g$ within order. We report both to make numerical uncertainty visible (\cref{app:protocols}).
+
+For a single written bit $B$ with a uniform prior, the information in a recording equals the base-two Jensen--Shannon divergence between its two conditional laws~\citep{lin1991},
+\begin{equation}\label{eq:js}
+\I(B;Z_t\mid\Pi=\pi)=\JS_2(P_0,P_1),
+\end{equation}
+where $P_b=\mathrm{Law}(Z_t\mid B=b,\pi)$.
+If $Q_b$ is instead the law given the \emph{received} bit, then $P_1-P_0=(1-2\epsilon)(Q_1-Q_0)$ for flip probability $\epsilon$. A state can therefore separate the bit it received perfectly and still carry only $1-h_2(0.1)=0.531$ bits about the bit that was written. Two histories are indistinguishable to every reader of a recording exactly when they induce the same recording law; under common Gaussian noise this happens exactly when their record means coincide.
+
+\subsection{Recording scale}\label{sec:scale}
+
+Mutual information is unchanged by any offset that does not depend on the table, so what a recording keeps is set by the table-dependent spread of the state relative to the noise. For a payload bit carried with antipodal amplitude $A$, the per-bit signal-to-noise ratio is $A^2/\sigma^2$; a two-bit round keeps $1.99$ of its two bits at $10$\,dB, $1.82$ at $6$\,dB and $0.97$ at $0$\,dB. The noise scale is therefore part of the measurement, and we report three conventions.
+\begin{itemize}
+\item \textbf{Uncentred.} In the main study we fix $s$ at the root-mean-square (RMS) coordinate of the prepared receiver after four writes and four blanks, before distillation. Each architecture and seed has one reference, shared across its students and untrained control (\cref{tab:main,tab:lookback}). In the delay sweep and four additional families (\cref{tab:snr,tab:fourfamily}), we instead compute $s$ from the network being evaluated at the specified delay. Both conventions include the table-independent part of the state. Only the fixed reference keeps the noise amplitude constant across delays and adaptations.
+\item \textbf{Centred}: the table-independent mean is removed before computing $s$. Because it renormalises at the read, it divides out any uniform discharge.
+\item \textbf{Round-referenced}: $\sigma=\eta\,a_1$, where $a_1$ is the per-bit amplitude one freshly written round leaves in the state, so the reference signal-to-noise ratio at $\eta=0.1$ is $20$\,dB.
+\end{itemize}
+The scales answer different questions. A uniform contraction reduces information at fixed noise but cancels when noise scales with the contraction. \Cref{tab:main,tab:snr} compare the conventions where available.

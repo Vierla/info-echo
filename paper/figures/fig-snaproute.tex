@@ -1,0 +1,52 @@
+% The snapshot route: a late receiver handed one recorded state (panel A of the former two-route figure)
+% Even spacing: every f box and state circle sits 1.4 units from its neighbour; arrows run between
+% the outer edge of a box and the outermost ring, so no shape touches another. Rounds 3-5 are an
+% explicit, labelled gap.
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\small, >={Stealth[length=1.8mm]},
+  fb/.style={draw=#1!70!black, fill=#1!14, rounded corners=2pt, minimum width=9mm, minimum height=6.4mm, inner sep=1pt},
+  st/.style={circle, draw=cK!65, fill=white, minimum size=6.2mm, inner sep=0pt, font=\footnotesize},
+  hdr/.style={font=\normalsize\bfseries, anchor=west},
+  sbox/.style={draw=#1!70!black, rounded corners=2pt, line width=.5pt, fill=#1!12, align=center, inner sep=3pt}]
+% rings: radius 0.31 + 0.045 k for the k-th ancestor colour
+\def\ring#1#2{\edef\rlist{#2}\foreach \c [count=\k] in \rlist {\draw[\c, line width=.7pt] (#1) circle ({0.31+0.045*\k});}}
+\def\tile#1#2#3{\fill[#1!6, rounded corners=3pt] (#2) rectangle (#3);
+  \draw[#1!70!black, rounded corners=3pt, line width=.55pt] (#2) rectangle (#3);}
+% gap between a shape's edge and the arrow
+\def\g{0.08}
+% ---------------- header ----------------
+\node[hdr] at (0,4.35) {Gaussian snapshot at evaluation};
+\node[anchor=east] at (21.3,4.35) {receiver enters at round 8};
+% ---------------- channel ----------------
+\tile{cA}{0,1.5}{16.2,3.95}
+\node[anchor=north west, font=\small\bfseries] at (0.1,3.9) {CHANNEL \mdseries (writer $f_P$, fixed weights): $r_{1:7}\to Z_8$, given $r_8$};
+% round i: f box at x, state circle at x+1.4; outer ring radius R
+\foreach \i/\x/\c/\R in {1/0.8/cA/0.355, 2/3.6/cGreen/0.40, 6/8.2/cE/0.49, 7/11.0/cN/0.535} {
+  \node[fb=cA] (f\i) at (\x,2.3) {$f_P$};
+  \node[text=\c] (r\i) at (\x,3.3) {$r_{\i}$}; \draw[->,\c] (r\i) -- (f\i.north);
+  \node[st] (m\i) at (\x+1.4,2.3) {$M^P_{\i}$};
+  \draw[->] ([xshift=\g cm]f\i.east) -- ($(m\i)+(-\R-\g,0)$);
+  \coordinate (o\i) at ($(m\i)+(\R+\g,0)$);}
+\ring{m1}{cA}\ring{m2}{cA,cGreen}\ring{m6}{cA,cGreen,cG,cE}\ring{m7}{cA,cGreen,cG,cE,cN}
+\draw[->] (o1) -- ([xshift=-\g cm]f2.west);
+\draw[->] (o6) -- ([xshift=-\g cm]f7.west);
+% skipped rounds 3-5: a labelled interval, not drawn
+\node[font=\Large, text=cK!70] (gap) at (6.6,2.3) {$\cdots$};
+\draw[->] (o2) -- ([xshift=-\g cm]gap.west);
+\draw[->] ([xshift=\g cm]gap.east) -- ([xshift=-\g cm]f6.west);
+\draw[decorate, decoration={brace, amplitude=4pt}, cK!70] (5.85,2.85) -- (7.35,2.85);
+\node[text=cK!80] at (6.6,3.3) {rounds 3--5};
+% concatenate
+\node[sbox=cA, minimum width=2.4cm, anchor=west] (cc) at (13.5,2.3) {Concatenate\\[-1pt] $Z_8=[r_8,M^P_7]$};
+\draw[->] (o7) -- ([xshift=-\g cm]cc.west);
+\node[text=cF] (r8) at (cc|-r1) {$r_8$}; \draw[->,cF] (r8) -- ([yshift=\g cm]cc.north);
+% ---------------- receiver ----------------
+\tile{cStudent}{16.5,1.5}{21.3,3.95}
+\node[anchor=north west, font=\small\bfseries] at (16.6,3.9) {RECEIVER};
+\node[fb=cStudent] (fr) at (17.3,2.3) {$f_R$};
+\draw[->] ([xshift=\g cm]cc.east) -- ([xshift=-\g cm]fr.west);
+\node[st] (mr) at (18.7,2.3) {$M^R_8$};
+\draw[->] ([xshift=\g cm]fr.east) -- ([xshift=-\g cm]mr.west);
+\node[sbox=cStudent, anchor=west] (pr) at (19.45,2.3) {Probes\\[-1pt] $s_6$, $y$};
+\draw[->] ([xshift=\g cm]mr.east) -- ([xshift=-\g cm]pr.west);
+\end{tikzpicture}}

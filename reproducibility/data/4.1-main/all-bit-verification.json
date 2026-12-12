@@ -1,0 +1,8 @@
+{
+  "rows": 837216,
+  "kernel_tests": 4186080,
+  "number_of_sources": 36,
+  "max_unwritten_js_bits": 3.719420604841872e-13,
+  "max_unwritten_population_mmd2": 1.0416472371871756e-17,
+  "output_sha256": "5ae8c0ea42a47eab03ee0551f86e71e4ec5809458d29387b201baa9e2c62c6df"
+}

@@ -1,0 +1,30 @@
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=5 by 1, horizontal sep=0.22cm, yticklabels at=edge left},
+  scale only axis, width=2.35cm, height=2.2cm, enlargelimits=false, axis on top, grid=none,
+  xmin=-0.5, xmax=4.5, ymin=-0.5, ymax=3.5, xtick={0,...,4}, xticklabels={B4,Q1,Q2,Q3,Q4},
+  ytick={0,...,3}, yticklabels={addr.\ 1,addr.\ 2,addr.\ 3,addr.\ 4}, y dir=reverse,
+  x tick label style={font=\scriptsize, rotate=90}, y tick label style={font=\scriptsize}, title style={font=\footnotesize\bfseries, align=center},
+  colormap name=bits, point meta min=0, point meta max=1.062]
+\nextgroupplot[title={GRU\\\mdseries forward KL}]
+\addplot[matrix plot*, mesh/cols=5, point meta=explicit] table[x=x, y=y, meta=bits, col sep=comma] {figures/data/fig4-GRU.csv};
+\echoCellGrid{0}{0}{5}{4}
+\nextgroupplot[title={JEPA-style GRU\\\mdseries forward KL}]
+\addplot[matrix plot*, mesh/cols=5, point meta=explicit] table[x=x, y=y, meta=bits, col sep=comma] {figures/data/fig4-JEPA.csv};
+\echoCellGrid{0}{0}{5}{4}
+\nextgroupplot[title={Attention\\\mdseries forward KL}]
+\addplot[matrix plot*, mesh/cols=5, point meta=explicit] table[x=x, y=y, meta=bits, col sep=comma] {figures/data/fig4-Attention.csv};
+\echoCellGrid{0}{0}{5}{4}
+\nextgroupplot[title={Vanilla RNN\\\mdseries forward KL}]
+\addplot[matrix plot*, mesh/cols=5, point meta=explicit] table[x=x, y=y, meta=bits, col sep=comma] {figures/data/fig4-RNN.csv};
+\echoCellGrid{0}{0}{5}{4}
+\nextgroupplot[title={Attention\\\mdseries state matching}]
+\addplot[matrix plot*, mesh/cols=5, point meta=explicit] table[x=x, y=y, meta=bits, col sep=comma] {figures/data/fig4-AttentionSM.csv};
+\echoCellGrid{0}{0}{5}{4}
+\end{groupplot}
+\begin{axis}[at={($(group c5r1.east)+(0.25cm,0)$)}, anchor=west, hide axis, xmin=0,xmax=1,ymin=0,ymax=1, scale only axis, height=2.9cm, width=0.01cm,
+  colormap name=bits, point meta min=0, point meta max=1.062,
+  colorbar, colorbar style={width=0.22cm, ytick={0,0.531,1.062}, yticklabels={0,0.53,1.06}, font=\scriptsize,
+  ylabel={bits per address}, ylabel style={font=\scriptsize}}]
+\addplot[draw=none] coordinates {(0,0)};
+\end{axis}
+\end{tikzpicture}

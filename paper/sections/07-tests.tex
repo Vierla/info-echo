@@ -1,0 +1,28 @@
+\section{What do finite-sample tests detect?}\label{sec:tests}
+
+Outside an enumerable source, dependence on a past round is usually assessed with a finite-sample test. Because every step of the tagged episode has a reference in bits, we can ask two separate questions of such tests: which rounds they detect, and how well their statistics rank information.
+
+\paragraph{Tests.}
+At every step of the episode we draw fresh samples and run five kernel tests: a squared maximum mean discrepancy (MMD) with a Gaussian kernel~\citep{gretton2012}, a ridge-regularized Pearson statistic, an MMD on Jensen--Shannon similarity to sixteen fixed reference histories, and the regularized $f$-divergence tests DrMMD and KALE~\citep{ribero2026}. The first three compare recordings conditional on the two values of a written bit; DrMMD and KALE compare joint bit--record pairs with pairs from the product of the marginals. For a balanced bit the reference is \cref{eq:js}. Sample budgets and the higher-budget repeat are in \cref{app:protocols}.
+
+\paragraph{Detection.}
+A test can miss a round that the state still carries (\cref{fig:kernel}). In the RNN, the recorded state carries $0.515$ of $0.531$ bits about the first-written high bit right after the third write, when only ridge Pearson rejects; after the fourth write it carries $0.420$ bits and none of the five tests rejects. Over all eight written bits, with the six seed $p$-values combined and a Holm correction over the $104$ bit--step pairs, the Gaussian-kernel MMD detects all eight bits in the GRU after the fourth write and again after the fourth blank, while in the RNN the count falls from five to two, both bits of the newest round. For the attention last token the count rises from two to eight. Detection is therefore a statement about a named round at a stated budget; it does not measure how much of the round is present. The GRU and the attention last token both have all eight bits detected after the last blank, although their joint readings differ by a factor of $2.5$ ($4.17$ and $1.69$ bits).
+
+\begin{figure*}[t]
+\centering
+\fitfig{figures/fig7-kernel}
+\caption{\textbf{Which written bits finite-sample tests detect, under cleared forward KL.} Upper curves: the estimated state information about the first-written high bit at update $1{,}000$. Heatmaps: $p$-values combined over six seeds and Holm-corrected across the thirteen steps, for each test. The strip counts the bits Gaussian MMD detects after the fourth write and the fourth blank, Holm-corrected over $104$ bit--step pairs: GRU $8\to8$, JEPA-style GRU $8\to8$, attention last token $2\to8$, RNN $5\to2$.}
+\label{fig:kernel}
+\end{figure*}
+
+\paragraph{Ranking.}
+At update $1{,}000$, MMD, ridge Pearson and JS-kernel MMD rank the state information about the first-written high bit with Spearman correlations of $0.67$--$0.85$ across the four architectures; DrMMD and KALE reach at most $0.34$ and fall to about zero in the RNN; they used smaller samples, so the comparison is specific to these budgets. The ranks use the observed statistics. Permutations determine the resolution of the $p$-values used for detection (\cref{app:protocols}). On greedy answer prefixes all five correlate with bit information at $0.75$--$0.96$ (\cref{app:protocols}). For the ratio of mean single-bit information in the answers to that in the state (\cref{sec:distillation}), a monotone map from each statistic to bits fitted on five seeds and applied to the sixth ranks the $800$ architecture--objective--teacher--checkpoint cells at $0.895$--$0.944$ against the reference ratio (\cref{fig:contraction}). Much of that agreement comes from the separation between intact and cleared teaching; within the cleared arms alone the correlations are $0.546$--$0.765$.
+
+\begin{figure*}[t]
+\centering
+\fitfig{figures/fig-contraction}
+\caption{\textbf{Ratio of single-bit information in the answers to that in the state during training, from enumeration and calibrated tests.} Both terms are means over the eight written bits, not joint table readings. \textbf{A}:~the reference ratio at twenty checkpoints, averaged over the four output objectives (six seeds each); open and filled markers distinguish intact and cleared teachers. \textbf{B}--\textbf{C}:~ridge-Pearson estimates calibrated on held-out seeds against the reference ratio, on a linear range (B; $780$ cells) and on logarithmic axes including every cell (C). Spearman correlation over all cells is $0.94$.}
+\label{fig:contraction}
+\end{figure*}
+
+These results say how to read such tests in small models: a significant test is evidence that a specified read depends on a named round, and a calibrated statistic orders conditions coarsely. Neither replaces direct evaluation where the source can be enumerated, and a statistic computed on a hidden state or cache needs its own calibration before it can be read in bits for a new model. The larger endpoint repeat detected additional dependencies at the fourth blank (\cref{app:protocols}).

@@ -1,0 +1,57 @@
+% Evidence and earlier facts in one snapshot (cols: linear accumulator, GRU, LSTM)
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=3 by 1, horizontal sep=0.35cm, vertical sep=2.75cm, y descriptions at=edge left},
+  width=6.05cm, height=5.55cm, grid=major, xtick pos=left, ytick pos=left]
+\nextgroupplot[xmin=0.6, xmax=7.4, ymin=48.5, ymax=76.5, xtick={1,...,7}, ytick={50,55,60,65,70,75},
+  xticklabels={$s_7$,$s_6$,$s_5$,$s_4$,$s_3$,$s_2$,$s_1$}, ylabel={Earlier fact correct (\%)},
+  title={\normalsize\bfseries Linear accumulator}, title style={yshift=6pt}]
+\fill[cD, fill opacity=.25] (axis cs:1.6,48.5) rectangle (axis cs:2.4,76.5);
+\node[font=\scriptsize, text=cD!60!black, anchor=north west] at (axis cs:2.45,76) {round 6};
+\addplot[name path=hi, draw=none, forget plot] table[x=lag, y=trhi, col sep=comma] {figures/data/gs-facts-linear.csv};
+\addplot[name path=lo, draw=none, forget plot] table[x=lag, y=trlo, col sep=comma] {figures/data/gs-facts-linear.csv};
+\addplot[cE!30, forget plot] fill between[of=hi and lo];
+\addplot[cG, densely dotted, very thick, forget plot] table[x=lag, y=raw, col sep=comma] {figures/data/gs-facts-linear.csv};
+\addplot[cB, dashed, thick, forget plot] table[x=lag, y=direct, col sep=comma] {figures/data/gs-facts-linear.csv};
+\addplot[cE, very thick, mark=*, mark size=1.5pt, forget plot] table[x=lag, y=tr, col sep=comma] {figures/data/gs-facts-linear.csv};
+\addplot[only marks, mark=diamond, mark size=2.6pt, cK, thick, forget plot] table[x=lag, y=frozen, col sep=comma] {figures/data/gs-facts-linear.csv};
+\addplot[only marks, mark=x, mark size=3pt, cF, very thick, forget plot] table[x=lag, y=opt, col sep=comma] {figures/data/gs-facts-linear.csv};
+\node[font=\small\bfseries, anchor=west] at (axis cs:2.3,66) {63.5\%};
+\nextgroupplot[xmin=0.6, xmax=7.4, ymin=48.5, ymax=76.5, xtick={1,...,7}, ytick={50,55,60,65,70,75},
+  xticklabels={$s_7$,$s_6$,$s_5$,$s_4$,$s_3$,$s_2$,$s_1$}, 
+  title={\normalsize\bfseries GRU writer}, title style={yshift=6pt}]
+\fill[cD, fill opacity=.25] (axis cs:1.6,48.5) rectangle (axis cs:2.4,76.5);
+\node[font=\scriptsize, text=cD!60!black, anchor=north] at (axis cs:2,76) {round 6};
+\addplot[name path=hi, draw=none, forget plot] table[x=lag, y=trhi, col sep=comma] {figures/data/gs-facts-gru.csv};
+\addplot[name path=lo, draw=none, forget plot] table[x=lag, y=trlo, col sep=comma] {figures/data/gs-facts-gru.csv};
+\addplot[cE!30, forget plot] fill between[of=hi and lo];
+\addplot[cG, densely dotted, very thick, forget plot] table[x=lag, y=raw, col sep=comma] {figures/data/gs-facts-gru.csv};
+\addplot[cB, dashed, thick, forget plot] table[x=lag, y=direct, col sep=comma] {figures/data/gs-facts-gru.csv};
+\addplot[cE, very thick, mark=*, mark size=1.5pt, forget plot] table[x=lag, y=tr, col sep=comma] {figures/data/gs-facts-gru.csv};
+\addplot[only marks, mark=diamond, mark size=2.6pt, cK, thick, forget plot] table[x=lag, y=frozen, col sep=comma] {figures/data/gs-facts-gru.csv};
+
+\node[font=\small\bfseries, anchor=west] at (axis cs:2.3,60.5) {57.7\%};
+\nextgroupplot[xmin=0.6, xmax=7.4, ymin=48.5, ymax=76.5, xtick={1,...,7}, ytick={50,55,60,65,70,75},
+  xticklabels={$s_7$,$s_6$,$s_5$,$s_4$,$s_3$,$s_2$,$s_1$}, 
+  title={\normalsize\bfseries LSTM writer}, title style={yshift=6pt}]
+\fill[cD, fill opacity=.25] (axis cs:1.6,48.5) rectangle (axis cs:2.4,76.5);
+\node[font=\scriptsize, text=cD!60!black, anchor=north] at (axis cs:2,76) {round 6};
+\addplot[name path=hi, draw=none, forget plot] table[x=lag, y=trhi, col sep=comma] {figures/data/gs-facts-lstm.csv};
+\addplot[name path=lo, draw=none, forget plot] table[x=lag, y=trlo, col sep=comma] {figures/data/gs-facts-lstm.csv};
+\addplot[cE!30, forget plot] fill between[of=hi and lo];
+\addplot[cG, densely dotted, very thick, forget plot] table[x=lag, y=raw, col sep=comma] {figures/data/gs-facts-lstm.csv};
+\addplot[cB, dashed, thick, forget plot] table[x=lag, y=direct, col sep=comma] {figures/data/gs-facts-lstm.csv};
+\addplot[cE, very thick, mark=*, mark size=1.5pt, forget plot] table[x=lag, y=tr, col sep=comma] {figures/data/gs-facts-lstm.csv};
+\addplot[only marks, mark=diamond, mark size=2.6pt, cK, thick, forget plot] table[x=lag, y=frozen, col sep=comma] {figures/data/gs-facts-lstm.csv};
+
+\node[font=\small\bfseries, anchor=west] at (axis cs:2.3,61.5) {58.9\%};
+\end{groupplot}
+\foreach \g in {1,2,3} {\draw[gray!60] ([yshift=13pt]group c\g r1.north west) -- ([yshift=13pt]group c\g r1.north east);}
+\node[anchor=south west, font=\small] at ([yshift=24pt, xshift=-1.0cm]group c1r1.north west) {\textbf{Accuracy for independent earlier facts} ($N=8$, $\alpha=0.7$)};
+\node[anchor=north, font=\footnotesize, align=center] at ([yshift=-0.58cm]group c2r1.south) {Rounds before arrival (earlier fact)};
+\matrix[anchor=north, font=\footnotesize, column sep=6pt, inner sep=0pt] at ([yshift=-1.05cm]group c2r1.south) {
+ \draw[cE, very thick] (0,0) -- (0.5,0); \fill[cE] (0.25,0) circle (1.5pt); & \node[anchor=west]{Trained receiver}; &
+ \node[draw=cK, thick, diamond, inner sep=1.4pt]{}; & \node[anchor=west]{Frozen receiver}; &
+ \draw[cB, dashed, thick] (0,0) -- (0.5,0); & \node[anchor=west]{Direct linear decoder}; &
+ \draw[cG, densely dotted, very thick] (0,0) -- (0.5,0); & \node[anchor=west]{Current round alone}; &
+ \draw[cF, very thick] (-0.08,-0.08)--(0.08,0.08) (-0.08,0.08)--(0.08,-0.08); & \node[anchor=west]{Linear optimum}; \\};
+\end{tikzpicture}

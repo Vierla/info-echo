@@ -1,0 +1,18 @@
+{
+ "pretrain_data_s": 0.23466417205054313,
+ "pretrain_updates_s": 11.967281042947434,
+ "banks_s": 0.06079273694194853,
+ "replay_prefixes_s": 0.3565450670430437,
+ "qualification_s": 0.05613829696085304,
+ "evaluation_s": 4.124187350855209,
+ "adaptation_updates_s": 24.929063040646724,
+ "total_s": 41.76308100100141,
+ "peak_gpu_mib": 972.9150390625,
+ "counts": {
+  "seeds": 6,
+  "pretrainings": 12,
+  "adaptations": 84,
+  "model_updates": 108000,
+  "evaluation_checkpoints": 3
+ }
+}

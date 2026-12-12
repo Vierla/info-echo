@@ -1,0 +1,17 @@
+% Collision versus limited resolution, for two histories
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=3 by 1, horizontal sep=0.2cm, y descriptions at=edge left}, width=4.15cm, height=3.4cm, tick label style={font=\scriptsize}, xlabel style={font=\scriptsize}, xmin=-0.6, xmax=0.6, ymin=0, ymax=1.35,
+  ytick={0,.5,1}, yticklabels={}, ytick style={draw=none}, xtick={-0.4,0,0.4}, xlabel={recorded $Z$}, grid=major, title style={align=center, font=\footnotesize\bfseries}]
+\nextgroupplot[title={\panel{A}{$\alpha=1$}\\[1pt]\mdseries\scriptsize state: 0 bits\\ \mdseries\scriptsize 50.0\%}]
+\addplot[cA, very thick] table[x=z, y=eq_a, col sep=comma] {figures/data/two-hist.csv};
+\addplot[cE, very thick, dashed] table[x=z, y=eq_b, col sep=comma] {figures/data/two-hist.csv};
+\nextgroupplot[title={\panel{B}{$\alpha=0.7$}\\[1pt]\mdseries\scriptsize state: 1 bit\\ \mdseries\scriptsize 99.4\%}]
+\addplot[cA, very thick] table[x=z, y=lk_a, col sep=comma] {figures/data/two-hist.csv};
+\addplot[cE, very thick, dashed] table[x=z, y=lk_b, col sep=comma] {figures/data/two-hist.csv};
+\nextgroupplot[title={\panel{C}{8 blanks}\\[1pt]\mdseries\scriptsize state: 1 bit\\ \mdseries\scriptsize 55.7\%}]
+\addplot[cA, very thick] table[x=z, y=lk8_a, col sep=comma] {figures/data/two-hist.csv};
+\addplot[cE, very thick, dashed] table[x=z, y=lk8_b, col sep=comma] {figures/data/two-hist.csv};
+\end{groupplot}
+\matrix[anchor=north, font=\footnotesize, column sep=5pt, inner sep=0pt] at ([yshift=-0.85cm]group c2r1.south) {
+ \draw[cA, very thick] (0,0) -- (0.45,0); & \node[anchor=west]{$X_{1:2}=(+1,-1)$}; & \draw[cE, very thick, dashed] (0,0) -- (0.45,0); & \node[anchor=west]{$X_{1:2}=(-1,+1)$}; \\};
+\end{tikzpicture}

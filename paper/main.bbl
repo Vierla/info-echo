@@ -1,0 +1,367 @@
+\begin{thebibliography}{59}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Agarwal et~al.(2024)Agarwal, Vieillard, Zhou, Stanczyk, Ramos, Geist,
+  and Bachem]{agarwal2024}
+R.~Agarwal, N.~Vieillard, Y.~Zhou, P.~Stanczyk, S.~Ramos, M.~Geist, and
+  O.~Bachem.
+\newblock On-policy distillation of language models: learning from
+  self-generated mistakes.
+\newblock In \emph{International Conference on Learning Representations}, 2024.
+
+\bibitem[Amjad and Geiger(2020)]{amjad2020}
+R.~A. Amjad and B.~C. Geiger.
+\newblock Learning representations for neural network-based classification
+  using the information bottleneck principle.
+\newblock \emph{IEEE Transactions on Pattern Analysis and Machine
+  Intelligence}, 42\penalty0 (9):\penalty0 2225--2239, 2020.
+\newblock \doi{10.1109/TPAMI.2019.2909031}.
+
+\bibitem[Arora et~al.(2024)Arora, Eyuboglu, Timalsina, Johnson, Poli, Zou,
+  Rudra, and R{\'e}]{arora2024}
+S.~Arora, S.~Eyuboglu, A.~Timalsina, I.~Johnson, M.~Poli, J.~Zou, A.~Rudra, and
+  C.~R{\'e}.
+\newblock Zoology: Measuring and improving recall in efficient language models.
+\newblock In \emph{International Conference on Learning Representations}, 2024.
+
+\bibitem[Azaria and Mitchell(2023)]{azaria2023}
+A.~Azaria and T.~Mitchell.
+\newblock The internal state of an {LLM} knows when it's lying.
+\newblock In \emph{Findings of the Association for Computational Linguistics:
+  EMNLP}, 2023.
+
+\bibitem[Bansal et~al.(2021)Bansal, Nakkiran, and Barak]{bansal2021}
+Y.~Bansal, P.~Nakkiran, and B.~Barak.
+\newblock Revisiting model stitching to compare neural representations.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2021.
+
+\bibitem[Behrens and Zdeborov{\'a}(2025)]{behrens2025}
+F.~Behrens and L.~Zdeborov{\'a}.
+\newblock Dataset distillation for memorized data: soft labels can leak
+  held-out teacher knowledge.
+\newblock \emph{arXiv:2506.14457}, 2025.
+
+\bibitem[Belinkov(2022)]{belinkov2022}
+Y.~Belinkov.
+\newblock Probing classifiers: promises, shortcomings, and advances.
+\newblock \emph{Computational Linguistics}, 48:\penalty0 207--219, 2022.
+
+\bibitem[Burns et~al.(2023)Burns, Ye, Klein, and Steinhardt]{burns2023}
+C.~Burns, H.~Ye, D.~Klein, and J.~Steinhardt.
+\newblock Discovering latent knowledge in language models without supervision.
+\newblock In \emph{International Conference on Learning Representations}, 2023.
+
+\bibitem[Cho et~al.(2014)Cho, van Merri{\"e}nboer, Gulcehre, Bahdanau,
+  Bougares, Schwenk, and Bengio]{cho2014}
+K.~Cho, B.~van Merri{\"e}nboer, C.~Gulcehre, D.~Bahdanau, F.~Bougares,
+  H.~Schwenk, and Y.~Bengio.
+\newblock Learning phrase representations using {RNN} encoder--decoder for
+  statistical machine translation.
+\newblock In \emph{EMNLP}, 2014.
+
+\bibitem[Collins et~al.(2017)Collins, Sohl-Dickstein, and
+  Sussillo]{collins2017}
+J.~Collins, J.~Sohl-Dickstein, and D.~Sussillo.
+\newblock Capacity and trainability in recurrent neural networks.
+\newblock In \emph{International Conference on Learning Representations}, 2017.
+
+\bibitem[Cover and Thomas(2006)]{cover2006}
+T.~M. Cover and J.~A. Thomas.
+\newblock \emph{Elements of Information Theory}.
+\newblock Wiley, 2nd edition, 2006.
+
+\bibitem[Dambre et~al.(2012)Dambre, Verstraeten, Schrauwen, and
+  Massar]{dambre2012}
+J.~Dambre, D.~Verstraeten, B.~Schrauwen, and S.~Massar.
+\newblock Information processing capacity of dynamical systems.
+\newblock \emph{Scientific Reports}, 2:\penalty0 514, 2012.
+
+\bibitem[Davari et~al.(2022)Davari, Asadi, Mudur, Aljundi, and
+  Belilovsky]{davari2022}
+M.~Davari, N.~Asadi, S.~Mudur, R.~Aljundi, and E.~Belilovsky.
+\newblock Probing representation forgetting in supervised and unsupervised
+  continual learning.
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
+  and Pattern Recognition (CVPR)}, pages 16712--16721, 2022.
+
+\bibitem[Frady et~al.(2018)Frady, Kleyko, and Sommer]{frady2018}
+E.~P. Frady, D.~Kleyko, and F.~T. Sommer.
+\newblock A theory of sequence indexing and working memory in recurrent neural
+  networks.
+\newblock \emph{Neural Computation}, 30\penalty0 (6):\penalty0 1449--1513,
+  2018.
+
+\bibitem[Ganguli et~al.(2008)Ganguli, Huh, and Sompolinsky]{ganguli2008}
+S.~Ganguli, D.~Huh, and H.~Sompolinsky.
+\newblock Memory traces in dynamical systems.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 105\penalty0
+  (48):\penalty0 18970--18975, 2008.
+
+\bibitem[Gao et~al.(2026)Gao, Unal, Rangamani, and Zhu]{gao2026}
+Y.~Gao, A.~Unal, A.~Rangamani, and Z.~Zhu.
+\newblock An illusion of unlearning? {A}ssessing machine unlearning through
+  internal representations.
+\newblock In \emph{Proceedings of the International Conference on Artificial
+  Intelligence and Statistics (AISTATS)}, volume 300 of \emph{PMLR}, pages
+  4114--4122, 2026.
+
+\bibitem[Garsia(1963)]{garsia1963}
+A.~M. Garsia.
+\newblock Entropy and singularity of infinite convolutions.
+\newblock \emph{Pacific Journal of Mathematics}, 13:\penalty0 1159--1169, 1963.
+
+\bibitem[Goldfeld et~al.(2019)Goldfeld, van~den Berg, Greenewald, Melnyk,
+  Nguyen, Kingsbury, and Polyanskiy]{goldfeld2019}
+Z.~Goldfeld, E.~van~den Berg, K.~Greenewald, I.~Melnyk, N.~Nguyen,
+  B.~Kingsbury, and Y.~Polyanskiy.
+\newblock Estimating information flow in deep neural networks.
+\newblock In \emph{Proceedings of the 36th International Conference on Machine
+  Learning}, volume~97 of \emph{Proceedings of Machine Learning Research},
+  pages 2299--2308, 2019.
+
+\bibitem[Gretton et~al.(2012)Gretton, Borgwardt, Rasch, Sch{\"o}lkopf, and
+  Smola]{gretton2012}
+A.~Gretton, K.~M. Borgwardt, M.~J. Rasch, B.~Sch{\"o}lkopf, and A.~Smola.
+\newblock A kernel two-sample test.
+\newblock \emph{Journal of Machine Learning Research}, 13:\penalty0 723--773,
+  2012.
+
+\bibitem[Gu and Dao(2023)]{gu2023}
+A.~Gu and T.~Dao.
+\newblock Mamba: linear-time sequence modeling with selective state spaces.
+\newblock \emph{arXiv:2312.00752}, 2023.
+
+\bibitem[Gu et~al.(2022)Gu, Goel, and R{\'e}]{gu2022}
+A.~Gu, K.~Goel, and C.~R{\'e}.
+\newblock Efficiently modeling long sequences with structured state spaces.
+\newblock In \emph{International Conference on Learning Representations}, 2022.
+
+\bibitem[Hewitt and Liang(2019)]{hewitt2019}
+J.~Hewitt and P.~Liang.
+\newblock Designing and interpreting probes with control tasks.
+\newblock In \emph{Proceedings of EMNLP-IJCNLP}, 2019.
+
+\bibitem[Hinton et~al.(2015)Hinton, Vinyals, and Dean]{hinton2015}
+G.~Hinton, O.~Vinyals, and J.~Dean.
+\newblock Distilling the knowledge in a neural network.
+\newblock \emph{arXiv:1503.02531}, 2015.
+
+\bibitem[Hochreiter and Schmidhuber(1997)]{hochreiter1997}
+S.~Hochreiter and J.~Schmidhuber.
+\newblock Long short-term memory.
+\newblock \emph{Neural Computation}, 9:\penalty0 1735--1780, 1997.
+
+\bibitem[Hong et~al.(2025)Hong, Yu, Yang, Ravfogel, and Geva]{hong2025}
+Y.~Hong, L.~Yu, H.~Yang, S.~Ravfogel, and M.~Geva.
+\newblock Intrinsic test of unlearning using parametric knowledge traces.
+\newblock In \emph{Proceedings of EMNLP}, pages 19513--19535, 2025.
+
+\bibitem[Hua and Sarkar(1990)]{hua1990}
+Y.~Hua and T.~K. Sarkar.
+\newblock Matrix pencil method for estimating parameters of exponentially
+  damped/undamped sinusoids in noise.
+\newblock \emph{IEEE Transactions on Acoustics, Speech, and Signal Processing},
+  38\penalty0 (5):\penalty0 814--824, 1990.
+
+\bibitem[Jaeger(2002)]{jaeger2002}
+H.~Jaeger.
+\newblock Short term memory in echo state networks.
+\newblock Technical Report 152, GMD, 2002.
+
+\bibitem[Jain et~al.(2024)Jain, Kirk, Lubana, Dick, Tanaka, Grefenstette,
+  Rockt{\"a}schel, and Krueger]{jain2024}
+S.~Jain, R.~Kirk, E.~S. Lubana, R.~P. Dick, H.~Tanaka, E.~Grefenstette,
+  T.~Rockt{\"a}schel, and D.~S. Krueger.
+\newblock Mechanistically analyzing the effects of fine-tuning on procedurally
+  defined tasks.
+\newblock In \emph{International Conference on Learning Representations}, 2024.
+
+\bibitem[Jelassi et~al.(2024)Jelassi, Brandfonbrener, Kakade, and
+  Malach]{jelassi2024}
+S.~Jelassi, D.~Brandfonbrener, S.~M. Kakade, and E.~Malach.
+\newblock Repeat after me: transformers are better than state space models at
+  copying.
+\newblock In \emph{International Conference on Machine Learning}, 2024.
+
+\bibitem[{Kimi Team}(2025)]{kimi2025}
+{Kimi Team}.
+\newblock Kimi linear: an expressive, efficient attention architecture.
+\newblock \emph{arXiv:2510.26692}, 2025.
+
+\bibitem[Kish(1965)]{kish1965}
+L.~Kish.
+\newblock \emph{Survey Sampling}.
+\newblock Wiley, 1965.
+
+\bibitem[Kornblith et~al.(2019)Kornblith, Norouzi, Lee, and
+  Hinton]{kornblith2019}
+S.~Kornblith, M.~Norouzi, H.~Lee, and G.~Hinton.
+\newblock Similarity of neural network representations revisited.
+\newblock In \emph{International Conference on Machine Learning}, 2019.
+
+\bibitem[Kvedaras and Rasymas(2026)]{kvedaras2026}
+P.~Kvedaras and T.~Rasymas.
+\newblock Translating {KV} caches between hybrid-attention language models:
+  {MLA} latents, linear-attention states and sparse-attention indexers.
+\newblock arXiv:2611.12062, 2026.
+
+\bibitem[Lee et~al.(2026)Lee, Kim, and Jo]{lee2026}
+J.~Lee, D.~Kim, and J.~Jo.
+\newblock Measuring the depth of {LLM} unlearning via activation patching.
+\newblock In \emph{Proceedings of EMNLP}, pages 400--418, 2026.
+
+\bibitem[Lin(1991)]{lin1991}
+J.~Lin.
+\newblock Divergence measures based on the {S}hannon entropy.
+\newblock \emph{IEEE Transactions on Information Theory}, 37\penalty0
+  (1):\penalty0 145--151, 1991.
+
+\bibitem[Lopez-Paz et~al.(2016)Lopez-Paz, Bottou, Sch{\"o}lkopf, and
+  Vapnik]{lopezpaz2016}
+D.~Lopez-Paz, L.~Bottou, B.~Sch{\"o}lkopf, and V.~Vapnik.
+\newblock Unifying distillation and privileged information.
+\newblock In \emph{International Conference on Learning Representations}, 2016.
+
+\bibitem[Lorenzen et~al.(2022)Lorenzen, Igel, and Nielsen]{lorenzen2022}
+S.~S. Lorenzen, C.~Igel, and M.~Nielsen.
+\newblock Information bottleneck: Exact analysis of (quantized) neural
+  networks.
+\newblock In \emph{International Conference on Learning Representations}, 2022.
+
+\bibitem[Lynch et~al.(2024)Lynch, Guo, Ewart, Casper, and
+  Hadfield-Menell]{lynch2024}
+A.~Lynch, P.~Guo, A.~Ewart, S.~Casper, and D.~Hadfield-Menell.
+\newblock Eight methods to evaluate robust unlearning in {LLMs}.
+\newblock \emph{arXiv:2402.16835}, 2024.
+
+\bibitem[Odlyzko and Poonen(1993)]{odlyzko1993}
+A.~M. Odlyzko and B.~Poonen.
+\newblock Zeros of polynomials with 0,1 coefficients.
+\newblock \emph{L'Enseignement Math{\'e}matique}, 39:\penalty0 317--348, 1993.
+
+\bibitem[Orvieto et~al.(2023)Orvieto, Smith, Gu, Fernando, Gulcehre, Pascanu,
+  and De]{orvieto2023}
+A.~Orvieto, S.~L. Smith, A.~Gu, A.~Fernando, C.~Gulcehre, R.~Pascanu, and
+  S.~De.
+\newblock Resurrecting recurrent neural networks for long sequences.
+\newblock In \emph{International Conference on Machine Learning}, 2023.
+
+\bibitem[Patil et~al.(2024)Patil, Hase, and Bansal]{patil2024}
+V.~Patil, P.~Hase, and M.~Bansal.
+\newblock Can sensitive information be deleted from {LLMs}? {O}bjectives for
+  defending against extraction attacks.
+\newblock In \emph{International Conference on Learning Representations}, 2024.
+
+\bibitem[Pimentel et~al.(2020)Pimentel, Valvoda, Hall~Maudslay, Zmigrod,
+  Williams, and Cotterell]{pimentel2020}
+T.~Pimentel, J.~Valvoda, R.~Hall~Maudslay, R.~Zmigrod, A.~Williams, and
+  R.~Cotterell.
+\newblock Information-theoretic probing for linguistic structure.
+\newblock In \emph{Proceedings of ACL}, 2020.
+
+\bibitem[Ravfogel et~al.(2020)Ravfogel, Elazar, Gonen, et~al.]{ravfogel2020}
+S.~Ravfogel, Y.~Elazar, H.~Gonen, et~al.
+\newblock Null it out: Guarding protected attributes by iterative nullspace
+  projection.
+\newblock In \emph{Proceedings of the 58th Annual Meeting of the Association
+  for Computational Linguistics}, pages 7237--7256, 2020.
+\newblock \doi{10.18653/v1/2020.acl-main.647}.
+
+\bibitem[Ravichander et~al.(2021)Ravichander, Belinkov, and
+  Hovy]{ravichander2021}
+A.~Ravichander, Y.~Belinkov, and E.~Hovy.
+\newblock Probing the probing paradigm: does probing accuracy entail task
+  relevance?
+\newblock In \emph{Proceedings of EACL}, 2021.
+
+\bibitem[Ribero et~al.(2026)Ribero, Schrab, and Gretton]{ribero2026}
+M.~Ribero, A.~Schrab, and A.~Gretton.
+\newblock Regularized $f$-divergence kernel tests.
+\newblock In \emph{Proceedings of the International Conference on Artificial
+  Intelligence and Statistics (AISTATS)}, volume 300 of \emph{PMLR}, pages
+  4249--4257, 2026.
+\newblock arXiv:2601.19755.
+
+\bibitem[Saxe et~al.(2019)Saxe, Bansal, Dapello, et~al.]{saxe2019}
+A.~M. Saxe, Y.~Bansal, J.~Dapello, et~al.
+\newblock On the information bottleneck theory of deep learning.
+\newblock \emph{Journal of Statistical Mechanics: Theory and Experiment},
+  2019:\penalty0 124020, 2019.
+\newblock \doi{10.1088/1742-5468/ab3985}.
+
+\bibitem[Schlag et~al.(2021)Schlag, Irie, and Schmidhuber]{schlag2021}
+I.~Schlag, K.~Irie, and J.~Schmidhuber.
+\newblock Linear transformers are secretly fast weight programmers.
+\newblock In \emph{International Conference on Machine Learning}, 2021.
+
+\bibitem[Snell et~al.(2022)Snell, Klein, and Zhong]{snell2022}
+C.~Snell, D.~Klein, and R.~Zhong.
+\newblock Learning by distilling context.
+\newblock In \emph{arXiv:2209.15189}, 2022.
+
+\bibitem[Tallec and Ollivier(2018)]{tallec2018}
+C.~Tallec and Y.~Ollivier.
+\newblock Can recurrent neural networks warp time?
+\newblock In \emph{International Conference on Learning Representations}, 2018.
+
+\bibitem[Villani(2026)]{villani2026}
+S.~P. Villani.
+\newblock {LatentPort}: beyond {KV} cache---cross-model transfer of recurrent
+  memory in hybrid language models: a {4B}-to-{9B} hybrid-state handoff without
+  target prefix replay.
+\newblock arXiv:2609.25053, 2026.
+
+\bibitem[Voita and Titov(2020)]{voita2020}
+E.~Voita and I.~Titov.
+\newblock Information-theoretic probing with minimum description length.
+\newblock In \emph{Proceedings of EMNLP}, 2020.
+
+\bibitem[Warrington et~al.(2021)Warrington, Lavington, {\'S}cibior, Schmidt,
+  and Wood]{warrington2021}
+A.~Warrington, J.~W. Lavington, A.~{\'S}cibior, M.~Schmidt, and F.~Wood.
+\newblock Robust asymmetric learning in {POMDP}s.
+\newblock In \emph{International Conference on Machine Learning}, 2021.
+
+\bibitem[Weihs et~al.(2021)Weihs, Jain, Liu, Salvador, Lazebnik, Kembhavi, and
+  Schwing]{weihs2021}
+L.~Weihs, U.~Jain, I.-J. Liu, J.~Salvador, S.~Lazebnik, A.~Kembhavi, and
+  A.~Schwing.
+\newblock Bridging the imitation gap by adaptive insubordination.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2021.
+
+\bibitem[White et~al.(2004)White, Lee, and Sompolinsky]{white2004}
+O.~L. White, D.~D. Lee, and H.~Sompolinsky.
+\newblock Short-term memory in orthogonal neural networks.
+\newblock \emph{Physical Review Letters}, 92:\penalty0 148102, 2004.
+
+\bibitem[Williams and Beer(2010)]{williams2010}
+P.~L. Williams and R.~D. Beer.
+\newblock Nonnegative decomposition of multivariate information.
+\newblock \emph{arXiv:1004.2515}, 2010.
+
+\bibitem[Xu et~al.(2020)Xu, Zhao, Song, Stewart, and Ermon]{xu2020}
+Y.~Xu, S.~Zhao, J.~Song, R.~Stewart, and S.~Ermon.
+\newblock A theory of usable information under computational constraints.
+\newblock In \emph{International Conference on Learning Representations}, 2020.
+
+\bibitem[Yang et~al.(2024)Yang, Wang, Zhang, Shen, and Kim]{yang2024}
+S.~Yang, B.~Wang, Y.~Zhang, Y.~Shen, and Y.~Kim.
+\newblock Parallelizing linear transformers with the delta rule over sequence
+  length.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2024.
+
+\bibitem[Yang et~al.(2025)Yang, Kautz, and Hatamizadeh]{yang2025}
+S.~Yang, J.~Kautz, and A.~Hatamizadeh.
+\newblock Gated delta networks: improving {Mamba2} with delta rule.
+\newblock In \emph{International Conference on Learning Representations}, 2025.
+
+\bibitem[Zheng et~al.(2025)Zheng, Cai, Qiu, and Ma]{zheng2025}
+J.~Zheng, X.~Cai, S.~Qiu, and Q.~Ma.
+\newblock Spurious forgetting in continual learning of language models.
+\newblock In \emph{International Conference on Learning Representations}, 2025.
+
+\end{thebibliography}

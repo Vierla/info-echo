@@ -1,0 +1,274 @@
+{
+  "ceiling": 4.248035251285751,
+  "seed_replay_checks": [
+    {
+      "seed": 0,
+      "float32_port_max_abs": 8.847564458847046e-07,
+      "final_argmax_differences": 0
+    },
+    {
+      "seed": 1,
+      "float32_port_max_abs": 1.7285346984863281e-06,
+      "final_argmax_differences": 0
+    },
+    {
+      "seed": 2,
+      "float32_port_max_abs": 1.6093254089355469e-06,
+      "final_argmax_differences": 0
+    },
+    {
+      "seed": 3,
+      "float32_port_max_abs": 8.940696716308594e-07,
+      "final_argmax_differences": 0
+    },
+    {
+      "seed": 4,
+      "float32_port_max_abs": 8.344650268554688e-07,
+      "final_argmax_differences": 0
+    },
+    {
+      "seed": 5,
+      "float32_port_max_abs": 1.1175870895385742e-06,
+      "final_argmax_differences": 0
+    }
+  ],
+  "public_float64_rows_compared": 1200,
+  "public_greedy_max_difference_bits": 0.0002472928567827104,
+  "masked_controls": 96,
+  "fixed_world_rows": 144,
+  "torch": "2.11.0+cu130",
+  "numpy": "2.4.4",
+  "sources": [
+    {
+      "file": "code/memory-channel/distilled-echo/05-tagged-channel/tagged_learning.py",
+      "bytes": 32134,
+      "sha256": "e1b9c547c2698ff20de900b276c35e1ab612f5812936c275eefc6ef036b437ba"
+    },
+    {
+      "file": "code/memory-channel/distilled-echo/06-r2-tagged/r2_fdiv.py",
+      "bytes": 39178,
+      "sha256": "53c4f6c7820f67734660d037fa49066d08346234beb176a8ab426810f99a758a"
+    },
+    {
+      "file": "raw/tagged-students/artifacts/checkpoints/teacher-seed0.pt",
+      "bytes": 27991,
+      "sha256": "30d4171d54ec88b1201998d4fa8f4f221fe3a4706a8bad8dc4c39e5752bd078b"
+    },
+    {
+      "file": "raw/tagged-students/artifacts/checkpoints/teacher-seed1.pt",
+      "bytes": 27991,
+      "sha256": "04d446e76f7ebf7a1cceb0bf990c676b0c983476123565c86e1fea6fdf125980"
+    },
+    {
+      "file": "raw/tagged-students/artifacts/checkpoints/teacher-seed2.pt",
+      "bytes": 27991,
+      "sha256": "a31d704d2dba7d208cde02dfdd55a5c7737563a067cc0d7b916d9f4e61a3f8d9"
+    },
+    {
+      "file": "raw/tagged-students/artifacts/checkpoints/teacher-seed3.pt",
+      "bytes": 27991,
+      "sha256": "fa3534be24ea299ed3a9948685fc99e924131220099163100cc180a6751f170c"
+    },
+    {
+      "file": "raw/tagged-students/artifacts/checkpoints/teacher-seed4.pt",
+      "bytes": 27991,
+      "sha256": "324508adf3f363a44f72020def109170b9b46c6dfc856079235dd814da894bc2"
+    },
+    {
+      "file": "raw/tagged-students/artifacts/checkpoints/teacher-seed5.pt",
+      "bytes": 27991,
+      "sha256": "d1af58285159bad405cddd55a88ebc0da82722dca1024c7c464dffc984c5e8a4"
+    },
+    {
+      "file": "raw/tagged-students/artifacts/eval-step0.pt",
+      "bytes": 24385589,
+      "sha256": "2fe7b5c534034ceae71b1a67d41926e936e3656e4cf1b466f1940b48a014591c"
+    },
+    {
+      "file": "raw/tagged-students/artifacts/eval-step1000.pt",
+      "bytes": 24385643,
+      "sha256": "bd9337ae5f37fcb2a3d84f55a01230d184f359be67d1d3f6a0c7bc20fa217254"
+    },
+    {
+      "file": "raw/tagged-students/artifacts/eval-step500.pt",
+      "bytes": 24385625,
+      "sha256": "e3bc6882c7bee9b3bb23b3694b60265ab759194d8f6ed9867537a5086d97f8a9"
+    },
+    {
+      "file": "raw/tagged-students-dense/checkpoints/receiver-seed0.pt",
+      "bytes": 28000,
+      "sha256": "881bf07efa73d0127fb0cb4c763a8a50c157c74d28ac91fbae85dab31891384c"
+    },
+    {
+      "file": "raw/tagged-students-dense/checkpoints/receiver-seed1.pt",
+      "bytes": 28000,
+      "sha256": "1eddeef19d949549d64e2610889fcb0e2cab7916b184b899662d95f0b17a3cbd"
+    },
+    {
+      "file": "raw/tagged-students-dense/checkpoints/receiver-seed2.pt",
+      "bytes": 28000,
+      "sha256": "9ed9ad94dca21b02750801125a941502278084417705b0f05312b6fac12b9c90"
+    },
+    {
+      "file": "raw/tagged-students-dense/checkpoints/receiver-seed3.pt",
+      "bytes": 28000,
+      "sha256": "7b3672f60f89608908465fc9f1ce6cee6c015dc58a605e2d6cb100d34dd3d30b"
+    },
+    {
+      "file": "raw/tagged-students-dense/checkpoints/receiver-seed4.pt",
+      "bytes": 28000,
+      "sha256": "f35e28ff3795efe9a521e2472c3fd86506012d0cbbf67e8d7910d9259efba3dd"
+    },
+    {
+      "file": "raw/tagged-students-dense/checkpoints/receiver-seed5.pt",
+      "bytes": 28000,
+      "sha256": "a1693794b3f3b36b937cfffce377d5198c89e5b0850d2a63a16473734de22c70"
+    },
+    {
+      "file": "raw/tagged-students-dense/checkpoints/students-step100.pt",
+      "bytes": 2244313,
+      "sha256": "9e592ecd2539bb64f1bc7497feb2d22021fe04de27a8ae64517fa795a41c0964"
+    },
+    {
+      "file": "raw/tagged-students-dense/checkpoints/students-step1000.pt",
+      "bytes": 2244571,
+      "sha256": "66179335c0b693bcfc018d098072f72604bc13556eeaccd98a1fc35d161a1601"
+    },
+    {
+      "file": "raw/tagged-students-dense/checkpoints/students-step150.pt",
+      "bytes": 2244313,
+      "sha256": "ea0c67ba021d5ba888b962e9647fccf8285dd5733c324e5fb6f9507731c6df68"
+    },
+    {
+      "file": "raw/tagged-students-dense/checkpoints/students-step200.pt",
+      "bytes": 2244313,
+      "sha256": "0b9e6999a60b9042fd2b31723e6f81d42cf68be993422fe4ffa8ca66890c8c92"
+    },
+    {
+      "file": "raw/tagged-students-dense/checkpoints/students-step250.pt",
+      "bytes": 2244313,
+      "sha256": "e9631ba0f568b683af6441ae050280883533827b4940dccd63484c6625db3525"
+    },
+    {
+      "file": "raw/tagged-students-dense/checkpoints/students-step300.pt",
+      "bytes": 2244313,
+      "sha256": "f4acdaed0f322190570684677285f308e8bd57bfbf1c3663d34d60875e9b6e09"
+    },
+    {
+      "file": "raw/tagged-students-dense/checkpoints/students-step350.pt",
+      "bytes": 2244313,
+      "sha256": "4f5b41cc70b118d16d1f18541cc8b03cb7ccfda187a6ca85053bc27d224b6612"
+    },
+    {
+      "file": "raw/tagged-students-dense/checkpoints/students-step400.pt",
+      "bytes": 2244313,
+      "sha256": "a9c16237d8e902e7f1789871319f6ca5bad5deca52639273cb95c2d622304de7"
+    },
+    {
+      "file": "raw/tagged-students-dense/checkpoints/students-step450.pt",
+      "bytes": 2244313,
+      "sha256": "ab43f80ab20a49d54f76bf11a0845d85733fd902fe6154177e33bc5dca3b0e76"
+    },
+    {
+      "file": "raw/tagged-students-dense/checkpoints/students-step50.pt",
+      "bytes": 2244055,
+      "sha256": "3391e3438f97b2523a1466377920b8fb8061539b541e793ef125c51e49b0f73b"
+    },
+    {
+      "file": "raw/tagged-students-dense/checkpoints/students-step500.pt",
+      "bytes": 2244313,
+      "sha256": "2167ae7c13b79047db6ff240ab5ccbd25db4ec97903ef4526b8243081099ffcc"
+    },
+    {
+      "file": "raw/tagged-students-dense/checkpoints/students-step550.pt",
+      "bytes": 2244313,
+      "sha256": "0245960fae699ea300163786e86685f3238adc033f18f30be9f266d282f6500d"
+    },
+    {
+      "file": "raw/tagged-students-dense/checkpoints/students-step600.pt",
+      "bytes": 2244313,
+      "sha256": "f9191d7a122908247cfa46375685120688fb84950b0c7a4490b96750e96e8115"
+    },
+    {
+      "file": "raw/tagged-students-dense/checkpoints/students-step650.pt",
+      "bytes": 2244313,
+      "sha256": "09a09e22f76f610d3bde7b43b3de3d094bdc4ed1a7bc39d17445c2ae54c14e2b"
+    },
+    {
+      "file": "raw/tagged-students-dense/checkpoints/students-step700.pt",
+      "bytes": 2244313,
+      "sha256": "6f7d03c4a447efcceb74c1f25890cc7b5d6b0937f035b14c945451655c416091"
+    },
+    {
+      "file": "raw/tagged-students-dense/checkpoints/students-step750.pt",
+      "bytes": 2244313,
+      "sha256": "cfe4a3a499f60b2fdf1b774562c2c90de8aab3a320fccd72c51903beb2e246e7"
+    },
+    {
+      "file": "raw/tagged-students-dense/checkpoints/students-step800.pt",
+      "bytes": 2244313,
+      "sha256": "d5fae0dbe366c7a55b59d08cbe73052e9f190aa91557c58759fd43e63badb806"
+    },
+    {
+      "file": "raw/tagged-students-dense/checkpoints/students-step850.pt",
+      "bytes": 2244313,
+      "sha256": "90d907f660bdb46ada925636f6bea27fb887385594668db992ab527908fd6d6b"
+    },
+    {
+      "file": "raw/tagged-students-dense/checkpoints/students-step900.pt",
+      "bytes": 2244313,
+      "sha256": "b6b5cc67b0f60b7eedcbc99cccbc7c5b8cf1f6503ffa5eba0910b4b4b9b9cf86"
+    },
+    {
+      "file": "raw/tagged-students-dense/checkpoints/students-step950.pt",
+      "bytes": 2244313,
+      "sha256": "1bac0a6277c8f57c0e9202b88c44b76b71375add7b6925a26d5b2dcd2f9ed1e6"
+    },
+    {
+      "file": "raw/tagged-students-dense/checkpoints/teacher-seed0.pt",
+      "bytes": 27991,
+      "sha256": "30d4171d54ec88b1201998d4fa8f4f221fe3a4706a8bad8dc4c39e5752bd078b"
+    },
+    {
+      "file": "raw/tagged-students-dense/checkpoints/teacher-seed1.pt",
+      "bytes": 27991,
+      "sha256": "04d446e76f7ebf7a1cceb0bf990c676b0c983476123565c86e1fea6fdf125980"
+    },
+    {
+      "file": "raw/tagged-students-dense/checkpoints/teacher-seed2.pt",
+      "bytes": 27991,
+      "sha256": "a31d704d2dba7d208cde02dfdd55a5c7737563a067cc0d7b916d9f4e61a3f8d9"
+    },
+    {
+      "file": "raw/tagged-students-dense/checkpoints/teacher-seed3.pt",
+      "bytes": 27991,
+      "sha256": "fa3534be24ea299ed3a9948685fc99e924131220099163100cc180a6751f170c"
+    },
+    {
+      "file": "raw/tagged-students-dense/checkpoints/teacher-seed4.pt",
+      "bytes": 27991,
+      "sha256": "324508adf3f363a44f72020def109170b9b46c6dfc856079235dd814da894bc2"
+    },
+    {
+      "file": "raw/tagged-students-dense/checkpoints/teacher-seed5.pt",
+      "bytes": 27991,
+      "sha256": "d1af58285159bad405cddd55a88ebc0da82722dca1024c7c464dffc984c5e8a4"
+    }
+  ],
+  "student_port_cells": 104652,
+  "kernel_tests": 523260,
+  "test_families": [
+    "mmd2",
+    "pearson_ridge",
+    "js_kernel_mmd2",
+    "drmmd",
+    "kale"
+  ],
+  "teacher_port_cells": 816,
+  "seed_level_endpoints": 240,
+  "same_run_branches": 360,
+  "gram_of_grams_count": 720,
+  "worst_float32_gram_eigenvalue": -9.227787245436048e-08,
+  "gaussian_endpoint_largest_mc_se": 0.0115278085307399,
+  "minimum_clean_history_ceiling": 4.248035251285749
+}

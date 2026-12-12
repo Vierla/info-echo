@@ -1,0 +1,36 @@
+\begin{tikzpicture}
+\begin{axis}[name=cka, width=6.2cm, height=6.2cm, enlargelimits=false, axis on top, grid=none,
+  xmin=-0.5, xmax=14.5, ymin=-0.5, ymax=14.5, y dir=reverse,
+  xtick={0,...,14}, ytick={0,...,14},
+  xticklabels={W1,W2,W3,W4,B1,B2,B3,B4,Q1,Q2,Q3,Q4,ans,path,law},
+  yticklabels={W1,W2,W3,W4,B1,B2,B3,B4,Q1,Q2,Q3,Q4,ans,path,law},
+  x tick label style={font=\scriptsize, rotate=90}, y tick label style={font=\scriptsize},
+  title={\panel{A}{Alignment between steps and output}},
+  colormap name=bits, point meta min=0, point meta max=1,
+  colorbar, colorbar style={width=0.2cm, font=\scriptsize}]
+\addplot[matrix plot*, mesh/cols=15, point meta=explicit] table[x=x, y=y, meta=cka, col sep=comma] {figures/data/fig5-cka.csv};
+\echoCellGrid{0}{0}{15}{15}
+\draw[cB, very thick] (axis cs:-0.5,6.5) rectangle (axis cs:14.5,7.5);
+\draw[cB, very thick] (axis cs:13.5,-0.5) rectangle (axis cs:14.5,14.5);
+\end{axis}
+\begin{axis}[at={($(cka.east)+(3.75cm,0)$)}, anchor=west, width=7.4cm, height=6.0cm,
+  title={\panel{B}{Alignment gain over B4}},
+  ylabel={gain in alignment}, clip=false,ymin=0, ymax=1.03,ytick={0,.2,.4,.6,.8,1}, xmin=-1.5, xmax=46.5,
+  xtick={.5,2.5,4.5,6.5,8.5,12.5,14.5,16.5,18.5,20.5,24.5,26.5,28.5,30.5,32.5,36.5,38.5,40.5,42.5,44.5}, xticklabels={F,R,J,T,S,F,R,J,T,S,F,R,J,T,S,F,R,J,T,S}, xticklabel style={font=\scriptsize}, ymajorgrids, xmajorgrids=false,
+  legend style={font=\scriptsize, draw=none, fill=none, at={(0.5,-0.24)}, anchor=north}, legend columns=2]
+\addplot[only marks, mark=*, mark size=1.6pt, cCleared, error bars/.cd, y dir=both, y explicit]
+  table[x=pos, y=mean, y error plus expr=\thisrow{max}-\thisrow{mean}, y error minus expr=\thisrow{mean}-\thisrow{min}, col sep=comma,
+  restrict expr to domain={\thisrow{tc}}{1:1}] {figures/data/fig5-gain.csv};
+\addlegendentry{cleared teacher}
+\addplot[only marks, mark=o, mark size=1.6pt, cIntact, error bars/.cd, y dir=both, y explicit]
+  table[x=pos, y=mean, y error plus expr=\thisrow{max}-\thisrow{mean}, y error minus expr=\thisrow{mean}-\thisrow{min}, col sep=comma,
+  restrict expr to domain={\thisrow{tc}}{0:0}] {figures/data/fig5-gain.csv};
+\addlegendentry{intact teacher}
+\node[anchor=north,font=\scriptsize\bfseries] at (axis cs:4.5,-.085) {GRU};
+\node[anchor=north,font=\scriptsize\bfseries] at (axis cs:16.5,-.085) {JEPA};
+\node[anchor=north,font=\scriptsize\bfseries] at (axis cs:28.5,-.085) {Attn.};
+\node[anchor=north,font=\scriptsize\bfseries] at (axis cs:40.5,-.085) {RNN};
+\end{axis}
+\node[anchor=north,font=\scriptsize] at (current bounding box.south)
+ {F: forward KL\quad R: reverse KL\quad J: JS\quad T: sampled teacher token\quad S: state matching};
+\end{tikzpicture}

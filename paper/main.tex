@@ -1,0 +1,120 @@
+\documentclass[10pt,letterpaper,twocolumn]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+% Keep inline notation at text weight. Set off the derivations and numerical budget.
+\AddToHook{env/equation/begin}{\boldmath}
+\AddToHook{env/equation*/begin}{\boldmath}
+\AddToHook{env/gather*/begin}{\boldmath}
+\usepackage[margin=0.75in,top=0.8in,bottom=0.85in,columnsep=0.25in]{geometry}
+\usepackage{microtype}
+\usepackage{placeins}
+\usepackage{booktabs,array,tabularx,multirow}
+\usepackage{xcolor,colortbl}
+\usepackage{siunitx}
+\usepackage{graphicx}
+\usepackage{adjustbox}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing,backgrounds,fit,shapes.geometric,shapes.misc,patterns}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots,fillbetween,colormaps}
+\usepackage[font=small,labelfont=bf,labelsep=period,skip=5pt]{caption}
+\usepackage[round,sort&compress]{natbib}
+\usepackage[skins,breakable]{tcolorbox}
+\usepackage[colorlinks=true,linkcolor=teal!45!black,citecolor=teal!45!black,urlcolor=teal!45!black]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+
+% ---- tables ------------------------------------------------------------
+\definecolor{tabband}{HTML}{EBEFF4}
+\definecolor{tabkey}{HTML}{DCEAF7}
+\newcommand{\tgroup}[2]{\multicolumn{#1}{@{}l}{\itshape #2}\\}
+\newcommand{\key}[1]{\cellcolor{tabkey}\textbf{#1}}
+\sisetup{detect-weight=true,mode=text,group-digits=false}
+
+% ---- figures -------------------------------------------------------------
+\input{figures/plotstyle}
+\newcommand{\panel}[2]{\textbf{#1}\hspace{0.45em}\textbf{#2}}
+\newcommand{\fitfig}[1]{\begin{adjustbox}{max width=\linewidth}\input{#1}\end{adjustbox}}
+
+% ---- propositions sit on a light band with a thin teal rule ------------------
+\tcbset{propstyle/.style={enhanced,breakable,sharp corners,colback=teal!3!white,frame hidden,
+  borderline west={1.2pt}{0pt}{teal!55!black},boxrule=0pt,left=5pt,right=4pt,top=2pt,bottom=2pt,
+  before skip=6pt plus 2pt,after skip=6pt plus 2pt}}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}
+\tcolorboxenvironment{proposition}{propstyle}
+
+\newcommand{\I}{I}
+\newcommand{\bits}{\,\mathrm{bits}}
+\newcommand{\perwrite}{1.062}
+\newcommand{\ceil}{4.248}
+\DeclareMathOperator{\JS}{JS}
+
+\setlength{\emergencystretch}{2em}
+\renewcommand{\topfraction}{0.92}\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.06}\renewcommand{\floatpagefraction}{0.8}
+\setcounter{topnumber}{3}\setcounter{totalnumber}{4}\setcounter{dbltopnumber}{3}
+\renewcommand{\dbltopfraction}{0.92}\renewcommand{\dblfloatpagefraction}{0.8}
+\setlist{itemsep=1pt,topsep=3pt,leftmargin=1.2em}
+
+\hypersetup{pdftitle={Information Echo: State Recoverability in Memory as Channels},
+            pdfsubject={Version 1.2},
+            pdfauthor={Ameer M. Ibrahim Osman, Amjad Osman}}
+
+\begin{document}
+\onecolumn
+\begingroup
+\begin{center}
+{\Large\bfseries Information Echo: State Recoverability in Memory as Channels\par}\vspace{6pt}
+{\normalsize Ameer M.\ Ibrahim Osman}\ \ {\small\texttt{\href{mailto:ameer@vierla.com}{ameer@vierla.com}}}\qquad
+{\normalsize Amjad Osman}\ \ {\small\texttt{\href{mailto:amjad@vierla.com}{amjad@vierla.com}}}\par\vspace{2pt}
+{\small\raisebox{-1.8pt}[11pt][4pt]{\includegraphics[height=10pt]{figures/vierla.png}}\enspace Vierla Inc.\par}\vspace{4pt}
+{\small Version 1.2\quad$\cdot$\quad \href{https://doi.org/10.5281/zenodo.25112748}{\raisebox{-1.8pt}{\includegraphics[height=10pt]{figures/pdf/zenodo}}\enspace\texttt{10.5281/zenodo.25112748}}%
+\quad$\cdot$\quad\href{https://github.com/Vierla/info-echo}{\raisebox{-1.8pt}{\includegraphics[height=10pt]{figures/pdf/github}}\enspace\texttt{github.com/Vierla/info-echo}}\par}
+\end{center}
+\vspace{2pt}
+\begin{tcolorbox}[colback=white,colframe=black!40,boxrule=0.5pt,arc=2pt,left=6pt,right=6pt,top=3pt,bottom=4pt]
+\input{sections/00-abstract}
+\end{tcolorbox}
+\vspace{4pt}
+\noindent\begin{minipage}{\textwidth}
+\centering
+\includegraphics[width=0.96\textwidth]{figures/pdf/fig-one}
+\captionsetup{hypcap=false}\captionof{figure}{\textbf{The two settings of this paper.}
+\textbf{A.}~Four tagged writes (each worth $\perwrite$ bits to a learner that sees them through input flips) and four blanks. The tagged experiment pairs a recording of $M_8$ with the model's answers. The separate Gaussian experiment hands a writer's state and a current observation to a fresh receiver. Rings mark which rounds a state descends from.
+\textbf{B.}~Distillation. A frozen teacher reads the clean writes $F$; the student reads the flipped writes $G$ (red: a flipped bit). At evaluation the teacher is absent. Inset: the GRU's state ($Z^*$) and answers ($\hat F^*$) under forward KL at update $1{,}000$ (\cref{tab:main}).}
+\label{fig:overview}
+\end{minipage}
+\vspace{4pt}
+\endgroup
+\twocolumn
+\input{sections/01-introduction}
+\input{sections/02-measurement}
+\input{sections/03-design}
+\input{sections/04-validation}
+\input{sections/05-producer}
+\input{sections/06-distillation}
+\input{sections/07-tests}
+\input{sections/08-related}
+\input{sections/09-discussion}
+
+{\fontsize{8}{9.0}\selectfont\setlength{\bibsep}{2pt plus 1pt}
+\bibliographystyle{abbrvnat}
+\bibliography{refs}
+}
+
+\clearpage
+\appendix
+\input{sections/A-proofs}
+\input{sections/B-protocols}
+\input{sections/C-frozen}
+\input{sections/D-gaussian}
+\input{sections/E-students}
+\input{sections/F-data}
+
+\end{document}

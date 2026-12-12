@@ -1,0 +1,30 @@
+% Evolution of the six GRU preparations during teaching, and the students' discharge poles
+\begin{tikzpicture}
+\begin{axis}[name=A, at={(0,0)}, anchor=south west, width=8.6cm, height=5.0cm, scale only axis=false, xmin=0, xmax=1000, ymin=0, ymax=4.6, xlabel={Training updates}, ylabel={Information (bits)},
+  grid=major, title={\panel{A}{State and native answers}}, legend style={at={(0.5,-0.24)}, anchor=north, legend columns=3, font=\scriptsize}, legend cell align=left]
+\addplot[name path=cs, draw=none, forget plot] table[x=updates, y=cleared_state, col sep=comma] {figures/data/t-train.csv};
+\addplot[name path=ca, draw=none, forget plot] table[x=updates, y=cleared_answers, col sep=comma] {figures/data/t-train.csv};
+\addplot[fill=cCleared, fill opacity=.13, draw=none, forget plot] fill between[of=cs and ca];
+\addplot[cTeacher, very thick] table[x=updates, y=intact_state, col sep=comma] {figures/data/t-train.csv}; \addlegendentry{intact, state}
+\addplot[cTeacher, very thick, dashed] table[x=updates, y=intact_answers, col sep=comma] {figures/data/t-train.csv}; \addlegendentry{intact, answers}
+\addplot[cCleared, very thick, mark=square*, mark size=1.2pt, mark repeat=4] table[x=updates, y=cleared_state, col sep=comma] {figures/data/t-train.csv}; \addlegendentry{cleared, state}
+\addplot[cCleared, very thick, dashed, mark=square, mark size=1.4pt, mark repeat=4] table[x=updates, y=cleared_answers, col sep=comma] {figures/data/t-train.csv}; \addlegendentry{cleared, answers}
+\addplot[cDonor, thick, dashed] table[x=updates, y=donor_answers, col sep=comma] {figures/data/t-train.csv}; \addlegendentry{donor, answers}
+\draw[<->, thick] (axis cs:960,0.16) -- (axis cs:960,4.15);
+\node[font=\footnotesize\bfseries, align=right, anchor=center, fill=white, inner sep=1.5pt] at (axis cs:600,1.05) {State minus answers\\$4.03$ bits};
+\end{axis}
+\begin{axis}[at={(10.2cm,0)}, anchor=south west, width=5.6cm, height=5.0cm, scale only axis=false, xmin=0.6, xmax=1.0, ymin=-0.5, ymax=8, xlabel={Pole modulus $|\zeta|$}, ylabel={Pole angle $\psi$ (degrees)},
+  grid=major, title={\panel{B}{Student discharge poles}}, clip=false]
+\addplot[only marks, mark=*, mark size=2.6pt, fill=cIntact, draw=cK!70] coordinates {(0.953,0.4)};
+\addplot[only marks, mark=diamond*, mark size=3pt, fill=cLabels, draw=cK!70] coordinates {(0.959,0.3)};
+\addplot[only marks, mark=triangle*, mark size=3pt, fill=cG, draw=cK!70, mark options={rotate=180}] coordinates {(0.958,0.5)};
+\addplot[only marks, mark=square*, mark size=2.6pt, fill=cCleared, draw=cK!70] coordinates {(0.687,6.6)};
+\addplot[only marks, mark=pentagon*, mark size=3pt, fill=cDonor, draw=cK!70] coordinates {(0.641,4.6)};
+\draw[cK!70] (axis cs:1,-0.5) -- (axis cs:1,8);
+\node[font=\scriptsize, anchor=west] at (axis cs:0.692,6.6) {cleared, amplitude $0.30$};
+\node[font=\scriptsize, anchor=west] at (axis cs:0.646,4.6) {donor, amplitude $0.35$};
+\draw[cK!65,thin] (axis cs:.956,.53)--(axis cs:.912,1.3);
+\node[font=\scriptsize, anchor=east, align=right] at (axis cs:0.945,1.9) {intact $0.89$, labels $0.93$,\\ before adaptation $0.96$};
+\node[font=\scriptsize, anchor=north east] at (axis cs:0.995,7.9) {unit circle};
+\end{axis}
+\end{tikzpicture}

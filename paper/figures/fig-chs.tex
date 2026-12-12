@@ -1,0 +1,62 @@
+% collide / shrink / hide: exact recording densities over blank delay and information
+\begin{tikzpicture}
+\node[anchor=west, fill=paneltint, text width=\dimexpr\textwidth-26pt\relax, inner sep=3pt, font=\small\bfseries] at (-0.35,5.95)
+  {Endpoint recording densities $p(z\mid d)$\hfill\mdseries\footnotesize $M_t=\alpha M_{t-1}+X_t,\ \ Z=M+\xi,\ \ \xi\sim\mathcal N(0,0.05^2)$};
+\pgfplotsset{ridge2/.style={width=5.6cm, height=5.4cm, xlabel={recorded $Z$}, ymin=-0.2, ymax=9.0, ytick={0,2,4,6,8},
+  axis lines=left, axis line style={gray!60}, clip=false, title style={align=center}, tick label style={font=\scriptsize}}}
+\begin{axis}[ridge2, name=A, at={(0,0)}, xmin=-4.6, xmax=4.6, ylabel={blank updates $d$}, ylabel style={font=\footnotesize},
+  title={\panel{A}{Equal weights}\\[1pt]\mdseries\scriptsize 16 histories $\to$ 5 levels of sizes $1{:}4{:}6{:}4{:}1$\\ \mdseries\scriptsize $2.03$ bits at every delay}]
+\addplot[draw=cN!70, line width=.35pt, fill=white] table[x=z, y expr={0.85*\thisrow{p}+8}] {figures/data/an-ridge-a1-d8.dat} -- cycle;
+\addplot[draw=none, fill=cA, fill opacity=0.10] table[x=z, y expr={0.85*\thisrow{p}+8}] {figures/data/an-ridge-a1-d8.dat} -- cycle;
+\addplot[draw=cN!70, line width=.35pt, fill=white] table[x=z, y expr={0.85*\thisrow{p}+7}] {figures/data/an-ridge-a1-d7.dat} -- cycle;
+\addplot[draw=none, fill=cA, fill opacity=0.14] table[x=z, y expr={0.85*\thisrow{p}+7}] {figures/data/an-ridge-a1-d7.dat} -- cycle;
+\addplot[draw=cN!70, line width=.35pt, fill=white] table[x=z, y expr={0.85*\thisrow{p}+6}] {figures/data/an-ridge-a1-d6.dat} -- cycle;
+\addplot[draw=none, fill=cA, fill opacity=0.18] table[x=z, y expr={0.85*\thisrow{p}+6}] {figures/data/an-ridge-a1-d6.dat} -- cycle;
+\addplot[draw=cN!70, line width=.35pt, fill=white] table[x=z, y expr={0.85*\thisrow{p}+5}] {figures/data/an-ridge-a1-d5.dat} -- cycle;
+\addplot[draw=none, fill=cA, fill opacity=0.22] table[x=z, y expr={0.85*\thisrow{p}+5}] {figures/data/an-ridge-a1-d5.dat} -- cycle;
+\addplot[draw=cN!70, line width=.35pt, fill=white] table[x=z, y expr={0.85*\thisrow{p}+4}] {figures/data/an-ridge-a1-d4.dat} -- cycle;
+\addplot[draw=none, fill=cA, fill opacity=0.26] table[x=z, y expr={0.85*\thisrow{p}+4}] {figures/data/an-ridge-a1-d4.dat} -- cycle;
+\addplot[draw=cN!70, line width=.35pt, fill=white] table[x=z, y expr={0.85*\thisrow{p}+3}] {figures/data/an-ridge-a1-d3.dat} -- cycle;
+\addplot[draw=none, fill=cA, fill opacity=0.30] table[x=z, y expr={0.85*\thisrow{p}+3}] {figures/data/an-ridge-a1-d3.dat} -- cycle;
+\addplot[draw=cN!70, line width=.35pt, fill=white] table[x=z, y expr={0.85*\thisrow{p}+2}] {figures/data/an-ridge-a1-d2.dat} -- cycle;
+\addplot[draw=none, fill=cA, fill opacity=0.34] table[x=z, y expr={0.85*\thisrow{p}+2}] {figures/data/an-ridge-a1-d2.dat} -- cycle;
+\addplot[draw=cN!70, line width=.35pt, fill=white] table[x=z, y expr={0.85*\thisrow{p}+1}] {figures/data/an-ridge-a1-d1.dat} -- cycle;
+\addplot[draw=none, fill=cA, fill opacity=0.38] table[x=z, y expr={0.85*\thisrow{p}+1}] {figures/data/an-ridge-a1-d1.dat} -- cycle;
+\addplot[draw=cN!70, line width=.35pt, fill=white] table[x=z, y expr={0.85*\thisrow{p}+0}] {figures/data/an-ridge-a1-d0.dat} -- cycle;
+\addplot[draw=none, fill=cA, fill opacity=0.42] table[x=z, y expr={0.85*\thisrow{p}+0}] {figures/data/an-ridge-a1-d0.dat} -- cycle;
+\end{axis}
+\begin{axis}[ridge2, name=B, at={(5.55cm,0)}, xmin=-2.2, xmax=2.2,
+  title={\panel{B}{Geometric weights ($\alpha=0.5$)}\\[1pt]\mdseries\scriptsize 16 distinct levels; each blank halves the gaps\\ \mdseries\scriptsize $3.95$, $2.40$ and $0.79$ bits at $d=0,2,4$}]
+\addplot[draw=cN!70, line width=.35pt, fill=white] table[x=z, y expr={0.85*\thisrow{p}+8}] {figures/data/an-ridge-a05-d8.dat} -- cycle;
+\addplot[draw=none, fill=cA, fill opacity=0.10] table[x=z, y expr={0.85*\thisrow{p}+8}] {figures/data/an-ridge-a05-d8.dat} -- cycle;
+\addplot[draw=cN!70, line width=.35pt, fill=white] table[x=z, y expr={0.85*\thisrow{p}+7}] {figures/data/an-ridge-a05-d7.dat} -- cycle;
+\addplot[draw=none, fill=cA, fill opacity=0.14] table[x=z, y expr={0.85*\thisrow{p}+7}] {figures/data/an-ridge-a05-d7.dat} -- cycle;
+\addplot[draw=cN!70, line width=.35pt, fill=white] table[x=z, y expr={0.85*\thisrow{p}+6}] {figures/data/an-ridge-a05-d6.dat} -- cycle;
+\addplot[draw=none, fill=cA, fill opacity=0.18] table[x=z, y expr={0.85*\thisrow{p}+6}] {figures/data/an-ridge-a05-d6.dat} -- cycle;
+\addplot[draw=cN!70, line width=.35pt, fill=white] table[x=z, y expr={0.85*\thisrow{p}+5}] {figures/data/an-ridge-a05-d5.dat} -- cycle;
+\addplot[draw=none, fill=cA, fill opacity=0.22] table[x=z, y expr={0.85*\thisrow{p}+5}] {figures/data/an-ridge-a05-d5.dat} -- cycle;
+\addplot[draw=cN!70, line width=.35pt, fill=white] table[x=z, y expr={0.85*\thisrow{p}+4}] {figures/data/an-ridge-a05-d4.dat} -- cycle;
+\addplot[draw=none, fill=cA, fill opacity=0.26] table[x=z, y expr={0.85*\thisrow{p}+4}] {figures/data/an-ridge-a05-d4.dat} -- cycle;
+\addplot[draw=cN!70, line width=.35pt, fill=white] table[x=z, y expr={0.85*\thisrow{p}+3}] {figures/data/an-ridge-a05-d3.dat} -- cycle;
+\addplot[draw=none, fill=cA, fill opacity=0.30] table[x=z, y expr={0.85*\thisrow{p}+3}] {figures/data/an-ridge-a05-d3.dat} -- cycle;
+\addplot[draw=cN!70, line width=.35pt, fill=white] table[x=z, y expr={0.85*\thisrow{p}+2}] {figures/data/an-ridge-a05-d2.dat} -- cycle;
+\addplot[draw=none, fill=cA, fill opacity=0.34] table[x=z, y expr={0.85*\thisrow{p}+2}] {figures/data/an-ridge-a05-d2.dat} -- cycle;
+\addplot[draw=cN!70, line width=.35pt, fill=white] table[x=z, y expr={0.85*\thisrow{p}+1}] {figures/data/an-ridge-a05-d1.dat} -- cycle;
+\addplot[draw=none, fill=cA, fill opacity=0.38] table[x=z, y expr={0.85*\thisrow{p}+1}] {figures/data/an-ridge-a05-d1.dat} -- cycle;
+\addplot[draw=cN!70, line width=.35pt, fill=white] table[x=z, y expr={0.85*\thisrow{p}+0}] {figures/data/an-ridge-a05-d0.dat} -- cycle;
+\addplot[draw=none, fill=cA, fill opacity=0.42] table[x=z, y expr={0.85*\thisrow{p}+0}] {figures/data/an-ridge-a05-d0.dat} -- cycle;
+\end{axis}
+\begin{axis}[name=C, at={(11.55cm,0.2cm)}, width=5.9cm, height=4.9cm,
+  title={\panel{C}{Information in bits}},
+  xlabel={blank updates $d$}, ylabel={$I(X_{1:4};Z)$ (bits)}, xmin=0, xmax=8, ymin=0, ymax=4.5, ytick={0,1,2,3,4},
+  grid=major, legend columns=3, legend style={at={(0.5,-0.3)}, anchor=north, fill=white, fill opacity=.85, text opacity=1}, legend cell align=left]
+\addplot[cK!60, densely dotted, forget plot] coordinates {(0,4) (8,4)};
+\node[font=\scriptsize, anchor=south east] at (axis cs:8,4) {noiseless, $\alpha=0.5,0.7$};
+\addplot[cGreen, very thick, mark=square*, mark size=1.4pt] table[x=delay, y=a1, col sep=comma] {figures/data/fig1-delay.csv};
+\addlegendentry{$\alpha=1$}
+\addplot[cB, thick, mark=triangle*, mark size=1.8pt] table[x=delay, y=a07, col sep=comma] {figures/data/fig1-delay.csv};
+\addlegendentry{$\alpha=0.7$}
+\addplot[cE, thick, mark=*, mark size=1.4pt] table[x=delay, y=a05, col sep=comma] {figures/data/fig1-delay.csv};
+\addlegendentry{$\alpha=0.5$}
+\end{axis}
+\end{tikzpicture}

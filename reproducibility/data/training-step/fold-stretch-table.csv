@@ -1,0 +1,62 @@
+group,system,n,blank_ratio_med,blank_ratio_max,blank_frac_stretched,blank_rank_corr,blank_affine_R2,write_branch_dependence,class
+x2c,hash,1,1.0007,2.1257,0.5019,0.0152,0.1244,0.7508,scramble
+x2c,leaky0.7,1,0.7,0.7,0.0,1.0,1.0,0.0,fold (contraction)
+x2c,overwrite,1,1.0,1.0,0.0,1.0,1.0,0.7152,store (isometry)
+x2c,parity1,1,1.0,1.0,0.0,,1.0,1.0,store (isometry)
+x2c,scrambled,1,1.0,1.0,0.0,1.0,1.0,0.0,store (isometry)
+x2c,shift_reg,1,1.0,1.0,0.0,1.0,1.0,0.0,store (isometry)
+x2c,summation,1,1.0,1.0,0.0,0.9989,1.0,0.0,store (isometry)
+x2c,tanh_chaos,1,1.0131,2.1238,0.5461,0.879,0.8861,0.0887,stretch+fold
+x2c,xor2,1,1.0,1.0,0.0,1.0,1.0,1.0,store (isometry)
+producers,attention-random,5,0.9995,1.0,0.0,1.0,1.0,0.0,store (isometry)
+producers,attention-trained,5,0.999,1.0,0.0,1.0,1.0,0.0002,store (isometry)
+producers,decay_bank-fixed,5,0.8809,0.9452,0.0,0.9986,1.0,0.0,fold (contraction)
+producers,gru-N8-alpha1.0,5,1.006,1.4749,0.5198,0.992,0.9985,0.1995,stretch+fold
+producers,hebbian-random,5,1.0,1.0,0.0,1.0,1.0,0.0,store (isometry)
+producers,hebbian-trained,5,1.0,1.0,0.0,1.0,1.0,0.0,store (isometry)
+producers,kda-random,5,0.8753,0.8839,0.0,0.9999,1.0,0.0068,fold (contraction)
+producers,kda-trained,5,0.9558,0.9715,0.0,0.9999,1.0,0.0053,fold (contraction)
+producers,leaky-alpha0.5,5,0.5,0.5,0.0,0.9999,1.0,0.0,fold (contraction)
+producers,leaky-alpha0.7,5,0.7,0.7,0.0,1.0,1.0,0.0,fold (contraction)
+producers,leaky-alpha0.9,5,0.9,0.9,0.0,1.0,1.0,0.0,fold (contraction)
+producers,leaky-alpha1.0,5,1.0,1.2939,0.0383,0.9994,1.0,0.0,store (isometry)
+producers,lstm-N8-alpha1.0,5,1.0604,1.5584,0.6382,0.9907,0.9997,0.3503,stretch+fold
+producers,selective_ssm-random,5,0.8003,0.8799,0.0,0.998,1.0,0.0002,fold (contraction)
+producers,selective_ssm-trained,5,0.9199,0.9595,0.0,0.9991,1.0,0.0042,fold (contraction)
+producers,uniform-fixed,5,1.0,1.2793,0.035,0.9992,1.0,0.0,store (isometry)
+randinit,gru / random-init,10,0.5972,0.6372,0.0,0.9985,1.0,0.0064,fold (contraction)
+randinit,gru / trained,10,1.0036,1.5005,0.5126,0.9846,0.9982,0.2119,stretch+fold
+randinit,lstm / random-init,10,0.611,0.6616,0.0,0.9979,1.0,0.0445,fold (contraction)
+randinit,lstm / trained,10,1.0646,1.5304,0.7121,0.988,0.9997,0.3767,stretch+fold
+students,cleared,24,0.8638,1.0016,0.0,0.9907,0.9995,0.1759,fold (contraction)
+students,donor,6,0.8892,1.0025,0.0,0.9938,0.9996,0.1773,fold (contraction)
+students,intact,24,0.9877,1.0248,0.0858,0.9991,0.9999,0.1976,fold (contraction)
+students,labels,6,0.9925,1.0305,0.207,0.9992,0.9998,0.2185,stretch+fold
+students,prepared(u0),6,0.9947,1.0403,0.2742,0.9993,0.9998,0.2473,stretch+fold
+students,random-init,6,0.6138,0.6571,0.0,0.998,1.0,0.0066,fold (contraction)
+students,random-init-teacher,6,0.6107,0.6656,0.0,0.9984,1.0,0.0066,fold (contraction)
+students,teacher,6,0.9947,1.0416,0.2752,0.9992,0.9997,0.2034,stretch+fold
+spreading,kda / cleared,3,0.9337,0.9999,0.0,0.9505,1.0,0.0895,fold (contraction)
+spreading,kda / intact,3,0.9617,1.0,0.0,0.9845,1.0,0.0451,fold (contraction)
+spreading,kda / random-init,3,0.9442,1.0,0.0,0.9584,1.0,0.0743,fold (contraction)
+spreading,lstm / cleared,3,0.9663,1.147,0.0566,0.9982,1.0,0.6477,fold (contraction)
+spreading,lstm / intact,3,1.0565,1.3402,0.86,0.9964,0.9998,0.6618,stretch+fold
+spreading,lstm / random-init,3,0.5997,0.6525,0.0,0.9958,1.0,0.0035,fold (contraction)
+spreading,selective_ssm / cleared,1,0.6567,0.9578,0.0,0.9577,1.0,0.2546,fold (contraction)
+spreading,selective_ssm / intact,1,0.9314,0.9759,0.0,0.9605,1.0,0.0308,fold (contraction)
+spreading,selective_ssm / random-init,3,0.8516,0.9797,0.0,0.9535,1.0,0.0019,fold (contraction)
+spreading,transformer / cleared,3,1.0012,1.0192,1.0,1.0,1.0,0.4672,stretch+fold
+spreading,transformer / intact,3,1.0182,1.068,1.0,0.9991,1.0,0.5448,stretch+fold
+spreading,transformer / random-init,3,1.0,1.0,0.9825,1.0,1.0,0.0001,stretch+fold
+x3,gru / D2,10,0.9961,1.4019,0.4373,0.9984,0.9994,0.2385,stretch+fold
+x3,gru / D4,9,1.0354,1.4345,0.852,0.994,0.9973,0.0568,stretch+fold
+x3,gru / D8,10,1.063,1.7302,0.8697,0.9802,0.9895,0.0495,stretch+fold
+x3,leaky / D2,10,0.9729,0.9809,0.0,0.9996,1.0,0.0,fold (contraction)
+x3,leaky / D4,10,0.9822,0.9871,0.0,0.9996,1.0,0.0,fold (contraction)
+x3,leaky / D8,10,0.9912,0.9961,0.0,0.9987,1.0,0.0,fold (contraction)
+x3,lru / D2,10,0.9814,0.9814,0.0,1.0,1.0,0.0,fold (contraction)
+x3,lru / D4,10,0.9922,0.9957,0.0,1.0,1.0,0.0,fold (contraction)
+x3,lru / D8,10,0.9915,0.9957,0.0,1.0,1.0,0.0,fold (contraction)
+x3,lstm / D2,10,1.0064,2.0049,0.5296,0.9695,0.9917,0.08,stretch+fold
+x3,lstm / D4,10,1.0242,1.471,0.8638,0.9971,0.9986,0.0594,stretch+fold
+x3,lstm / D8,10,1.0476,1.4848,0.9378,0.9942,0.9977,0.0408,stretch+fold

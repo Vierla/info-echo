@@ -1,0 +1,78 @@
+% Reset timing in the tagged experiments (three panels)
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\footnotesize, >={Stealth[length=1.7mm]},
+  st/.style={circle, draw=cK!65, fill=white, minimum size=6.2mm, inner sep=0pt, font=\scriptsize},
+  tok/.style={draw=#1!80!black, fill=#1!12, rounded corners=1.5pt, inner sep=1.6pt, font=\scriptsize\ttfamily},
+  hdr/.style={font=\small\bfseries, anchor=west},
+  grp/.style={draw=gray!70, rounded corners=3pt, fill=white},
+  sbox/.style={draw=#1!70!black, rounded corners=2pt, line width=.5pt, fill=#1!12, align=center, inner sep=3pt}]
+\def\dx{1.12}\def\xo{3.75}
+\def\ring#1#2{\edef\rlist{#2}\foreach \c [count=\k] in \rlist {\draw[\c, line width=.75pt] (#1) circle ({0.30+0.032*\k});}}
+\def\letter#1#2#3{\node[fill=cK, text=white, font=\scriptsize\bfseries, inner sep=2.2pt, rounded corners=1pt] at (0.1,#2) {#1};
+  \node[hdr] at (0.35,#2) {#3};}
+% ---------- A ----------
+\letter{A}{9.35}{Tagged events and their write identities}
+\draw[gray!50] (7.25,9.35) -- (16.9,9.35);
+\foreach \x/\w/\t in {0/4/{Writes: $\Pi=(3,1,4,2)$}, 4/4/Blanks, 8/4/Queries} {
+  \pgfmathsetmacro{\xa}{\xo+\x*\dx-0.5*\dx+0.04}\pgfmathsetmacro{\xb}{\xo+(\x+\w)*\dx-0.5*\dx-0.04}
+  \fill[paneltint, rounded corners=3pt] (\xa,7.25) rectangle (\xb,9.0);
+  \draw[gray!65, rounded corners=3pt] (\xa,7.25) rectangle (\xb,9.0);
+  \node[font=\scriptsize\bfseries] at ({(\xa+\xb)/2},8.78) {\t};}
+\node[anchor=east] at (3.05,8.12) {Event input}; \node[anchor=east] at (3.05,7.68) {Event $t$}; \node[anchor=east] at (3.05,7.38) {Previous answer};
+\foreach \i/\c/\s in {1/cA/3:10,2/cGreen/1:01,3/cE/4:11,4/cN/2:00} {
+  \node[font=\scriptsize, text=\c] at ({\xo+(\i-1)*\dx},8.47) {$x_{\i}$};
+  \node[tok=\c] at ({\xo+(\i-1)*\dx},8.12) {\s};}
+\foreach \i in {5,...,8} \node[font=\scriptsize] at ({\xo+(\i-1)*\dx},8.12) {blank};
+\foreach \i/\p in {9/start,10/ans.\,1,11/ans.\,2,12/ans.\,3} {
+  \pgfmathtruncatemacro{\q}{\i-8}
+  \node[font=\scriptsize] at ({\xo+(\i-1)*\dx},8.12) {query \q};
+  \node[font=\scriptsize] at ({\xo+(\i-1)*\dx},7.38) {\p};}
+\foreach \i in {1,...,12} \node[font=\scriptsize] at ({\xo+(\i-1)*\dx},7.68) {\i};
+% ---------- B ----------
+\letter{B}{6.85}{Reset mask and post-event state}
+\draw[gray!50] (6.1,6.85) -- (12.6,6.85);
+\node[font=\scriptsize, anchor=east] at (16.9,6.85) {$\rho^{(a)}_t=1$: reset before $t$;\ \ $0$: carry};
+\foreach \row/\y/\col/\name/\who/\mask in {
+   0/5.75/cA/{Producer $f_P$}/P/{1,1,1,1,0,0,0,0,0,0,0,0},
+   1/4.35/cTeacher/{Teacher $f_T$}/T/{1,1,1,1,1,1,1,1,1,1,1,1},
+   2/2.95/cStudent/{Student control $f_S$}/S/{0,0,0,0,0,0,0,0,1,0,0,0}} {
+  \fill[\col!6, rounded corners=3pt] (0.05,\y-0.62) rectangle (16.9,\y+0.62);
+  \draw[\col!70!black, rounded corners=3pt, line width=.55pt] (0.05,\y-0.62) rectangle (16.9,\y+0.62);
+  \node[anchor=west, font=\small\bfseries] at (0.2,\y+0.2) {\name};
+  \node[anchor=west, font=\scriptsize] at (0.2,\y-0.25) {$\rho^{(\who)}_t$, then $M^{\who}_t$};
+  \foreach \m [count=\t] in \mask {\node[font=\scriptsize, text=cK!80] at ({\xo+(\t-1)*\dx},\y+0.45) {\m};}
+}
+% producer: cleared before each write -> only the last write's ring
+\foreach \t/\rings in {1/{cA},2/{cGreen},3/{cE},4/{cN},5/{cN},6/{cN},7/{cN},8/{cN},9/{cN},10/{cN},11/{cN},12/{cN}} {
+  \node[st] (p\t) at ({\xo+(\t-1)*\dx},5.62) {$M^P_{\t}$}; \ring{p\t}{\rings}}
+% teacher: cleared before every event -> only the current write's ring, none after the writes
+\foreach \t/\rings in {1/{cA},2/{cGreen},3/{cE},4/{cN}} {\node[st] (q\t) at ({\xo+(\t-1)*\dx},4.22) {$M^T_{\t}$}; \ring{q\t}{\rings}}
+\foreach \t in {5,...,12} \node[st] at ({\xo+(\t-1)*\dx},4.22) {$M^T_{\t}$};
+% student control: carries everything, reset once before the first query
+\foreach \t/\rings in {1/{cA},2/{cA,cGreen},3/{cA,cGreen,cE},4/{cA,cGreen,cE,cN},5/{cA,cGreen,cE,cN},6/{cA,cGreen,cE,cN},7/{cA,cGreen,cE,cN},8/{cA,cGreen,cE,cN}} {
+  \node[st] (s\t) at ({\xo+(\t-1)*\dx},2.82) {$M^S_{\t}$}; \ring{s\t}{\rings}}
+\foreach \t in {9,...,12} \node[st] at ({\xo+(\t-1)*\dx},2.82) {$M^S_{\t}$};
+\draw[cA!80!black, dashed, line width=.7pt] ({\xo+7.5*\dx},2.40) -- ({\xo+7.5*\dx},3.57);
+\node[font=\scriptsize, anchor=west] at (0.1,2.08) {Ring colour = write origin, one ring per write, oldest inside; the row gives the system.};
+\node[font=\scriptsize, anchor=east, text=cA!80!black] at (16.9,1.74) {Dashed line: record the state at $t=8$, then reset at $t=9$.};
+% ---------- C ----------
+\begin{scope}[yshift=-0.32cm]
+\letter{C}{1.45}{Reset, update and readout}
+\draw[gray!50] (5.5,1.45)--(16.9,1.45);
+\fill[cA!4,rounded corners=3pt] (.05,-1.70) rectangle (16.9,1.08);
+\draw[cA!65!black,rounded corners=3pt] (.05,-1.70) rectangle (16.9,1.08);
+\node[sbox=cA,minimum width=3.25cm,minimum height=.98cm] (choose) at (2.10,-.12) {\textbf{Select previous state}\\$\rho_t=0:\ M_{t-1}$\quad $\rho_t=1:\ M_{\rm init}$};
+\node[sbox=cA,minimum width=2.15cm,minimum height=.98cm] (update) at (6.50,-.12) {\textbf{Update}\\$M_t=f_a(\widetilde M_{t-1},X_t)$};
+\node[sbox=cTeacher,minimum width=1.8cm,minimum height=.98cm] (record) at (10.8,-.12) {\textbf{Record}\\$\mathcal R$};
+\node[sbox=cStudent,minimum width=1.8cm,minimum height=.98cm] (read) at (15.04,-.12) {\textbf{Receiver}\\readout};
+\draw[->] (choose.east)--node[above]{$\widetilde M_{t-1}$}(update.west);
+\draw[->] (update.east)--node[above]{$M_t$}(record.west);
+\draw[->] (record.east)--node[above]{$Z_t$ or $Z_{t+1}$}(read.west);
+\node[font=\scriptsize] (event) at (6.5,.85) {current event $X_t$};
+\draw[->] (event.south)--(update.north);
+\node[font=\scriptsize] (noise) at (10.8,.85) {noise $\xi$, optional current input};
+\draw[->] (noise.south)--(record.north);
+\node[anchor=west,font=\footnotesize] at (.30,-1.12) {Replay prefixes come from the fixed initial student. On-policy prefixes come from the adapting student.};
+\node[anchor=west,font=\footnotesize] at (.30,-1.48) {Native answers use the student's own prefixes. Likelihood scoring uses the true prefixes.};
+\end{scope}
+\end{tikzpicture}}

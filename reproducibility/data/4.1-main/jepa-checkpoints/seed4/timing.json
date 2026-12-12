@@ -1,0 +1,15 @@
+{
+ "banks_s": 0.017108067986555398,
+ "replay_prefixes_s": 0.5766280469833873,
+ "qualification_s": 0.22460738601512276,
+ "evaluation_s": 15.390553434059257,
+ "adaptation_updates_s": 37.14611477594008,
+ "total_s": 65.43869376799557,
+ "counts": {
+  "seeds": 1,
+  "pretrainings": 2,
+  "adaptations": 14,
+  "model_updates": 18000,
+  "evaluation_checkpoints": 3
+ }
+}

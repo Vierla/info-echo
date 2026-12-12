@@ -1,0 +1,52 @@
+\section{Validating the design on memories with known answers}\label{sec:validation}
+
+Before the design is used to locate losses in trained students, it should give the right answer where the answer is known. We test it on frozen memories and on memories under scheduled resets.
+
+\paragraph{Memories.}
+We use $160$ frozen memories from nine families, ten per variant and sixteen variants in all (\cref{tab:memories}): linear accumulators with retention $0.5$, $0.7$ and $0.9$, pure summation, a uniform average and a bank of decays; Hebbian, KDA (a delta-rule memory)~\citep{kimi2025}, selective state-space~\citep{gu2023} and attention memories, each both at random initialization and trained; and trained GRU~\citep{cho2014} and LSTM~\citep{hochreiter1997} memories. Trained memories learned the Gaussian session sign of \cref{sec:gaussian} and were then frozen, so nothing in their training rewarded keeping the tagged table. Each memory reads the four tagged writes through a $32$-coordinate port, without input flips, so each write is worth two bits. Its state after $d$ blanks is recorded at $\eta=0.1$ on a label-free scale fixed on a separate identification bank.
+
+\subsection{A reset before every write leaves exactly the last write}
+
+\Cref{prop:buildup}(ii) says that a memory reset before every write can keep at most the last write's two bits. Every one of the $160$ memories keeps exactly those two bits in its noiseless state, and at $\eta=0.1$ none exceeds $2.00$ bits (\cref{fig:perwrite}B); the recorded value at that noise is $1.14$--$2.00$ bits across the sixteen variants (\cref{tab:buildup}). Both statements are consequences of the design, the ceiling by data processing and the equality because the four symbols reach four different states, so this is a check of the measurement pipeline and not a finding about the memories. Left running, every memory keeps more. In the noiseless partition $140$ memories separate all $256$ tables, and the twenty equal-weight memories (summation and the uniform average) keep the $4.06$ bits that \cref{prop:collide}(iii) allows. Running beats reset in all $960$ matched comparisons across the $160$ memories, three delays and two noise levels, including the two memories whose running recording falls below two bits after four blanks (\cref{fig:perwrite}C).
+
+\begin{figure*}[t]
+\centering
+\fitfig{figures/fig-perwrite}
+\caption{\textbf{A reset before every write leaves exactly the last write.} Frozen memories after four clean two-bit writes and four blanks, recording noise $0.1$. \textbf{A}--\textbf{B}:~information about each write, oldest first, with continuous updates (A) or a reset before each write (B); means over ten memories per variant. \textbf{C}:~each memory's joint information under reset and continuous updates, out of eight bits. The diagonal marks equality and the horizontal line one write (two bits).}
+\label{fig:perwrite}
+\end{figure*}
+
+\subsection{How closely do recordings follow a reset schedule?}\label{sec:ladder}
+
+\Cref{tab:budgets} gives the expected budget under a periodic reset before any memory is run. Five families of trained memories (GRU, LSTM, KDA, a selective SSM and a transformer without positional encoding; ten networks each) and six reference variants (four linear retentions, a decay bank and a uniform average) are reset every $w\in\{1,2,3,4,6,8,16\}$ steps or never, on a spreading-code version of the source with two-bit or graded rounds, and read $0$--$64$ blanks after the writes. In the spreading code each round is written through its own vectors in four shared coordinates, and the code was accepted only if a plain running sum keeps the full source entropy, so the code itself never causes a collision.
+
+We compare each observation with the schedule mean at amplitude one, using the three panels in \cref{fig:gradedclear}. Of $240$ cells per trained family, $120$ have budget zero by construction. Across the other $120$ cells, mean absolute errors are $0.0122$ bits for the GRU and $0.0166$ for the LSTM. The largest errors are $0.0795$ and $0.2259$ bits. The six reference variants average $0.0228$ bits over $720$ nonzero cells. At $w=16$ after eight blanks the GRU and LSTM record $4.06$ and $4.05$ bits against a graded budget of $4.0625$.
+
+These are descriptive pilot results. The original GRU export failed during a structural-state summary. The saved information records were recovered for all ten seeds, without forecast acceptance flags. We include every observation regardless of forecast status. Three GRU seeds failed a separate teacher qualification check. Keeping only the other seven gives a mean absolute error of $0.0121$ bits on the nonzero cells.
+
+On the same nonzero cells the KDA, selective SSM and transformer have mean absolute errors of $0.140$, $0.312$ and $1.413$ bits. With no resets or intervening blanks the transformer records $5.37$ of eight bits. A deficit can reflect memory dynamics or the resolution of the read. The distinction becomes particularly clear when the number of blanks changes.
+
+\begin{figure*}[t]
+\centering
+\fitfig{figures/fig-budget}
+\caption{\textbf{Recorded bits against the budget fixed by the reset schedule.} Five trained families (ten networks each) and six reference variants pooled reset every $w$ steps (or never), recorded at noise $0.1$. Black bars give the budget of \cref{tab:budgets}; markers give means over networks, whiskers the range. \textbf{A}:~two-bit rounds read right after the last write. \textbf{B}:~the same read eight blanks later, where any reset period $w\le8$ must erase everything. \textbf{C}:~graded rounds of $1$--$4$ bits read eight blanks later; at $w=16$ the budget is $4.0625$ bits. The bars are expectations over phase and order. The points are measured means and can fluctuate around them.}
+\label{fig:gradedclear}
+\end{figure*}
+
+\subsection{What the per-round readings add}
+
+\paragraph{The joint total exceeds the parts.}
+At four blanks the $\alpha=0.5$ accumulator retains $0.02$, $0.07$, $0.34$ and $1.22$ bits about successive writes, oldest first, while GRU and LSTM memories retain $1.74$--$1.92$ bits about each. Resetting before every write removes the older writes ($0.00$ bits) and raises the newest in the $\alpha=0.5$ memory from $1.22$ to $1.64$ bits, because nothing else now shares its coordinates. The equal-weight memories show the gap between parts and whole most plainly at unlimited resolution. Each write contributes $0.44$ bits, $1.75$ in total, while the state carries $4.06$ bits about the table (\cref{fig:record}). The per-round readings and the total therefore answer different questions, and the design needs both.
+
+\begin{figure*}[t]
+\centering
+\fitfig{figures/fig-record}
+\caption{\textbf{Information about individual writes and about their joint history.} \textbf{A}:~four equally likely assignments of three positive signs and one negative sign; equal weights give all four the same sum, so no reader can say which write was negative. \textbf{B}:~the noiseless pair of counts carries $4.061$ joint bits, of which $1.755$ appear in the four per-write readings and $2.306$ only jointly; $3.939$ bits of the source are absent. \textbf{C}:~per-write information at delay four and noise $0.1$ in the linear accumulator: at retention $0.9$ the oldest write is more readable than either middle one, and a reset before each write at retention $0.5$ removes the older writes and raises the newest from $1.22$ to $1.64$ bits.}
+\label{fig:record}
+\end{figure*}
+
+\paragraph{Collision, shrinkage and recording resolution are different losses.}
+Even the scalar linear memory can lose a past round in three ways: two histories can collide onto one state, their separation can shrink under later updates, and recording noise can hide what separation remains. Only the first is a loss in the state itself. Delay and resolution trade off: immediately after the writes the $\alpha=0.5$ accumulator keeps $7.99$ bits and the $\alpha=0.9$ accumulator only $5.81$, but after eight blanks they keep $0.02$ and $4.57$, because the slower memory starts with its levels closer together and shrinks them more slowly. The scale of the recording matters as well. Summation and the uniform average have the same noiseless partition, yet at $\eta=0.1$ summation keeps $2.60$ bits and the average $4.06$: on summation's uncentred scale the trajectory common to all tables dominates. A recording at a restricted port can also miss distinctions elsewhere in a larger state.
+
+\paragraph{What training changes in the update.}
+Fixing one blank step and comparing, for every pair of histories, their distance after the step with their distance before it shows what training does to the update itself (\cref{tab:foldstretch}). Untrained GRU and LSTM memories act like a strong leak: one blank shrinks the median pair distance to $0.60$ and $0.61$ of its value and pulls no pair apart. Trained, the same architectures hold the median distance at $1.00$ and $1.06$ per blank: they pull $51\%$ and $71\%$ of the pairs apart while shrinking the rest, and keep the ordering of distances almost intact (rank correlation $0.985$ and $0.988$). KDA and the selective SSM, whose gates see only the blank input, move toward an isometry instead and never pull a pair apart, as expected for the full-state contractions in \cref{prop:discharge}.

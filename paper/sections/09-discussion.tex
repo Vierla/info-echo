@@ -1,0 +1,34 @@
+\section{Discussion and limitations}\label{sec:discussion}
+
+\paragraph{Where a past round is lost.}
+Consider three explanations for a missing answer. Equal weights can merge histories with identical counts, making the original order unrecoverable. A leaky accumulator can preserve a different state for each history while shrinking their distances below a useful recording resolution. A GRU can also preserve readable distinctions after learning to give almost the same answer across histories. Joint and per-write reads distinguish these cases in our controls. Marginals alone cannot identify jointly encoded relations.
+
+\paragraph{Which party carried the content.}
+A teacher can change the student's behaviour on future episodes without transmitting any of their particular payloads. The fresh-input ceiling formalises that separation. In the repeated-table control the student sees no writes, yet the teacher's targets determine which table it recalls. In the handover, the current observation already contains evidence about the session sign. The independent facts isolate what must have arrived through the writer's state.
+
+\paragraph{The read decides how far back a memory reaches.}
+Summation and a uniform average share a noiseless partition yet yield $2.60$ and $4.06$ recorded bits. The state, the recording channel and the answer rule all belong in a claim about forgetting.
+
+\paragraph{Implications.}
+Behavioural tests alone can miss information accessible to someone who can read a model's internal state. This distinction matters for evaluating deletion claims. Our intervention changes supervision on a synthetic task. It does not test whether a particular training record was removed or whether anyone can extract private information from a deployed system.
+
+\paragraph{Limitations.}
+\begin{itemize}
+\item \textbf{Scale.} All networks are small (under $7{,}000$ parameters for the distilled students) and all sources are synthetic. The design transfers to any setting in which the source can be enumerated and labelled, but we have not run it on pretrained language models.
+\item \textbf{Recording scale.} All three scales give a positive state-minus-answer difference for cleared output objectives (\cref{tab:main}). Its size depends on resolution~\citep{goldfeld2019}. The cleared RNN reads $0.41$ bits uncentred and $4.16$ centred. Centring also lifts untrained recurrent networks to $4.21$--$4.25$ bits. Conversely, the intact selective SSM answers with $4.25$ bits while its recording at $10\%$ of its own uncentred RMS yields $1.89$ (\cref{tab:fourfamily}). The recording noise is calibrated independently of what the model's own head can tolerate. None of our scales is invariant to arbitrary invertible maps of the state.
+\item \textbf{Unequal preparation and width.} The JEPA-style GRU and the RNN were prepared to $64.8\%$ and $41.6\%$ per-tag accuracy against an $81\%$ ceiling, and they have $16$ units where the GRU has $32$ (\cref{tab:students}). Differences between architectures in \cref{sec:distillation} therefore mix architecture with width and preparation and should not be read as a ranking; the GRU and attention results do not depend on them.
+\item \textbf{Training length and seeds.} The main study uses one learning rate and prepared starts. At update $1{,}000$ the cleared GRU, JEPA-style GRU and last attention token still show declining information. Longer training, weight decay and random starts remain untested. Shared preparations, episodes and noise draws leave six independent seeds per architecture.
+\item \textbf{Enumeration.} Each order and checkpoint requires evaluating $2^{nk}$ tables for $n$ writes of $k$ bits. Counting writes from a total also requires well-separated budgets and limited loss (\cref{prop:identify}). Several partial losses can mimic one missing write.
+\item \textbf{Analysis order.} The balanced replay, prefix enumeration, lookback, address and ratio analyses and the higher-budget kernel repeat were specified after the main distillation run, using its saved weights (\cref{app:protocols}).
+\item \textbf{One-block attention.} The cache projects individual input tokens and their positions. Its joint reading with answers ($4.24$ bits) can reflect direct access to writes. The model can bypass the last token, so that token is not comparable to a recurrent state. Deeper encoders can store contextualised vectors.
+\end{itemize}
+
+\section{Conclusion}\label{sec:conclusion}
+
+The same poor answer can follow the loss of a write, a change in its readability, or a change in how the model answers. Information Echo makes those alternatives measurable by designing the writes and the routes they can take. In the cleared-teacher GRU, the oldest write still contributes $1.033$ of its $1.062$ available bits after four blanks. The four answers together express only $0.202$ bits, and a state recording adds $3.976$ more. The decline in the state reading at the end of training leaves a concrete question open. How long does each write remain readable once the answers cease to report it?
+
+\paragraph{Data and code.}
+\Cref{app:data} lists where the data and analysis code for every figure and table are kept.
+
+\paragraph{Use of AI assistance.}
+AI models assisted with code and with the writing of this manuscript. The study design and its ideas are the authors'.

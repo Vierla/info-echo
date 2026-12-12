@@ -1,0 +1,64 @@
+\section{The producer route: a fresh receiver reads the handed-over state}\label{sec:producer}
+
+The tagged experiments measure what an ideal reader could recover. Here a separate receiver joins an episode only at round $k$: it receives the current observation $r_k$ together with the final state $M_{k-1}$ of a writer that read rounds $1,\dots,k-1$, and it has never seen those rounds (\cref{fig:snaproute}). By \cref{prop:routes}(iii), any information it obtains about the independent earlier facts passes through the writer's state. The Gaussian source of \cref{sec:gaussian} supplies a closed-form prediction for how much that should be.
+
+\begin{figure*}[t]
+\centering
+\fitfig{figures/fig-snaproute}
+\caption{\textbf{Handover to a fresh receiver.} A writer $f_P$ with fixed weights reads rounds $1$--$7$. At round $8$ a receiver that has never seen the episode gets $Z_8=[r_8,M^P_7]$: the current observation and the writer's final state. Readouts fitted on other sessions decode the session sign $y$ and the independent round-six fact $s_6$ from the receiver's representation. Rings mark the rounds a state descends from.}
+\label{fig:snaproute}
+\end{figure*}
+
+\paragraph{Design.}
+Writers are a linear accumulator, a GRU and an LSTM. The GRU and LSTM are trained to predict the session sign $y$ at every round and then frozen; an external multiplier $\alpha$ scales their carried state before each update. The receiver is a one-step network of $256$ ReLU units that sees the current round and the writer's state from the round before; readouts for the session sign and for every earlier fact are fitted on held-out sessions. The protocol specifies four disjoint sets of $16{,}384$ sessions (writer training, receiver training, readout fitting, test) and ten seeds, over session lengths $N\in\{8,16\}$ and retentions $\alpha\in\{0.5,0.7,0.9,1\}$ (\cref{app:gaussian}).
+
+\paragraph{How much evidence reaches the receiver?}
+The snapshot lifts session-sign accuracy from $68.2$--$68.4\%$ with the current round alone to $82.6$--$97.2\%$ (\cref{tab:snapshotfull}). For the linear writer at $N=8$ and $\alpha=0.7$, \cref{prop:snapshot} predicts $1+4.80=5.80$ equivalent observations with nothing fitted. A linear decoder fitted to the snapshot reads $5.78$; the trained receiver reads $5.27$. For the linear writer at $N=16$, the mean absolute discrepancy is $0.04$ observations across $60$ seed-averaged cells (rounds $2$--$16$ at four retentions). Across rounds, retentions and session lengths, the receiver's gain over the current round is proportional to the evidence in the writer's state (\cref{fig:exchange}A--B): slopes through the origin are $0.88$--$0.91$ for the linear writer and $0.96$--$1.00$ for the GRU and LSTM, with $R^2\ge0.97$ in every cell.
+
+Almost all of this is available to a reader whose hidden layer is never trained: training the receiver's hidden layer adds $0.04$ percentage points, and supplying the writer's own output as well adds $0.001$, because that output is computed from the state the receiver already holds. The proportionality is a property of the writer and receiver, not a law. Five further trained or fixed memories (a decay bank, a uniform average, and trained Hebbian, KDA and selective state-space memories) give slopes of $0.91$--$0.97$, but an attention writer gives $0.55$ and memories frozen at random initialization give $0.28$--$0.70$. Over $27$ Gaussian environments that vary dimension, retention, tokens per round and feature strength, a fixed-size receiver's slopes range from $0.40$ to $0.99$ (\cref{app:gaussian}).
+
+\begin{table*}[t]
+\centering\small
+\caption{\textbf{Evidence recovered by a fresh receiver.} Final round at retention $\alpha=0.7$, ten seeds per row. Accuracy on the session sign from the current round alone (\emph{Raw}) and from the snapshot. Evidence in equivalent observations: \emph{Predicted}, the closed form of \cref{prop:snapshot} (linear writer only); \emph{Writer}, measured in the writer's state alone; \emph{Decoder}, a linear decoder fitted to the snapshot; \emph{Receiver}, the trained receiver.}
+\label{tab:snapshot}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lc S[table-format=2.1]S[table-format=2.1] S[table-format=1.2]S[table-format=2.2]S[table-format=2.2]S[table-format=2.2]@{}}
+\toprule
+& & \multicolumn{2}{c}{Accuracy (\%)} & \multicolumn{4}{c}{Evidence (observations)}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-8}
+Writer & $N$ & {Raw} & {Snapshot} & {Predicted} & {Writer} & {Decoder} & {Receiver}\\
+\midrule
+\csname @@input\endcsname tables/table-snapshot-main.tex 
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\fitfig{figures/fig-snap-xr}
+\caption{\textbf{The receiver tracks the evidence in the writer’s state.} \textbf{A}--\textbf{B}:~the receiver's gain over the current round against the evidence in the writer's state alone, for every replayed round and retention (seed means); dotted line at equality. \textbf{C}:~the final-round snapshot at $N=8$ against the linear writer's retention. The line is $1+n_{\mathrm{eff}}(7,\alpha)$ from \cref{eq:neff}, with nothing fitted; at $\alpha=0.7$ the linear decoder recovers $5.78$ of the predicted $5.80$ observations and the trained receiver $5.27$.}
+\label{fig:exchange}
+\end{figure*}
+
+\paragraph{Round by round over sixteen rounds.}
+Handing over the state at every round of a sixteen-round session shows how far back the read reaches as the session grows (\cref{fig:snap16}A). For the linear writer the evidence saturates: by \cref{eq:neff} it can never exceed $1+(1+\alpha)/(1-\alpha)=6.67$ observations at $\alpha=0.7$, and at round sixteen the linear decoder reads $6.52$ against a prediction of $6.61$ and the receiver $5.95$. The GRU and LSTM writers keep gaining over this horizon. At round sixteen their receivers read $13.6$ and $13.3$ observations, against $7.2$ at round eight. The receiver tracks the direct decoder of the snapshot throughout, with maximum absolute differences of $0.61$, $0.38$ and $0.37$ observations for the linear, GRU and LSTM writers respectively.
+
+\begin{figure*}[t]
+\centering
+\input{figures/fig-snap16}
+\caption{\textbf{Reading back over sixteen rounds} ($\alpha=0.7$, ten seeds).
+\textbf{A}:~one handover at each round, in equivalent observations, for the trained and frozen receivers, the direct linear decoder and the current round alone; the pale curve is the writer's state evidence plus one current observation. The linear writer saturates at its ceiling of $6.67$; the GRU and LSTM keep growing. Lower strips: receiver minus direct decoder, 95\% intervals.
+\textbf{B}:~every independent fact $i$ decoded at every later round $k\ge i$ by the receiver's fitted probes; the diagonal is the current fact, and empty cells are facts not yet written.
+\textbf{C}:~fact accuracy on the final handover by the fact's age, for the writer's own state, the direct decoder, the receiver and the current round; the receiver minus the writer is shown below in percentage points.}
+\label{fig:snap16}
+\end{figure*}
+
+\paragraph{The receiver also reads rounds the writer was never asked to keep.}
+Each fact $s_i$ appears only in its own round's observation, and both the session sign and the current observation are independent of it. Decoding $s_i$ above chance at round $k>i$ therefore requires information from the writer's state (\cref{prop:routes}(iii)). At round eight, receivers read the two-round-old fact $s_6$ at $57.7\%$ (GRU writer) and $58.9\%$ (LSTM writer) against $50\%$ chance, although both writers were trained only to predict $y$; the one- and three-round-old facts are read at $73.8\%$ and $53.1\%$ (GRU) and $72.0\%$ and $54.8\%$ (LSTM). For the linear writer the accuracies at ages one, two and three are $71.6\%$, $63.5\%$ and $59.1\%$, close to the Bayes optima of $72.5\%$, $64.6\%$ and $60.0\%$ (\cref{fig:snapshot}). For a fair binary fact, population accuracy $p$ implies at least $1-h_2(p)$ bits. We compute one-sided exact binomial lower limits $L$ at Bonferroni level $0.05/2{,}640$ and report $1-h_2(\max\{L,1/2\})$. The family comprises three writers, four retentions, ten seeds and $7+15$ earlier facts at the two final rounds. At $N=8$ and $\alpha=0.7$ the five most recent facts have positive bounds in all ten linear runs. Across all seven earlier facts the mean sums are $0.184$ bits for the linear writer, $0.162$ for the GRU and $0.147$ for the LSTM. Over sixteen rounds the learned writers' fact profiles reach chance within about five rounds and the linear writer's within about ten, and the receiver reads each fact within about one to two percentage points of the writer's own state (\cref{fig:snap16}B--C). Retention decides which facts survive: at $\alpha=0.5$ the newest fact is read at $77.4\%$ and the eighth at chance, while equal weights read every age at about $56\%$, because equal weights erase the position of a round while keeping its content.
+
+\begin{figure*}[t]
+\centering
+\fitfig{figures/fig-snap-facts}
+\caption{\textbf{Earlier facts decoded from one handed-over state.} Readouts fitted on separate sessions predict each earlier fact from the receiver's representation at round eight; the current round alone gives chance. Shading: 95\% Student-$t$ intervals over ten seeds. Crosses: Bayes-optimal accuracy for the linear writer. The highlighted round-six fact is independent of the writers' training target.}
+\label{fig:snapshot}
+\end{figure*}

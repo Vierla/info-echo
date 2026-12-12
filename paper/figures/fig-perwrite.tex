@@ -1,0 +1,28 @@
+% Information about each write, oldest to newest, at delay four and noise 0.1 (160 producers)
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}
+\begin{axis}[name=A, at={(0,0)}, anchor=south west, xlabel={Write (1st = oldest)}, xlabel style={font=\footnotesize}, width=3.0cm, height=7.6cm, scale only axis, enlargelimits=false, axis on top, grid=none, colormap/viridis, point meta min=0, point meta max=2,
+  xmin=0.5, xmax=4.5, ymin=-0.5, ymax=15.5, xtick={1,2,3,4}, xticklabels={1st,2nd,3rd,4th}, ytick={0,...,15}, yticklabels={{LSTM},{GRU},{Attention trained},{Attention random},{Selective SSM trained},{Selective SSM random},{KDA trained},{KDA random},{Hebbian trained},{Hebbian random},{Decay bank},{Uniform average},{Summation},{Linear $\alpha=0.9$},{Linear $\alpha=0.7$},{Linear $\alpha=0.5$}}, tick style={draw=none}, title={\panel{A}{Memory running}}, ]
+\addplot[matrix plot*, mesh/cols=4, point meta=explicit] table[x=x, y=y, meta=v] {figures/data/tg-perwrite.dat};
+\echoCellGrid{1}{0}{4}{16}
+\end{axis}
+\begin{axis}[name=B, at={(3.4cm,0)}, anchor=south west, xlabel={Write (1st = oldest)}, xlabel style={font=\footnotesize}, width=3.0cm, height=7.6cm, scale only axis, enlargelimits=false, axis on top, grid=none, colormap/viridis, point meta min=0, point meta max=2,
+  xmin=0.5, xmax=4.5, ymin=-0.5, ymax=15.5, xtick={1,2,3,4}, xticklabels={1st,2nd,3rd,4th}, ytick=\empty,colorbar right, colorbar style={width=0.2cm,ytick={0,.5,1,1.5,2},title={\footnotesize bits}}, tick style={draw=none}, title={\panel{B}{Cleared}}, ]
+\addplot[matrix plot*, mesh/cols=4, point meta=explicit] table[x=x, y=y, meta=v] {figures/data/tg-perwrite-reset.dat};
+\echoCellGrid{1}{0}{4}{16}
+\end{axis}
+\begin{axis}[at={(8.65cm,0)},anchor=south west,width=5.0cm,height=6.7cm,scale only axis,
+ title={\panel{C}{Matched memory reads}},xlabel={Cleared (bits)},ylabel={Running (bits)},
+ xmin=0,xmax=2.1,ymin=0,ymax=8.4,xtick={0,.5,1,1.5,2},ytick={0,2,4,6,8},grid=major]
+\addplot[cK!65,dashed,domain=0:2.1,samples=2] {x};
+\draw[cK!60,densely dotted] (axis cs:0,2)--(axis cs:2.1,2);
+\node[font=\scriptsize,anchor=south west,fill=white,inner sep=1pt] at (axis cs:.04,2.05) {one-write reference};
+\addplot[only marks,mark=*,mark size=1.65pt,cA!75!black,opacity=.52]
+ table[x=cleared,y=running,col sep=comma] {figures/data/tg-paired-endpoints.csv};
+\addplot[only marks,mark=triangle*,mark size=2.4pt,cClear!85!black]
+ table[x=cleared,y=running,col sep=comma,restrict y to domain=0:2] {figures/data/tg-paired-endpoints.csv};
+\node[font=\scriptsize,anchor=north west,align=left,fill=white,inner sep=2pt] at (axis cs:.04,8.27)
+ {$n=160$ memories\\2 below 2 bits};
+\node[font=\scriptsize,anchor=south east,fill=white,inner sep=1pt] at (axis cs:1.25,.91) {$y=x$};
+\end{axis}
+\end{tikzpicture}}

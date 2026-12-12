@@ -1,0 +1,44 @@
+% Shared plot style: palette, semantic condition colours and the pgfplots look used by every data plot.
+% Input from main.tex and from standalone wrappers (figures/src/zleaky6.tex) so all plots match.
+
+% palette (colour-blind checked); named series colours used by every figure
+\definecolor{cA}{HTML}{2A78D6}   % blue
+\definecolor{cB}{HTML}{EB6834}   % orange
+\definecolor{cGreen}{HTML}{1BAF7A}   % green
+\definecolor{cD}{HTML}{EDA100}   % amber
+\definecolor{cE}{HTML}{7B4FA0}   % purple
+\definecolor{cF}{HTML}{C8406C}   % rose
+\definecolor{cN}{HTML}{1F3A5F}   % navy
+\definecolor{cK}{HTML}{222222}
+\definecolor{cG}{HTML}{8A8A8A}
+\definecolor{cTeacher}{HTML}{3E7D4A}  % teacher / intact
+\definecolor{cStudent}{HTML}{7B4FA0}  % student / receiver
+\definecolor{cClear}{HTML}{C8661A}    % cleared
+\definecolor{paneltint}{HTML}{EEF1F5}
+
+% Semantic colours: one colour per recurring condition, used in every figure.
+\colorlet{cIntact}{cTeacher}            % intact teacher
+\colorlet{cCleared}{cClear}             % cleared teacher
+\definecolor{cDonor}{HTML}{6F6F6F}      % independent (donor) teacher
+\colorlet{cLabels}{cA}                  % true labels
+\definecolor{cState}{HTML}{2F6FA6}      % noisy state recording (blue, as in Fig. 1)
+\definecolor{cAnswer}{HTML}{7A52A8}     % greedy / native answers (purple, as in Fig. 1)
+\colorlet{cGRU}{cN}                     % the four distilled architectures
+\definecolor{cJEPA}{HTML}{17807A}
+\colorlet{cAttn}{cF}
+\definecolor{cRNN}{HTML}{D89A00}
+\definecolor{cSM}{HTML}{4A4A4A}       % state-matching objective (dark grey, dashed)
+
+\pgfplotsset{
+  every axis/.append style={font=\small, tick label style={font=\footnotesize},
+     label style={font=\small}, title style={font=\small\bfseries, align=center},
+     legend style={font=\footnotesize, draw=none, fill=none,
+        /tikz/every even column/.append style={column sep=6pt}},
+     legend cell align=left,
+     grid=major, grid style={line width=.45pt, draw=black!24}, major grid style={line width=.45pt, draw=black!24},
+     minor grid style={line width=.3pt, draw=black!12},
+     axis line style={gray!75}, tick style={gray!75}},
+  colormap={bits}{rgb255(0cm)=(247,251,255); rgb255(1cm)=(158,202,225); rgb255(2cm)=(66,146,198); rgb255(3cm)=(8,48,107)},
+  colormap={heat}{rgb255(0cm)=(255,247,236); rgb255(1cm)=(253,212,158); rgb255(2cm)=(239,101,72); rgb255(3cm)=(127,0,0)},
+}
+\input{figures/heatmap-grid}

@@ -1,0 +1,17 @@
+{
+ "status": "completed",
+ "version": "tagged-channel/learning/1",
+ "design": "2026-11-14-r1",
+ "args": {
+  "out": "learning/gru-anchor/seed-0/artifacts",
+  "seeds": "6",
+  "seed_start": "0",
+  "pretrain_steps": "2000",
+  "adapt_steps": "1000",
+  "batch": "128",
+  "bank": "8192",
+  "eval": "8192",
+  "device": "cuda"
+ },
+ "floor_bits_per_tag": 0.9379911871785624
+}

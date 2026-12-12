@@ -1,0 +1,42 @@
+\section{Introduction}\label{sec:intro}
+
+Two memories give the same answer after every history. One keeps a fair bit that was written earlier. The other erases it. Even a complete record of their answers cannot tell these memories apart. A reader with access to the final state can. How much could that reader learn after seeing the answers, and which writes would account for it?
+
+We call a measurable dependence of a later read on an earlier write an \emph{information echo}. The read might be a model's answer, a recording of its state, or the response of a separate network handed that state. These reads can disagree. In the ten-arm GRU study two groups of students achieve $25.3\%$ and $27.5\%$ accuracy on a four-way task. Pooling the four cleared arms, the first group's answers contain $0.12$ bits about the episode. The second group's contain $1.61$ bits. Both state recordings contain about $4.2$ bits (\cref{fig:teaching}).
+
+\paragraph{How to give a bit a history.}
+Write a memory update as
+\begin{equation}\label{eq:update}
+M_t=f_t(M_{t-1},X_t).
+\end{equation}
+An accumulator scales its previous state, a recurrent network gates it, and a causal transformer appends keys and values to its cache. In each case the question is what an observer can recover from the state left behind. A fitted probe establishes what a particular reader can extract~\citep{belinkov2022,hewitt2019,pimentel2020}. A total in bits has a different limitation. Two bits might describe one complete write, fragments of several writes, or a relation between them.
+
+Our contribution is an experimental design that combines \emph{known write budgets, controlled access and paired reads}. Give each write a public address and a known information budget. Control which parties see which versions of the write. Separate writing, waiting and querying, and record the answers and state on the same episode. A public reset schedule gives a prediction before any network runs. We can then follow a particular write through the episode, compare its fate with that prediction and measure what a second read adds.
+
+\paragraph{One example.}
+Suppose four writes each carry two independent bits. A student sees each bit flipped independently with probability $0.1$. Its input carries $\ceil$ bits about the original eight. In the experiment of \cref{sec:cleared}, a teacher reads the clean writes but is reset before every event. The student retains its own memory throughout. Under independent-teacher replay, the student's answers account for $0.202$ bits. A recording adds $3.976$ bits to those answers, leaving $0.070$ of the input budget unresolved. The oldest write alone is still readable at $1.033$ of its $\perwrite$ available bits.
+
+\paragraph{Contributions.}
+First, we give conditions under which a total identifies a surviving suffix and show why the same inference fails for partial retention (\cref{sec:design}). We test those conditions on memories with known collision and reset behaviour (\cref{sec:validation}). Second, we use different access to the same source to distinguish fresh evidence from content supplied by a writer or learned through weights (\cref{sec:producer,sec:route-weights}). Third, we pair state and answer channels to account for the input budget at a declared recording resolution (\cref{sec:measure,sec:distillation}). This supplies a reference for checking what finite-sample dependence tests detect (\cref{sec:tests}).
+
+\Cref{tab:glance} summarises the evidence. The controlled source is small enough to enumerate. That choice makes the posterior calculation transparent and limits the scale of the conclusions.
+
+\begin{table*}[t]
+\centering\small
+\caption{\textbf{What the experiments establish.} Budgets and comparisons depend on the source and on what the reader receives.}
+\label{tab:glance}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright}p{0.24\textwidth}>{\raggedright}p{0.2\textwidth}X@{}}
+\toprule
+Question & How it is read & Answer\\
+\midrule
+How closely do memories follow a reset schedule? & Mean absolute error against the budget & On nonzero budgets the GRU and LSTM errors average $0.012$ and $0.017$ bits. For graded writes after eight blanks they record $4.06$ and $4.05$ against $4.0625$ at period $16$ (\cref{sec:ladder}).\\ 
+Which writes are readable? & Joint information per two-bit symbol & Under cleared forward KL the GRU recording carries $1.033$--$1.054$ bits per write. The RNN carries $0.011$ about the oldest and $0.271$ about the newest on the same scale (\cref{sec:lookback}).\\ 
+How far back can a fresh receiver read a handed-over state? & Session evidence against a closed form; earlier facts against chance & A linear decoder reads $5.78$ of a predicted $5.80$ observations and a trained receiver $5.27$; over sixteen rounds the receiver of a GRU writer reaches $13.6$; facts one to three rounds back read above chance although the writer was never trained to keep them (\cref{sec:producer}).\\
+Which information can enter through weights? & Fresh-input ceiling and a query-only control & Intact-teacher GRUs express $4.247$ of $\ceil$ available bits on fresh episodes. With a repeated table and no student writes, all twelve intact-teacher checkpoints recall their table (\cref{sec:route-weights}).\\ 
+How much does a recording add to the answers? & Conditional information on paired reads & A cleared-teacher GRU expresses $0.202$ bits and its recording adds $3.976$ at update $1{,}000$. The state reading is still declining. All $120$ cleared estimates are positive across six shared seed indices (\cref{sec:cleared}).\\ 
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\paragraph{Scope.}
+The networks are small and the inputs synthetic. \Cref{sec:related} connects this design to probing and memory capacity. \Cref{sec:discussion} discusses which comparisons depend on recording scale and on the training horizon.

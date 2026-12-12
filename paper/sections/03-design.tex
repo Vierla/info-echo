@@ -1,0 +1,165 @@
+\section{Designing a source for memory measurements}\label{sec:design}
+
+We choose the source and the interventions together. First we specify how much each write can contribute and which writes can reach a reader. Then we ask how much of that budget the reader recovers. This separates a limit imposed by the protocol from a shortfall specific to a model and readout.
+
+\subsection{The recipe and its guarantees}\label{sec:recipe}
+
+Consider independent symbols $X_1,\ldots,X_n$ observed through a product channel $\prod_i P(Y_i\mid X_i)$. Condition throughout on public variables independent of the payloads, including the write order and reset phase. Unless otherwise specified, weights, initial states and reader noise are independent of the episode. Later events cannot reintroduce erased payloads through an external input.
+\begin{definition}[Identifiable design]\label{def:design}
+A design fixes six things in advance.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=1.6em]
+\item \textbf{Tags.} Every round carries a distinct public label. A tag field of $b$ bits labels at most $2^b$ rounds; two tag bits label four.
+\item \textbf{Sizes.} Every round has a known budget $c_i=\I(X_i;Y_i)$, and the budgets are chosen so that the survivor sets the schedule allows have different totals. A uniform $k_i$-bit symbol seen through independent bit flips with probability $\epsilon_i$ has $c_i=k_i[1-h_2(\epsilon_i)]$, where $h_2$ is binary entropy in bits. We assume positive budgets.
+\item \textbf{A schedule.} A reset schedule, public and fixed in advance, determines the set $S$ of rounds that can reach a given read. Every reset erases the rounds before it, so with resets the survivors are always the rounds since the last reset.
+\item \textbf{Parties.} Each party that touches the content reads it through its own channel of the same source: a teacher the clean symbols $X$, a student the flipped copies $Y$, a receiver a supplied state and a current observation. With $0<\epsilon_i<1/2$ the student's budget $c_i$ is strictly below the round's entropy $k_i$.
+\item \textbf{Phases.} Writes, events without payload (blanks) and queries occupy separate steps, and the state is read at every step.
+\item \textbf{Paired reads.} The answers and a recording of the state are taken on the same episode, so their joint law is available.
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}[What the design guarantees]\label{prop:identify}
+\textup{(i)}~\emph{Which round.} For a recording computed from the learner's observations, $\I(X_i;Z)\le c_i$. This marginal measures what can be read about round $i$ on its own.
+\textup{(ii)}~\emph{Which set, from the total.} Let $\mathcal S$ be the survivor sets the schedule allows, and $\Delta$ the smallest gap between distinct totals $c(S)=\sum_{i\in S}c_i$ over $\mathcal S$. If the population information falls short of its survivor set's budget by less than $\Delta/2$, the total identifies the set. When $\mathcal S$ contains all suffixes of a fixed order and no other sets, $\Delta=\min_i c_i>0$; for arbitrary subsets it suffices that all subset sums differ, as with $c_i\propto2^{i-1}$.
+\textup{(iii)}~\emph{Which party.} A student's output computed from its own input and episode-independent weights carries at most $c(S)$ bits about the clean symbols and none beyond what its input carries; more than that certifies another route (\cref{prop:routes}).
+\textup{(iv)}~\emph{When.} Two histories that merge in the full noiseless state and receive identical later events remain merged (\cref{prop:buildup}(i)). Stepwise noisy reads locate changes in recoverability. Those changes can reverse if later updates amplify small differences.
+\textup{(v)}~\emph{Expressed or only held.} For answers $A$ and a recording $Z$ of the same episode, $\I(X;Z,A)=\I(X;A)+\I(X;Z\mid A)$ with both terms non-negative, and the second is zero exactly when $X$ and $Z$ are independent given $A$. Two memories with the same answer law given each history have the same first term whatever their states hold.
+\end{proposition}
+
+Part~(ii) applies to a fixed order and a particular survivor set. An average over reset phases is a budget for the mean, not the budget of a single suffix. Nor can a total certify its own shortfall. We report individual and joint information alongside the schedule to expose partial losses and relations among writes. See \cref{tab:elements} and the proofs in \cref{app:proofs}.
+
+\begin{table*}[t]
+\centering\small
+\caption{\textbf{Six design choices and the comparisons they support.} The third column describes an ambiguity that can arise when a choice is omitted.}
+\label{tab:elements}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright}p{0.17\textwidth}>{\raggedright}p{0.2\textwidth}>{\raggedright}X>{\raggedright\arraybackslash}p{0.21\textwidth}@{}}
+\toprule
+Element & Question it answers & Without it & Exercised in\\
+\midrule
+Public tags and write order & Which address was written at a given position? & With shuffled writes a position can refer to different addresses & Per-address readings (\cref{tab:lookback,fig:address})\\ 
+Known sizes with distinct totals & Which set survived, from the total alone? & Equal totals for different sets: rounds $\{3,4\}$ and $\{1,2,4\}$ both hold $7$ bits & Graded rounds (\cref{prop:suffix}, \cref{fig:gradedclear}C)\\
+Public reset schedule & Which rounds could reach the read? & A low total may reflect a forced reset or the model's own update & Reset ladder (\cref{tab:budgets,sec:ladder})\\ 
+Distinct input channels & Is the student's input sufficient to explain a reading? & A clean view already carries all the available bits & Input ceiling (\cref{sec:route-student}) and query-only control (\cref{sec:route-weights})\\ 
+Separate write, blank and query phases & When was it lost? & A loss at a write, during a wait and at the readout give the same final reading & Step-by-step readings (\cref{fig:clock,fig:allbits})\\
+State and answers on one episode & Expressed, or only held? & Two marginal readings whose difference has no fixed sign & \cref{eq:pair}; \cref{tab:main,tab:lookback}\\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Our instance: the tagged source}\label{sec:tagged}
+
+Four addresses require two bits of identity. We encode them as four one-hot fields and write a two-bit payload at each address.
+
+The addresses each receive an independent uniform symbol $F_i\in\{0,1,2,3\}$, written as two signed payload bits, so the table $F=(F_1,\dots,F_4)$ takes $256$ values and carries $8$ bits. The write order $\Pi$ is a uniform permutation that is made public. An episode has four writes, four blank events, and four queries, one per address in a fixed order; each query after the first also supplies the previous answer (\cref{fig:reset}A). The learner observes $G$, obtained by flipping each of the eight bits independently with probability $\epsilon=0.1$.
+
+\begin{figure*}[t]
+\centering
+\fitfig{figures/fig-reset}
+\caption{\textbf{One episode and the interventions.}
+\textbf{A.}~Four writes in a public order (here $\Pi=(3,1,4,2)$; each write is an address and two payload bits), four blanks and four queries.
+\textbf{B.}~Each row is one intervention. A frozen memory is reset before every write. A cleared teacher is reset before every event but still receives the current query and the supplied prefix. The student control is recorded after the last blank. Rings mark which writes a state descends from, oldest inside.
+\textbf{C.}~The same reset as a mask inside the memory: before the update the mask selects either the initial or the previous state; inputs, prefixes and weights are unchanged. The tagged read is $Z_t$. The Gaussian handover is $Z_{t+1}=[r_{t+1},M_t]$.}
+\label{fig:reset}
+\end{figure*}
+
+\paragraph{Every round has a known size.}
+A round's two bits each pass through a binary symmetric channel, so a round is worth
+\begin{equation}\label{eq:budget}
+c(\epsilon)=2\,[1-h_2(\epsilon)]\approx\perwrite\ \text{bits}
+\end{equation}
+at $\epsilon=0.1$, and the whole received table carries $\I(F;G\mid\Pi)=4\,c(\epsilon)\approx\ceil$ bits.
+
+\begin{proposition}[Counting rounds]\label{prop:count}
+Let $c=c(\epsilon)$ denote the unrounded budget in \cref{eq:budget}. If a recording depends on only $k$ rounds, its information $I$ about the clean table satisfies $I\le kc$. Thus at least $\lceil I/c\rceil$ rounds contribute. If $0\le kc-I<c/2$, then $\operatorname{round}(I/c)=k$.
+\end{proposition}
+Equal budgets permit this count at any flip rate with $c>0$. At $\epsilon=0.1$, even the integer part of the \emph{full} budget $kc$ equals $k$ for $1\le k\le16$. With partial retention, losing one whole round and losing half of each of two can give the same total. The marginal $\I(F_i;Z\mid\Pi)$ shows how much can be read about a specific address. A zero marginal still permits the state to encode a relation, such as parity, with another address (\cref{prop:buildup}(iii)).
+
+For example, the attention encoder's final blank token carries about $0.38$ bits about each of four writes and $1.68$ bits jointly (\cref{sec:lookback}). Rounding $1.68/c$ gives two, a lower bound here. Every write contributes. In practice the shortfall condition also needs a margin for numerical error.
+
+\paragraph{Graded rounds make surviving suffixes distinct.}
+In the graded variant the four rounds carry $1$, $2$, $3$ and $4$ bits, assigned to write positions by a Latin square across seeds, without input flips. A reset erases every round before it, so what survives a reset is always a suffix of the write order.
+\begin{proposition}[Suffix totals]\label{prop:suffix}
+For a fixed order, positive round entropies give strictly increasing suffix budgets as the suffix grows. A fully retained suffix is therefore identified by its total. For entropies $1,2,3,4$ in write order the possible totals are $0,4,7,9,10$ bits.
+\end{proposition}
+Two arbitrary subsets can still coincide. The rounds $\{3,4\}$ and $\{1,2,4\}$ both total $7$ bits. The per-address readings provide separate evidence about the individual symbols.
+
+\paragraph{A reset schedule fixes the expected total.}
+For a reset every $w$ events at uniform phase, write $i$ survives to step $4+d$ if no reset intervenes in the next $4+d-i$ steps. Its survival probability is $\max\{0,1-(4+d-i)/w\}$. Weighting these probabilities by the round sizes and averaging over orders gives \cref{tab:budgets}. For $w=16$ and $d=8$, five phases keep all four graded rounds, three keep a shorter suffix and eight erase everything. The mean budget is $(5\cdot10+7.5+5+2.5)/16=4.0625$ bits.
+
+\begin{table}[t]
+\centering\small
+\caption{\textbf{The reset schedule alone fixes how many bits can survive.} Expected surviving entropy (bits) under a reset every $w$ steps at a uniformly random phase, averaged over write orders. Two-bit rounds without input flips, or graded rounds of $1$--$4$ bits; $d$ is the delay between the last write and the read.}
+\label{tab:budgets}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}l *{7}{S[table-format=1.2]} S[table-format=2.0]@{}}
+\toprule
+& \multicolumn{8}{c}{Reset every $w$ steps}\\
+\cmidrule(l){2-9}
+Rounds, delay & {1} & {2} & {3} & {4} & {6} & {8} & {16} & {none}\\
+\midrule
+Two-bit, $d=0$ & 2 & 3 & 4 & 5 & 6 & 6.5 & 7.25 & 8\\
+Two-bit, $d=8$ & 0 & 0 & 0 & 0 & 0 & 0 & 3.25 & 8\\
+Graded, $d=8$ & 0 & 0 & 0 & 0 & 0 & 0 & \key{4.06} & 10\\
+\bottomrule
+\end{tabular}\end{adjustbox}
+\end{table}
+
+\subsection{Three parties and their routes}\label{sec:routes}
+
+The experiments give a student, a teacher and a producer different access to the source. The following implications distinguish which routes are necessary under these interventions.
+\begin{itemize}
+\item \textbf{The student's own input.} The student reads the flipped table $G$. Whatever it computes from a fresh episode, it cannot know more about the clean table than $G$ does.
+\item \textbf{The teacher.} During distillation the teacher reads the clean table $F$ and supplies the training targets. It can carry up to eight bits about $F$. It may be an independently prepared network or a frozen copy of the student itself; in both cases its input differs from the student's by the flips.
+\item \textbf{The producer.} A writer runs through the episode and hands its final state to a fresh receiver that has not seen the earlier rounds.
+\end{itemize}
+
+\begin{proposition}[Routes and ceilings]\label{prop:routes}
+\textup{(i)}~If the student's output $O$ on a fresh episode is computed from $G$, the public events and weights $W$ that are independent of that episode, then $F\to G\to O$ is a Markov chain given $\Pi$, so
+\begin{gather*}
+\I(F;O\mid\Pi)\le \I(F;G\mid\Pi)\approx\ceil\ \text{bits},\\
+\I(F;O\mid G,\Pi)=0 .
+\end{gather*}
+\textup{(ii)}~If the channel and source law are fixed, information above the exact input budget or positive $\I(F;O\mid G,\Pi)$ rules out the input-only model. Identifying an additional route requires controlling the other inputs.
+\textup{(iii)}~If a receiver sees only the current observation $r_k$ and a supplied state $M$, and the earlier facts $S_{<k}$ are independent of $r_k$, then any dependence of the receiver on $S_{<k}$ passes through $M$.
+\end{proposition}
+
+In fresh evaluation the teacher shapes the update rule but has no access to the new table at test time. In the fixed-table experiment (\cref{sec:route-weights}) the weights can depend on the table, so part (i) no longer applies. We isolate that route by withholding all writes from the student. Part (iii) concerns the independent earlier facts in \cref{sec:producer}. See \cref{app:proofs} for proofs.
+
+\subsection{What a memory can and cannot keep}\label{sec:buildup}
+
+Three further statements fix what the frozen-memory controls of \cref{sec:validation} must show.
+\begin{proposition}[Causal build-up]\label{prop:buildup}
+Let $M_t=f_t(M_{t-1},X_t)$ with $M_0$ fixed and each $f_t$ fixed by the weights and the public schedule.
+\textup{(i)}~Given $X_t$, $X_{1:t-1}\to M_{t-1}\to M_t$ is a Markov chain, so the update cannot add information about the past beyond the current event and previous state.
+\textup{(ii)}~If the state is reset before every write and later events carry no payload, any recording carries at most the last write: $\I(F;Z\mid\Pi)\le2$ bits.
+\textup{(iii)}~For independent writes and any recording $Z$, $\sum_i \I(F_i;Z\mid\Pi)\le \I(F;Z\mid\Pi)$.
+\end{proposition}
+For independent rounds the excess of joint information over the sum of marginals is $\sum_i H(F_i\mid Z,\Pi)-H(F\mid Z,\Pi)$. It measures conditional dependence among rounds. This quantity requires no choice of a partial information decomposition~\citep{williams2010}.
+
+\paragraph{Linear memories.}
+For the scalar linear memory $M_t=\zeta M_{t-1}+x_t$ with signed writes $x_t\in\{-1,+1\}$, a round written $k$ steps ago is weighted by $\zeta^k$.
+\begin{proposition}[Collisions in linear memories]\label{prop:collide}
+\textup{(i)}~Two distinct sign histories of length $n$ reach the same state exactly when $\zeta$ is a root of their half-difference, a nonzero polynomial of degree below $n$ with coefficients in $\{-1,0,1\}$. For four writes the only such roots in $(0,1]$, to three decimal places, are $0.544$, $0.618$, $0.682$, $0.755$ and $1$.
+\textup{(ii)}~For $0<\zeta\le\tfrac12$ the newest differing write outweighs all older ones together, so every finite sign history has its own state.
+\textup{(iii)}~With equal weights ($\zeta=1$, or a uniform average) each payload coordinate keeps only the count of positive signs, so four two-bit rounds leave at most $2H(\mathrm{Bin}(4,\tfrac12))=4.06$ of $8$ bits at every noise level.
+\end{proposition}
+\Cref{fig:nested} shows the geometry behind \cref{prop:collide}: each new write places two scaled copies of the earlier reachable set, so a memory with retention below one half keeps the copies apart and one above it lets them overlap.
+
+\begin{figure*}[t]
+\centering
+\fitfig{figures/fig-reach}
+\caption{\textbf{Reachable states of a linear memory: copies inside copies.} \textbf{A}--\textbf{B}:~with a real retention $\alpha$ each new write's two branches are scaled copies of the earlier set on the line $\mathrm{Re}\,M_t$; row $k$ shows the interval of states that share the $k$ newest writes. At $\alpha=0.45$ the copies stay apart (\cref{prop:collide}(ii)); at $\alpha=0.7$ they overlap. \textbf{C}--\textbf{E}:~reachable states for a pole with an angle; at $|\zeta|=0.7$ the plots show how rotation changes the separation of the finite histories, and on the unit circle nothing decays. Colour and marker give the two newest writes.}
+\label{fig:nested}
+\end{figure*}
+
+For equal weights each round alone contributes $0.44$ bits, $1.75$ in total, so $2.31$ of the $4.06$ bits exist only as relations among the rounds, and $3.94$ bits are absent from the state altogether. The retentions used below ($0.5$, $0.7$, $0.9$) avoid every collision root; the number of roots grows quickly with history length ($44$ in $(0,1)$ for six writes). Discharge on blank events and the frequency-domain statement of evidence are given in \cref{app:proofs}.
+
+\subsection{The Gaussian source and a closed-form handover}\label{sec:gaussian}
+
+The producer route is tested on a second source with a closed-form answer. Each session draws a fair sign $y$ and each round $t$ an independent fair fact $s_t$, observed as $r_t=\gamma yu+\lambda s_tw+\varepsilon_t$ in $32$ dimensions, with orthonormal $u,w$, $\varepsilon_t\sim\mathcal N(0,\sigma^2I)$, $\gamma/\sigma=0.5$, $\lambda=0.26$ and $\sigma=0.25$. A linear writer $M_t=\alpha M_{t-1}+Pr_t$ with orthogonal $P$ weights the previous $j$ observations by $1,\alpha,\dots,\alpha^{j-1}$, which is worth
+\begin{equation}\label{eq:neff}
+n_{\mathrm{eff}}(j,\alpha)=\frac{(\sum_{k<j}\alpha^k)^2}{\sum_{k<j}\alpha^{2k}}=\frac{1+\alpha}{1-\alpha}\cdot\frac{1-\alpha^j}{1+\alpha^j}
+\end{equation}
+independent observations of $y$~\citep{kish1965}. The closed form uses $j\ge1$ and $0<\alpha<1$. At the boundaries $n_{\rm eff}(j,1)=j$ and $n_{\rm eff}(0,\alpha)=0$.
+\begin{proposition}[Snapshot evidence]\label{prop:snapshot}
+A receiver handed $Z_k=[r_k,M_{k-1}]$ from the linear writer has Bayes-optimal session-sign accuracy $\Phi\big(a\sqrt{1+n_{\mathrm{eff}}(k-1,\alpha)}\big)$ with $a=\gamma/\sigma$, that of $1+n_{\mathrm{eff}}(k-1,\alpha)$ independent observations. An output computed from the snapshot adds nothing to it.
+\end{proposition}
+A fitted decoder with accuracy $p>\tfrac12$ is expressed in the same unit, $E(p)=[\Phi^{-1}(p)/a]^2$ equivalent observations. Because each fact $s_t$ is independent of $y$, decoding an earlier fact tests content that the writer was never asked to keep.

@@ -1,0 +1,46 @@
+\section{Data and code}\label{app:data}
+
+The accompanying reproducibility directory contains measurements, saved networks, analysis code and executable checks. \Cref{tab:deposit} gives relative paths. The script \nolinkurl{checks/replay.py} reproduces the original paired estimates and computes the balanced replay. \nolinkurl{checks/table.py} builds \cref{tab:lookback}. \nolinkurl{checks/routes.py} enumerates previous-token probabilities and independently reconstructs greedy fixed-table recall and true-prefix loss. \nolinkurl{checks/imprint.py} recovers the energy shares in \cref{tab:imprint}. \nolinkurl{checks/records.py} checks stored observations and statistical summaries.
+
+\paragraph{Scope and compute.}
+The checkpoint analyses run on CPU. The six-seed GRU training log records $12$ preparations and $84$ adaptations on CUDA, $41.8$ seconds total and $973$ MiB peak allocated memory for that run. We lack a complete compute total across campaigns. The reset data include recovered pilot observations (\cref{sec:ladder}). The Gaussian results can be checked from counts and summaries. The package does not regenerate all training runs. The \href{https://doi.org/10.5281/zenodo.24563326}{v1.1 preprint} remains separately citable. The original fixed-table scoring script was unavailable. We supply the training source and a new evaluator for its checkpoints.
+
+\paragraph{Licence and marks.}
+The authors release their paper, figures, code, data and weights under the \href{https://www.gnu.org/licenses/gpl-3.0.html}{GNU General Public License version 3 only} (GPL-3.0-only). Third-party materials retain their own licences.
+Vierla supplied its logo. The \href{https://about.zenodo.org/}{Zenodo icon} is reproduced under \href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}. The GitHub mark identifies the project repository.
+
+\begin{table*}[t]
+\centering\footnotesize
+\caption{\textbf{Where the measurements behind each figure and table are kept.}}
+\label{tab:deposit}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright}p{0.25\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Manuscript item & Measurement or source\\
+\midrule
+\cref{fig:overview,fig:reset}; \cref{tab:budgets}
+ & Design and interventions (\cref{sec:design}); budgets follow from the schedule alone. Prepared accuracies in \nolinkurl{data/4.1-main/preparation.csv}; the inset of \cref{fig:overview} uses the GRU forward-KL rows of \nolinkurl{data/4.1-main/endpoint-summary.csv}.\\
+\cref{fig:perwrite,fig:record}; \cref{tab:buildup,tab:memories}
+ & \nolinkurl{data/4.2-buildup/frozen-160/}: \nolinkurl{channel/per_age_bits.csv} and \nolinkurl{tagged-r1-analysis/identification_all_conditions.csv}.\\
+\cref{fig:gradedclear}
+ & \nolinkurl{data/4.3-evidence-order/reset-schedules/r2-cloud-20261115/}: \nolinkurl{transmission.csv}, \nolinkurl{reference-transmission.csv}.\\
+\cref{tab:foldstretch}; discharge fits
+ & \nolinkurl{data/training-step/fold-stretch-table.csv}; \nolinkurl{data/from-replication/poles/} (modal fits, \nolinkurl{order.json}, \nolinkurl{reshape-results.txt}).\\
+\cref{fig:framework,fig:twohist,fig:nested}
+ & Enumerated sign histories and the Gaussian recording law; analytic.\\
+\cref{fig:snaproute,fig:exchange,fig:snapshot,fig:snap16,fig:access}; \cref{tab:snapshot,tab:snapshotfull}
+ & \nolinkurl{data/4.3-evidence-order/gaussian/}: rows in \nolinkurl{05-slice-everywhere-run2/rows.jsonl}, settings in \nolinkurl{05/summary.json}; fact bounds and environment sweep in \nolinkurl{channel-reanalysis-20261114/} and \nolinkurl{data/from-replication/results/09_world_slopes.csv}.\\
+\cref{fig:teaching,fig:grutrain}; \cref{tab:conditions,tab:imprint}
+ & \nolinkurl{data/4.1-main/chain/} and \nolinkurl{roundwise.csv.gz}; student discharge fits in \nolinkurl{data/from-replication/poles/students_z.json}; fixed-table runs in \nolinkurl{data/4.5-weights/memory-transmission/stable_tables.csv}, per-arm decisions in \nolinkurl{student_decisions.csv} beside it, and confidence in \nolinkurl{data/from-replication/results/14_summary.csv}.\\
+\cref{fig:clock,fig:address,fig:allbits}; \cref{tab:main,tab:controls,tab:perseed,tab:students}
+ & \nolinkurl{data/4.1-main/}: roundwise readings, endpoint means and seeds, network and answer controls; \nolinkurl{data/4.4-controls/} for noise and all-bit channels; round-referenced and centred reads from \nolinkurl{experiment/rref/} into \nolinkurl{results/rref/}; the \emph{Adds} column of \cref{tab:main} from the paired reads in \nolinkurl{results/lookback/lookback.csv}.\\
+\cref{fig:lookback,fig:screen}; \cref{tab:lookback}
+ & \nolinkurl{reference/paired.csv} for the balanced reads, \nolinkurl{results/lookback/} for the cache and summed-bit curves, \nolinkurl{results/compose/additive.csv} for fitted weights and \nolinkurl{data/4.2-buildup/} for alignment.\\ 
+\cref{fig:kernel,fig:contraction}
+ & \nolinkurl{data/4.4-controls/}: \nolinkurl{kernel-calibration.csv}, \nolinkurl{kernel-evidence.csv.gz}, \nolinkurl{all-bit-kernel-evidence.csv.gz}; \nolinkurl{results/kernel-law/contraction.csv}.\\
+\cref{tab:snr}
+ & \nolinkurl{data/from-replication/results/01_summary.csv}, grouped by teacher, delay and scale at $\eta=0.1$.\\
+\cref{tab:fourfamily}
+ & \nolinkurl{data/from-replication/out/four-family-states-tenseed/four_family_bits_tenseed.csv}.\\
+\bottomrule
+\end{tabularx}
+\end{table*}

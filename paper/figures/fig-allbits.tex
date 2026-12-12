@@ -1,0 +1,32 @@
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=4 by 1, horizontal sep=0.55cm, yticklabels at=edge left},
+  scale only axis, width=3.15cm, height=2.6cm, enlargelimits=false, axis on top, grid=none, xmin=-0.5, xmax=14.5, ymin=-0.5, ymax=7.5, y dir=reverse,
+  xtick={0,4,8,14}, xticklabels={Pre,W4,B4,\textbf{Ans.}}, x tick label style={font=\scriptsize},
+  ytick={0,...,7}, yticklabels={1 hi,1 lo,2 hi,2 lo,3 hi,3 lo,4 hi,4 lo}, y tick label style={font=\scriptsize},
+  title style={font=\small\bfseries}, colormap name=bits, point meta min=0, point meta max=0.531]
+\nextgroupplot[title={GRU}]
+\addplot[matrix plot*, mesh/cols=13, point meta=explicit] table[x=x, y=y, meta=bits, col sep=comma] {figures/data/m-bits-GRU.csv};
+\echoCellGrid{0}{0}{13}{8}
+\addplot[scatter, only marks, mark=square*, mark size=5.6pt, scatter/use mapped color={draw=mapped color, fill=mapped color}, point meta=explicit] table[x=x, y=y, meta=bits, col sep=comma] {figures/data/m-bits-ans-GRU.csv};
+\draw[white, line width=2pt] (axis cs:13.5,-0.5) -- (axis cs:13.5,7.5);
+\nextgroupplot[title={JEPA-style GRU}]
+\addplot[matrix plot*, mesh/cols=13, point meta=explicit] table[x=x, y=y, meta=bits, col sep=comma] {figures/data/m-bits-JEPA.csv};
+\echoCellGrid{0}{0}{13}{8}
+\addplot[scatter, only marks, mark=square*, mark size=5.6pt, scatter/use mapped color={draw=mapped color, fill=mapped color}, point meta=explicit] table[x=x, y=y, meta=bits, col sep=comma] {figures/data/m-bits-ans-JEPA.csv};
+\draw[white, line width=2pt] (axis cs:13.5,-0.5) -- (axis cs:13.5,7.5);
+\nextgroupplot[title={Attention}]
+\addplot[matrix plot*, mesh/cols=13, point meta=explicit] table[x=x, y=y, meta=bits, col sep=comma] {figures/data/m-bits-Attention.csv};
+\echoCellGrid{0}{0}{13}{8}
+\addplot[scatter, only marks, mark=square*, mark size=5.6pt, scatter/use mapped color={draw=mapped color, fill=mapped color}, point meta=explicit] table[x=x, y=y, meta=bits, col sep=comma] {figures/data/m-bits-ans-Attention.csv};
+\draw[white, line width=2pt] (axis cs:13.5,-0.5) -- (axis cs:13.5,7.5);
+\nextgroupplot[title={Vanilla RNN}]
+\addplot[matrix plot*, mesh/cols=13, point meta=explicit] table[x=x, y=y, meta=bits, col sep=comma] {figures/data/m-bits-RNN.csv};
+\echoCellGrid{0}{0}{13}{8}
+\addplot[scatter, only marks, mark=square*, mark size=5.6pt, scatter/use mapped color={draw=mapped color, fill=mapped color}, point meta=explicit] table[x=x, y=y, meta=bits, col sep=comma] {figures/data/m-bits-ans-RNN.csv};
+\draw[white, line width=2pt] (axis cs:13.5,-0.5) -- (axis cs:13.5,7.5);
+\end{groupplot}
+\begin{axis}[at={($(group c4r1.east)+(0.3cm,0)$)}, anchor=west, hide axis, xmin=0,xmax=1,ymin=0,ymax=1, scale only axis, height=2.6cm, width=0.01cm, colormap name=bits, point meta min=0, point meta max=0.531,
+  colorbar, colorbar style={width=0.2cm, ytick={0,0.265,0.531}, yticklabels={0,0.27,0.53}, font=\scriptsize, ylabel={information (bits)}, ylabel style={font=\scriptsize}}]
+\addplot[draw=none] coordinates {(0,0)};
+\end{axis}
+\end{tikzpicture}

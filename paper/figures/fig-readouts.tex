@@ -1,0 +1,26 @@
+% Two readouts of the same students relative to the 4.248-bit input ceiling
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=3 by 1, horizontal sep=0.35cm}, width=5.4cm, height=3.6cm, xmajorgrids, clip=false]
+\nextgroupplot[title={\panel{A}{Teacher answers}\\{\scriptsize clean limit: 8 bits}}, ytick={0,1,2}, yticklabels={Cleared,Independent donor,Intact}, xmin=-0.34, xmax=9.8, ymin=-0.6, ymax=2.6, xlabel={Information (bits)}]
+\addplot[cK, densely dotted, thick, forget plot] coordinates {(8,-0.6) (8,2.6)};
+\addplot[xbar, bar width=2.2pt, fill=cIntact!40, draw=none, forget plot] table[x=ta, y=y, col sep=comma, restrict expr to domain={\thisrow{y}}{2:2}] {figures/data/te-readouts.csv};
+\addplot[xbar, bar width=2.2pt, fill=cDonor!35, draw=none, forget plot] table[x=ta, y=y, col sep=comma, restrict expr to domain={\thisrow{y}}{1:1}] {figures/data/te-readouts.csv};
+\addplot[xbar, bar width=2.2pt, fill=cCleared!40, draw=none, forget plot] table[x=ta, y=y, col sep=comma, restrict expr to domain={\thisrow{y}}{0:0}] {figures/data/te-readouts.csv};
+\addplot[only marks, mark=*, mark size=2.6pt, cK, error bars/.cd, x dir=both, x explicit, error bar style={thick}] table[x=ta, y=y, x error=tah, col sep=comma] {figures/data/te-readouts.csv};
+\addplot[only marks, mark=none, nodes near coords={\pgfmathprintnumber[fixed, precision=2, fixed zerofill]{\pgfplotspointmeta}}, point meta=x, every node near coord/.style={font=\footnotesize\bfseries, anchor=west, xshift=4pt, yshift=0pt, fill=white, fill opacity=.85, text opacity=1, inner sep=1pt}] table[x=ta, y=y, col sep=comma] {figures/data/te-readouts.csv};
+\nextgroupplot[title={\panel{B}{Recorded state}\\{\scriptsize input limit: 4.25 bits}}, ytick={0,1,2}, yticklabels={}, xmin=-0.19, xmax=5.3, ymin=-0.6, ymax=2.6, xlabel={Information (bits)}]
+\addplot[cK, densely dotted, thick, forget plot] coordinates {(4.248,-0.6) (4.248,2.6)};
+\addplot[xbar, bar width=2.2pt, fill=cIntact!40, draw=none, forget plot] table[x=ss, y=y, col sep=comma, restrict expr to domain={\thisrow{y}}{2:2}] {figures/data/te-readouts.csv};
+\addplot[xbar, bar width=2.2pt, fill=cDonor!35, draw=none, forget plot] table[x=ss, y=y, col sep=comma, restrict expr to domain={\thisrow{y}}{1:1}] {figures/data/te-readouts.csv};
+\addplot[xbar, bar width=2.2pt, fill=cCleared!40, draw=none, forget plot] table[x=ss, y=y, col sep=comma, restrict expr to domain={\thisrow{y}}{0:0}] {figures/data/te-readouts.csv};
+\addplot[only marks, mark=*, mark size=2.6pt, cK, error bars/.cd, x dir=both, x explicit, error bar style={thick}] table[x=ss, y=y, x error=ssh, col sep=comma] {figures/data/te-readouts.csv};
+\addplot[only marks, mark=none, nodes near coords={\pgfmathprintnumber[fixed, precision=2, fixed zerofill]{\pgfplotspointmeta}}, point meta=x, every node near coord/.style={font=\footnotesize\bfseries, anchor=west, xshift=4pt, yshift=0pt, fill=white, fill opacity=.85, text opacity=1, inner sep=1pt}] table[x=ss, y=y, col sep=comma] {figures/data/te-readouts.csv};
+\nextgroupplot[title={\panel{C}{Greedy answers}\\{\scriptsize input limit: 4.25 bits}}, ytick={0,1,2}, yticklabels={}, xmin=-0.19, xmax=5.3, ymin=-0.6, ymax=2.6, xlabel={Information (bits)}]
+\addplot[cK, densely dotted, thick, forget plot] coordinates {(4.248,-0.6) (4.248,2.6)};
+\addplot[xbar, bar width=2.2pt, fill=cIntact!40, draw=none, forget plot] table[x=sa, y=y, col sep=comma, restrict expr to domain={\thisrow{y}}{2:2}] {figures/data/te-readouts.csv};
+\addplot[xbar, bar width=2.2pt, fill=cDonor!35, draw=none, forget plot] table[x=sa, y=y, col sep=comma, restrict expr to domain={\thisrow{y}}{1:1}] {figures/data/te-readouts.csv};
+\addplot[xbar, bar width=2.2pt, fill=cCleared!40, draw=none, forget plot] table[x=sa, y=y, col sep=comma, restrict expr to domain={\thisrow{y}}{0:0}] {figures/data/te-readouts.csv};
+\addplot[only marks, mark=*, mark size=2.6pt, cK, error bars/.cd, x dir=both, x explicit, error bar style={thick}] table[x=sa, y=y, x error=sah, col sep=comma] {figures/data/te-readouts.csv};
+\addplot[only marks, mark=none, nodes near coords={\pgfmathprintnumber[fixed, precision=2, fixed zerofill]{\pgfplotspointmeta}}, point meta=x, every node near coord/.style={font=\footnotesize\bfseries, anchor=west, xshift=4pt, yshift=0pt, fill=white, fill opacity=.85, text opacity=1, inner sep=1pt}] table[x=sa, y=y, col sep=comma] {figures/data/te-readouts.csv};
+\end{groupplot}
+\end{tikzpicture}

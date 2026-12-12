@@ -1,0 +1,46 @@
+\begin{tikzpicture}
+% family markers spread evenly across the budget bar: offsets in the data files (+-0.30, step 0.12) scaled by 1.3
+\pgfplotsset{ladder/.style={width=5.1cm,height=4.0cm,scale only axis,xmin=-.55,xmax=7.55,ymin=-.4,ymax=10.6,
+  xtick={0,...,7},xticklabels={1,2,3,4,6,8,16,none},ytick={0,2,4,6,8,10},
+  ymajorgrids=true,tick label style={font=\footnotesize},label style={font=\footnotesize},
+  xlabel={Reset every $w$ steps},title style={font=\small}},
+ budgetbar/.style={only marks,mark=-,mark size=8pt,mark options={line width=1.8pt},cK!80},
+ fam/.style={only marks,mark size=1.0pt,#1,error bars/.cd,y dir=both,y explicit,error bar style={#1,line width=.5pt},
+  error mark=none}}
+\begin{groupplot}[group style={group size=3 by 1,horizontal sep=.5cm,y descriptions at=edge left},ladder,
+ ylabel={Recorded information (bits)}]
+\nextgroupplot[title={\panel{A}{two-bit, read at once}}]
+\addplot[budgetbar] table[x=x,y=budget,col sep=comma]{figures/data/ladder-budget-2bit-d0.csv};
+\addplot[mark=*,fam=cG!80] table[x expr={\thisrow{x}+0.3*(\thisrow{x}-round(\thisrow{x}))},y=mean,y error plus=hi,y error minus=lo,col sep=comma]{figures/data/ladder-2bit-d0-reference.csv};
+\addplot[mark=*,fam=cA] table[x expr={\thisrow{x}+0.3*(\thisrow{x}-round(\thisrow{x}))},y=mean,y error plus=hi,y error minus=lo,col sep=comma]{figures/data/ladder-2bit-d0-gru.csv};
+\addplot[mark=square*,fam=cGreen] table[x expr={\thisrow{x}+0.3*(\thisrow{x}-round(\thisrow{x}))},y=mean,y error plus=hi,y error minus=lo,col sep=comma]{figures/data/ladder-2bit-d0-lstm.csv};
+\addplot[mark=triangle*,fam=cD] table[x expr={\thisrow{x}+0.3*(\thisrow{x}-round(\thisrow{x}))},y=mean,y error plus=hi,y error minus=lo,col sep=comma]{figures/data/ladder-2bit-d0-kda.csv};
+\addplot[mark=diamond*,fam=cE] table[x expr={\thisrow{x}+0.3*(\thisrow{x}-round(\thisrow{x}))},y=mean,y error plus=hi,y error minus=lo,col sep=comma]{figures/data/ladder-2bit-d0-selective_ssm.csv};
+\addplot[mark=x,fam=cB] table[x expr={\thisrow{x}+0.3*(\thisrow{x}-round(\thisrow{x}))},y=mean,y error plus=hi,y error minus=lo,col sep=comma]{figures/data/ladder-2bit-d0-transformer.csv};
+\nextgroupplot[title={\panel{B}{two-bit, 8 blanks later}},legend style={at={(0.03,0.97)},anchor=north west,font=\scriptsize,cells={anchor=west},row sep=-1.5pt,draw=none,fill=white,fill opacity=.9,text opacity=1}]
+\addplot[budgetbar] table[x=x,y=budget,col sep=comma]{figures/data/ladder-budget-2bit-d8.csv};
+\addlegendentry{budget}
+\addplot[mark=*,fam=cG!80] table[x expr={\thisrow{x}+0.3*(\thisrow{x}-round(\thisrow{x}))},y=mean,y error plus=hi,y error minus=lo,col sep=comma]{figures/data/ladder-2bit-d8-reference.csv};
+\addlegendentry{fixed references}
+\addplot[mark=*,fam=cA] table[x expr={\thisrow{x}+0.3*(\thisrow{x}-round(\thisrow{x}))},y=mean,y error plus=hi,y error minus=lo,col sep=comma]{figures/data/ladder-2bit-d8-gru.csv};
+\addlegendentry{GRU}
+\addplot[mark=square*,fam=cGreen] table[x expr={\thisrow{x}+0.3*(\thisrow{x}-round(\thisrow{x}))},y=mean,y error plus=hi,y error minus=lo,col sep=comma]{figures/data/ladder-2bit-d8-lstm.csv};
+\addlegendentry{LSTM}
+\addplot[mark=triangle*,fam=cD] table[x expr={\thisrow{x}+0.3*(\thisrow{x}-round(\thisrow{x}))},y=mean,y error plus=hi,y error minus=lo,col sep=comma]{figures/data/ladder-2bit-d8-kda.csv};
+\addlegendentry{KDA}
+\addplot[mark=diamond*,fam=cE] table[x expr={\thisrow{x}+0.3*(\thisrow{x}-round(\thisrow{x}))},y=mean,y error plus=hi,y error minus=lo,col sep=comma]{figures/data/ladder-2bit-d8-selective_ssm.csv};
+\addlegendentry{selective SSM}
+\addplot[mark=x,fam=cB] table[x expr={\thisrow{x}+0.3*(\thisrow{x}-round(\thisrow{x}))},y=mean,y error plus=hi,y error minus=lo,col sep=comma]{figures/data/ladder-2bit-d8-transformer.csv};
+\addlegendentry{transformer}
+\node[font=\scriptsize,anchor=south] at (axis cs:6,3.7) {$3.25$};
+\nextgroupplot[title={\panel{C}{graded, 8 blanks later}}]
+\addplot[budgetbar] table[x=x,y=budget,col sep=comma]{figures/data/ladder-budget-graded-d8.csv};
+\addplot[mark=*,fam=cG!80] table[x expr={\thisrow{x}+0.3*(\thisrow{x}-round(\thisrow{x}))},y=mean,y error plus=hi,y error minus=lo,col sep=comma]{figures/data/ladder-graded-d8-reference.csv};
+\addplot[mark=*,fam=cA] table[x expr={\thisrow{x}+0.3*(\thisrow{x}-round(\thisrow{x}))},y=mean,y error plus=hi,y error minus=lo,col sep=comma]{figures/data/ladder-graded-d8-gru.csv};
+\addplot[mark=square*,fam=cGreen] table[x expr={\thisrow{x}+0.3*(\thisrow{x}-round(\thisrow{x}))},y=mean,y error plus=hi,y error minus=lo,col sep=comma]{figures/data/ladder-graded-d8-lstm.csv};
+\addplot[mark=triangle*,fam=cD] table[x expr={\thisrow{x}+0.3*(\thisrow{x}-round(\thisrow{x}))},y=mean,y error plus=hi,y error minus=lo,col sep=comma]{figures/data/ladder-graded-d8-kda.csv};
+\addplot[mark=diamond*,fam=cE] table[x expr={\thisrow{x}+0.3*(\thisrow{x}-round(\thisrow{x}))},y=mean,y error plus=hi,y error minus=lo,col sep=comma]{figures/data/ladder-graded-d8-selective_ssm.csv};
+\addplot[mark=x,fam=cB] table[x expr={\thisrow{x}+0.3*(\thisrow{x}-round(\thisrow{x}))},y=mean,y error plus=hi,y error minus=lo,col sep=comma]{figures/data/ladder-graded-d8-transformer.csv};
+\node[font=\scriptsize,anchor=south] at (axis cs:6,4.55) {$65/16$};
+\end{groupplot}
+\end{tikzpicture}

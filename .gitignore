@@ -1,0 +1,9 @@
+/reproducibility/.venv/
+/reproducibility/recomputed/
+__pycache__/
+/paper/*.aux
+/paper/*.blg
+/paper/*.fls
+/paper/*.log
+/paper/*.out
+/paper/main.pdf

@@ -1,0 +1,139 @@
+% Session evidence and earlier-fact decoding across sixteen rounds (alpha = 0.7)
+\begin{tikzpicture}
+\pgfplotsset{sixcol/.style={width=5.75cm, scale only axis=false, grid=major}}
+\begin{groupplot}[group style={group size=3 by 2, horizontal sep=0.35cm, vertical sep=0.15cm, y descriptions at=edge left, x descriptions at=edge bottom},
+  width=5.95cm, grid=major]
+\nextgroupplot[height=4.2cm, xmin=0.5, xmax=16.5, ymin=0, ymax=17, xtick={1,4,8,12,16}, ytick={0,4,8,12,16},
+  ylabel={Equivalent\\observations}, ylabel style={align=center}, title={\normalsize\bfseries Linear accumulator}, title style={yshift=5pt}]
+\addplot[name path=hi, draw=none, forget plot] table[x=k, y expr=\thisrow{ramp1}*1.0, col sep=comma] {figures/data/gs-session16-linear.csv};
+\addplot[cE!25, line width=3.2pt, forget plot] table[x=k, y=ramp1, col sep=comma] {figures/data/gs-session16-linear.csv};
+\addplot[cG, densely dotted, very thick, forget plot] table[x=k, y=raw, col sep=comma] {figures/data/gs-session16-linear.csv};
+\addplot[cB, dashed, thick, forget plot] table[x=k, y=direct, col sep=comma] {figures/data/gs-session16-linear.csv};
+\addplot[cE, very thick, mark=*, mark size=1.3pt, forget plot] table[x=k, y=rec, col sep=comma] {figures/data/gs-session16-linear.csv};
+\addplot[only marks, mark=diamond, mark size=2.3pt, cK, forget plot] table[x=k, y=frozen, col sep=comma] {figures/data/gs-session16-linear.csv};
+\addplot[cK, densely dotted, forget plot] coordinates {(0.5,6.67) (16.5,6.67)}; \node[font=\scriptsize, anchor=south west] at (axis cs:1,6.7) {ceiling $(1+\alpha)/(1-\alpha)+1=6.67$};
+\nextgroupplot[height=4.2cm, xmin=0.5, xmax=16.5, ymin=0, ymax=17, xtick={1,4,8,12,16}, ytick={0,4,8,12,16},
+   title={\normalsize\bfseries GRU writer}, title style={yshift=5pt}]
+\addplot[name path=hi, draw=none, forget plot] table[x=k, y expr=\thisrow{ramp1}*1.0, col sep=comma] {figures/data/gs-session16-gru.csv};
+\addplot[cE!25, line width=3.2pt, forget plot] table[x=k, y=ramp1, col sep=comma] {figures/data/gs-session16-gru.csv};
+\addplot[cG, densely dotted, very thick, forget plot] table[x=k, y=raw, col sep=comma] {figures/data/gs-session16-gru.csv};
+\addplot[cB, dashed, thick, forget plot] table[x=k, y=direct, col sep=comma] {figures/data/gs-session16-gru.csv};
+\addplot[cE, very thick, mark=*, mark size=1.3pt, forget plot] table[x=k, y=rec, col sep=comma] {figures/data/gs-session16-gru.csv};
+\addplot[only marks, mark=diamond, mark size=2.3pt, cK, forget plot] table[x=k, y=frozen, col sep=comma] {figures/data/gs-session16-gru.csv};
+
+\nextgroupplot[height=4.2cm, xmin=0.5, xmax=16.5, ymin=0, ymax=17, xtick={1,4,8,12,16}, ytick={0,4,8,12,16},
+   title={\normalsize\bfseries LSTM writer}, title style={yshift=5pt}]
+\addplot[name path=hi, draw=none, forget plot] table[x=k, y expr=\thisrow{ramp1}*1.0, col sep=comma] {figures/data/gs-session16-lstm.csv};
+\addplot[cE!25, line width=3.2pt, forget plot] table[x=k, y=ramp1, col sep=comma] {figures/data/gs-session16-lstm.csv};
+\addplot[cG, densely dotted, very thick, forget plot] table[x=k, y=raw, col sep=comma] {figures/data/gs-session16-lstm.csv};
+\addplot[cB, dashed, thick, forget plot] table[x=k, y=direct, col sep=comma] {figures/data/gs-session16-lstm.csv};
+\addplot[cE, very thick, mark=*, mark size=1.3pt, forget plot] table[x=k, y=rec, col sep=comma] {figures/data/gs-session16-lstm.csv};
+\addplot[only marks, mark=diamond, mark size=2.3pt, cK, forget plot] table[x=k, y=frozen, col sep=comma] {figures/data/gs-session16-lstm.csv};
+
+\nextgroupplot[height=2.3cm, xmin=0.5, xmax=16.5, ymin=-0.8, ymax=0.8, ytick={-0.6,0,0.6}, xtick={1,4,8,12,16},
+  ylabel={Receiver\\$-$ direct}, ylabel style={align=center}, xlabel={}]
+\addplot[cB, dashed, thick, forget plot] coordinates {(0.5,0) (16.5,0)};
+\addplot[name path=hi, draw=none, forget plot] table[x=k, y=diffhi, col sep=comma] {figures/data/gs-session16-linear.csv};
+\addplot[name path=lo, draw=none, forget plot] table[x=k, y=difflo, col sep=comma] {figures/data/gs-session16-linear.csv};
+\addplot[cE!25, forget plot] fill between[of=hi and lo];
+\addplot[cE, thick, mark=*, mark size=1pt, forget plot] table[x=k, y=diff, col sep=comma] {figures/data/gs-session16-linear.csv};
+\nextgroupplot[height=2.3cm, xmin=0.5, xmax=16.5, ymin=-0.8, ymax=0.8, ytick={-0.6,0,0.6}, xtick={1,4,8,12,16},
+   xlabel={Replayed round}]
+\addplot[cB, dashed, thick, forget plot] coordinates {(0.5,0) (16.5,0)};
+\addplot[name path=hi, draw=none, forget plot] table[x=k, y=diffhi, col sep=comma] {figures/data/gs-session16-gru.csv};
+\addplot[name path=lo, draw=none, forget plot] table[x=k, y=difflo, col sep=comma] {figures/data/gs-session16-gru.csv};
+\addplot[cE!25, forget plot] fill between[of=hi and lo];
+\addplot[cE, thick, mark=*, mark size=1pt, forget plot] table[x=k, y=diff, col sep=comma] {figures/data/gs-session16-gru.csv};
+\nextgroupplot[height=2.3cm, xmin=0.5, xmax=16.5, ymin=-0.8, ymax=0.8, ytick={-0.6,0,0.6}, xtick={1,4,8,12,16},
+   xlabel={}]
+\addplot[cB, dashed, thick, forget plot] coordinates {(0.5,0) (16.5,0)};
+\addplot[name path=hi, draw=none, forget plot] table[x=k, y=diffhi, col sep=comma] {figures/data/gs-session16-lstm.csv};
+\addplot[name path=lo, draw=none, forget plot] table[x=k, y=difflo, col sep=comma] {figures/data/gs-session16-lstm.csv};
+\addplot[cE!25, forget plot] fill between[of=hi and lo];
+\addplot[cE, thick, mark=*, mark size=1pt, forget plot] table[x=k, y=diff, col sep=comma] {figures/data/gs-session16-lstm.csv};
+\end{groupplot}
+\foreach \g in {1,2,3} {\draw[gray!60] ([yshift=11pt]group c\g r1.north west) -- ([yshift=11pt]group c\g r1.north east);}
+\node[anchor=south west, font=\small] at ([yshift=21pt, xshift=-1.2cm]group c1r1.north west) {\panel{A}{Session evidence by round, and the gap to the direct decoder} ($N=16$, $\alpha=0.7$)};
+\matrix[anchor=north, font=\footnotesize, column sep=6pt, inner sep=0pt] at ([yshift=-0.95cm]group c2r2.south) {
+ \draw[cE, very thick] (0,0) -- (0.5,0); \fill[cE] (0.25,0) circle (1.4pt); & \node[anchor=west]{Trained receiver}; &
+ \node[draw=cK, diamond, inner sep=1.3pt]{}; & \node[anchor=west]{Frozen receiver}; &
+ \draw[cB, dashed, thick] (0,0) -- (0.5,0); & \node[anchor=west]{Direct linear decoder}; &
+ \draw[cG, densely dotted, very thick] (0,0) -- (0.5,0); & \node[anchor=west]{Current round alone}; &
+ \draw[cE!25, line width=3.2pt] (0,0) -- (0.5,0); & \node[anchor=west]{reference: $1+$ramp}; \\};
+\end{tikzpicture}
+
+\vspace{6pt}
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=3 by 1, horizontal sep=0.35cm, y descriptions at=edge left},
+  width=5.95cm, height=5.0cm, scale only axis=false, grid=none, axis on top]
+\nextgroupplot[xmin=0.5, xmax=16.5, ymin=0.5, ymax=16.5, xtick={1,4,8,12,16}, ytick={1,4,8,12,16},
+  ylabel={Read round $k$}, xlabel={}, colormap/viridis, point meta min=50, point meta max=80, axis background/.style={fill=gray!12}, enlargelimits=false]
+\addplot[scatter, only marks, mark=square*, mark size=3.55pt, scatter/use mapped color={draw=white, line width=.35pt, fill=mapped color}, point meta=explicit]
+  table[x=i, y=k, meta=acc] {figures/data/gs-tri-linear.dat};
+\nextgroupplot[xmin=0.5, xmax=16.5, ymin=0.5, ymax=16.5, xtick={1,4,8,12,16}, ytick={1,4,8,12,16},
+   xlabel={Fact written at round $i$}, colormap/viridis, point meta min=50, point meta max=80, axis background/.style={fill=gray!12}, enlargelimits=false]
+\addplot[scatter, only marks, mark=square*, mark size=3.55pt, scatter/use mapped color={draw=white, line width=.35pt, fill=mapped color}, point meta=explicit]
+  table[x=i, y=k, meta=acc] {figures/data/gs-tri-gru.dat};
+\node[font=\footnotesize, text=cK!70, align=center] at (axis cs:12,4) {future\\rounds};
+\nextgroupplot[xmin=0.5, xmax=16.5, ymin=0.5, ymax=16.5, xtick={1,4,8,12,16}, ytick={1,4,8,12,16},
+   xlabel={}, colormap/viridis, point meta min=50, point meta max=80, axis background/.style={fill=gray!12}, enlargelimits=false, colorbar right, colorbar style={width=0.22cm, ytick={50,60,70,80}, ylabel={Fact correct (\%)}, ylabel style={font=\footnotesize}}]
+\addplot[scatter, only marks, mark=square*, mark size=3.55pt, scatter/use mapped color={draw=white, line width=.35pt, fill=mapped color}, point meta=explicit]
+  table[x=i, y=k, meta=acc] {figures/data/gs-tri-lstm.dat};
+\end{groupplot}
+\node[anchor=south west, font=\small] at ([yshift=6pt, xshift=-1.2cm]group c1r1.north west) {\panel{B}{Round-by-round decoding of earlier facts}};
+\end{tikzpicture}
+
+\vspace{6pt}
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=3 by 2, horizontal sep=0.35cm, vertical sep=0.15cm, y descriptions at=edge left, x descriptions at=edge bottom},
+  width=5.95cm, grid=major]
+\nextgroupplot[height=3.6cm, xmin=0.5, xmax=15.5, ymin=47, ymax=82, xtick={1,4,8,12,15}, ytick={50,60,70,80}, ylabel={Fact correct (\%)},]
+\addplot[cG, densely dotted, very thick, forget plot] table[x=age, y=raw, col sep=comma] {figures/data/gs-age16-linear.csv};
+\addplot[cK, dash dot, thick, forget plot] table[x=age, y=producer, col sep=comma] {figures/data/gs-age16-linear.csv};
+\addplot[cB, dashed, thick, forget plot] table[x=age, y=direct, col sep=comma] {figures/data/gs-age16-linear.csv};
+\addplot[name path=hi, draw=none, forget plot] table[x=age, y=rechi, col sep=comma] {figures/data/gs-age16-linear.csv};
+\addplot[name path=lo, draw=none, forget plot] table[x=age, y=reclo, col sep=comma] {figures/data/gs-age16-linear.csv};
+\addplot[cE!30, forget plot] fill between[of=hi and lo];
+\addplot[cE, very thick, forget plot] table[x=age, y=rec, col sep=comma] {figures/data/gs-age16-linear.csv};
+\nextgroupplot[height=3.6cm, xmin=0.5, xmax=15.5, ymin=47, ymax=82, xtick={1,4,8,12,15}, ytick={50,60,70,80}, ]
+\addplot[cG, densely dotted, very thick, forget plot] table[x=age, y=raw, col sep=comma] {figures/data/gs-age16-gru.csv};
+\addplot[cK, dash dot, thick, forget plot] table[x=age, y=producer, col sep=comma] {figures/data/gs-age16-gru.csv};
+\addplot[cB, dashed, thick, forget plot] table[x=age, y=direct, col sep=comma] {figures/data/gs-age16-gru.csv};
+\addplot[name path=hi, draw=none, forget plot] table[x=age, y=rechi, col sep=comma] {figures/data/gs-age16-gru.csv};
+\addplot[name path=lo, draw=none, forget plot] table[x=age, y=reclo, col sep=comma] {figures/data/gs-age16-gru.csv};
+\addplot[cE!30, forget plot] fill between[of=hi and lo];
+\addplot[cE, very thick, forget plot] table[x=age, y=rec, col sep=comma] {figures/data/gs-age16-gru.csv};
+\nextgroupplot[height=3.6cm, xmin=0.5, xmax=15.5, ymin=47, ymax=82, xtick={1,4,8,12,15}, ytick={50,60,70,80}, ]
+\addplot[cG, densely dotted, very thick, forget plot] table[x=age, y=raw, col sep=comma] {figures/data/gs-age16-lstm.csv};
+\addplot[cK, dash dot, thick, forget plot] table[x=age, y=producer, col sep=comma] {figures/data/gs-age16-lstm.csv};
+\addplot[cB, dashed, thick, forget plot] table[x=age, y=direct, col sep=comma] {figures/data/gs-age16-lstm.csv};
+\addplot[name path=hi, draw=none, forget plot] table[x=age, y=rechi, col sep=comma] {figures/data/gs-age16-lstm.csv};
+\addplot[name path=lo, draw=none, forget plot] table[x=age, y=reclo, col sep=comma] {figures/data/gs-age16-lstm.csv};
+\addplot[cE!30, forget plot] fill between[of=hi and lo];
+\addplot[cE, very thick, forget plot] table[x=age, y=rec, col sep=comma] {figures/data/gs-age16-lstm.csv};
+\nextgroupplot[height=2.3cm, xmin=0.5, xmax=15.5, ymin=-2.6, ymax=2.6, ytick={-2,0,2}, xtick={1,4,8,12,15}, ylabel={pp}, ylabel style={font=\scriptsize}, xlabel={}]
+\addplot[cK, dash dot, forget plot] coordinates {(0.5,0) (15.5,0)};
+\addplot[name path=hi, draw=none, forget plot] table[x=age, y=diffhi, col sep=comma] {figures/data/gs-age16-linear.csv};
+\addplot[name path=lo, draw=none, forget plot] table[x=age, y=difflo, col sep=comma] {figures/data/gs-age16-linear.csv};
+\addplot[cE!30, forget plot] fill between[of=hi and lo];
+\addplot[cE, thick, forget plot] table[x=age, y=diff, col sep=comma] {figures/data/gs-age16-linear.csv};
+\nextgroupplot[height=2.3cm, xmin=0.5, xmax=15.5, ymin=-2.6, ymax=2.6, ytick={-2,0,2}, xtick={1,4,8,12,15},  xlabel={Fact age (rounds)}]
+\addplot[cK, dash dot, forget plot] coordinates {(0.5,0) (15.5,0)};
+\addplot[name path=hi, draw=none, forget plot] table[x=age, y=diffhi, col sep=comma] {figures/data/gs-age16-gru.csv};
+\addplot[name path=lo, draw=none, forget plot] table[x=age, y=difflo, col sep=comma] {figures/data/gs-age16-gru.csv};
+\addplot[cE!30, forget plot] fill between[of=hi and lo];
+\addplot[cE, thick, forget plot] table[x=age, y=diff, col sep=comma] {figures/data/gs-age16-gru.csv};
+\nextgroupplot[height=2.3cm, xmin=0.5, xmax=15.5, ymin=-2.6, ymax=2.6, ytick={-2,0,2}, xtick={1,4,8,12,15},  xlabel={}]
+\addplot[cK, dash dot, forget plot] coordinates {(0.5,0) (15.5,0)};
+\addplot[name path=hi, draw=none, forget plot] table[x=age, y=diffhi, col sep=comma] {figures/data/gs-age16-lstm.csv};
+\addplot[name path=lo, draw=none, forget plot] table[x=age, y=difflo, col sep=comma] {figures/data/gs-age16-lstm.csv};
+\addplot[cE!30, forget plot] fill between[of=hi and lo];
+\addplot[cE, thick, forget plot] table[x=age, y=diff, col sep=comma] {figures/data/gs-age16-lstm.csv};
+\end{groupplot}
+\node[anchor=south west, font=\small] at ([yshift=6pt, xshift=-1.2cm]group c1r1.north west) {\panel{C}{Final fact accuracy and receiver-minus-writer difference}};
+\matrix[anchor=north, font=\footnotesize, column sep=6pt, inner sep=0pt] at ([yshift=-0.95cm]group c2r2.south) {
+ \draw[cK, dash dot, thick] (0,0) -- (0.5,0); & \node[anchor=west]{Producer state}; &
+ \draw[cB, dashed, thick] (0,0) -- (0.5,0); & \node[anchor=west]{Direct linear decoder}; &
+ \draw[cE, very thick] (0,0) -- (0.5,0); & \node[anchor=west]{Receiver}; &
+ \draw[cG, densely dotted, very thick] (0,0) -- (0.5,0); & \node[anchor=west]{Current round alone}; \\};
+\end{tikzpicture}

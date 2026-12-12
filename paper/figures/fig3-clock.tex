@@ -1,0 +1,38 @@
+% All input columns are six-seed means. Bands give objective ranges.
+\begin{tikzpicture}
+\newcommand{\episodepanel}[2]{%
+  \nextgroupplot[title={#2}]
+  \addplot[name path=il, draw=none, forget plot] table[x=clock,y=intact_lo,col sep=comma] {figures/data/fig3-#1.csv};
+  \addplot[name path=ih, draw=none, forget plot] table[x=clock,y=intact_hi,col sep=comma] {figures/data/fig3-#1.csv};
+  \addplot[fill=cIntact,fill opacity=.22,draw=none,forget plot] fill between[of=il and ih];
+  \addplot[cIntact!80,thin,forget plot] table[x=clock,y=intact_hi,col sep=comma] {figures/data/fig3-#1.csv};
+  \addplot[name path=cl,draw=none,forget plot] table[x=clock,y expr={min(min(\thisrow{fkl},\thisrow{rkl}),min(\thisrow{js},\thisrow{tok}))},col sep=comma] {figures/data/fig3-#1.csv};
+  \addplot[name path=ch,draw=none,forget plot] table[x=clock,y expr={max(max(\thisrow{fkl},\thisrow{rkl}),max(\thisrow{js},\thisrow{tok}))},col sep=comma] {figures/data/fig3-#1.csv};
+  \addplot[fill=cCleared,fill opacity=.38,draw=none,forget plot] fill between[of=cl and ch];
+  \addplot[cK!65,thin,const plot] table[x=clock,y=ceiling,col sep=comma] {figures/data/fig3-#1.csv};
+  \addplot[cG,thick,densely dotted,mark=x,mark size=1.5pt] table[x=clock,y=untrained,col sep=comma] {figures/data/fig3-#1.csv};
+  \addplot[cSM,thick,dashed,mark=square,mark size=1.1pt] table[x=clock,y=sm,col sep=comma] {figures/data/fig3-#1.csv};
+  \addplot[cCleared!80!black,very thick,mark=*,mark size=1.3pt] table[x=clock,y=fkl,col sep=comma] {figures/data/fig3-#1.csv};
+  \draw[cK!45,densely dashed] (axis cs:4.5,0)--(axis cs:4.5,4.4);
+  \draw[cK!45,densely dashed] (axis cs:8.5,0)--(axis cs:8.5,4.4);
+  \node[font=\scriptsize,fill=white,inner sep=1pt] at (axis cs:2,4.6) {Writes};
+  \node[font=\scriptsize,fill=white,inner sep=1pt] at (axis cs:6.5,4.6) {Blanks};
+  \node[font=\scriptsize,fill=white,inner sep=1pt] at (axis cs:10.5,4.6) {Queries};
+}
+\begin{groupplot}[group style={group size=2 by 2,horizontal sep=1.10cm,vertical sep=1.4cm,y descriptions at=edge left},
+  width=7.5cm,height=4.3cm,xmin=0,xmax=12,ymin=-.06,ymax=4.92,ytick={0,1,2,3,4},
+  xtick={0,2,4,6,8,10,12},xticklabels={Pre,W2,W4,B2,B4,Q2,Q4},
+  ylabel={Table information (bits)},tick label style={font=\footnotesize}]
+\episodepanel{GRU}{GRU}
+\episodepanel{JEPA}{JEPA-style GRU}
+\episodepanel{Attention}{Attention (last token)}
+\episodepanel{RNN}{Vanilla RNN}
+\end{groupplot}
+\matrix[ampersand replacement=\&,column sep=3pt,font=\footnotesize,anchor=north] at ($(group c1r2.south)!0.5!(group c2r2.south)+(0,-.52)$) {
+\fill[cCleared,fill opacity=.38] (0,-.07) rectangle (.35,.07); \& \node[anchor=west]{cleared: output-objective range}; \&
+\draw[cCleared!80!black,very thick] (0,0)--(.35,0); \& \node[anchor=west]{cleared: forward KL}; \&
+\draw[cSM,thick,dashed] (0,0)--(.35,0); \& \node[anchor=west]{cleared: state matching}; \\
+\fill[cIntact,fill opacity=.22] (0,-.07) rectangle (.35,.07); \& \node[anchor=west]{intact: all-objective range}; \&
+\draw[cG,thick,densely dotted] (0,0)--(.35,0); \& \node[anchor=west]{untrained}; \&
+\draw[cK!65,thin] (0,-.05)--(.18,-.05)--(.18,.05)--(.35,.05); \& \node[anchor=west]{input ceiling}; \\};
+\end{tikzpicture}

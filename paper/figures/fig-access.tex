@@ -1,0 +1,30 @@
+% Slice against local seeded-update and teacher-state protocols; repeated self-teaching
+\begin{tikzpicture}
+\begin{axis}[name=A, at={(5.2cm,0)}, anchor=south west, width=7.0cm, height=5.4cm, scale only axis, xmin=0, xmax=6.3, ymin=-0.6, ymax=12.6, ytick={0,...,12}, yticklabels={{One-round coupled emulator},{Raw round},{One-round emulator},{SMT: reset update},{Raw + outcome},{Whole-history coupled emulator},{SMT: whole-history update},{Whole-history emulator},{SMT: seeded state},{Teacher-state substitution},{Snapshot},{Snapshot + outcome},{SMT: seeded hidden}},
+  xlabel={Equivalent observations}, xmajorgrids, title={\panel{A}{Protocols in one reference world}}, legend style={at={(0.5,-0.14)}, anchor=north, legend columns=3, font=\scriptsize}]
+\addplot[scatter, only marks, scatter src=explicit symbolic, scatter/classes={state={mark=*, fill=cGreen, draw=cK!70}, hist={mark=square*, fill=cA, draw=cK!70}, one={mark=triangle*, fill=cB, draw=cK!70}}, mark size=2.4pt,
+  error bars/.cd, x dir=both, x explicit] table[x=m, y expr={1*(\thisrow{y}==12)+2*(\thisrow{y}==5)+3*(\thisrow{y}==7)+4*(\thisrow{y}==11)+5*(\thisrow{y}==2)+6*(\thisrow{y}==8)+7*(\thisrow{y}==3)+8*(\thisrow{y}==10)+9*(\thisrow{y}==6)+10*(\thisrow{y}==1)+11*(\thisrow{y}==0)+12*(\thisrow{y}==9)}, x error=h, meta=kind, col sep=comma] {figures/data/access.csv};
+\legend{state supplied, history supplied, one round or outcome}
+\end{axis}
+\begin{scope}[xshift=1.4cm, yshift=-5.6cm]\begin{groupplot}[group style={group size=3 by 2, horizontal sep=1.1cm, vertical sep=0.45cm, x descriptions at=edge bottom}, width=5.0cm, height=3.4cm, xmin=0.8, xmax=3.2, xtick={1,2,3}, grid=major]
+\nextgroupplot[ymin=1.5, ymax=6.2, title={Producer evidence\\(observations)}, title style={align=center, font=\footnotesize\bfseries}, ylabel={\footnotesize\bfseries Current-fact\\supervision}, ylabel style={align=center, yshift=-4pt}, ]
+\addplot[cK, thick, dashed, mark=square, mark size=1.6pt, error bars/.cd, y dir=both, y explicit] table[x=it, y=teacher_R, y error=teacher_Rh, col sep=comma] {figures/data/sr-FEAT.csv};
+\addplot[cE, very thick, mark=*, mark size=1.6pt, error bars/.cd, y dir=both, y explicit] table[x=it, y=self_R, y error=self_Rh, col sep=comma] {figures/data/sr-FEAT.csv};
+\nextgroupplot[ymin=74, ymax=91, title={Session\\accuracy (\%)}, title style={align=center, font=\footnotesize\bfseries},  ]
+\addplot[cK, thick, dashed, mark=square, mark size=1.6pt, error bars/.cd, y dir=both, y explicit] table[x=it, y=teacher_acc, y error=teacher_acch, col sep=comma] {figures/data/sr-FEAT.csv};
+\addplot[cE, very thick, mark=*, mark size=1.6pt, error bars/.cd, y dir=both, y explicit] table[x=it, y=self_acc, y error=self_acch, col sep=comma] {figures/data/sr-FEAT.csv};
+\nextgroupplot[ymin=56, ymax=72, title={Recent fact\\accuracy (\%)}, title style={align=center, font=\footnotesize\bfseries},  ]
+\addplot[cK, thick, dashed, mark=square, mark size=1.6pt, error bars/.cd, y dir=both, y explicit] table[x=it, y=teacher_fact, y error=teacher_facth, col sep=comma] {figures/data/sr-FEAT.csv};
+\addplot[cE, very thick, mark=*, mark size=1.6pt, error bars/.cd, y dir=both, y explicit] table[x=it, y=self_fact, y error=self_facth, col sep=comma] {figures/data/sr-FEAT.csv};
+\nextgroupplot[ymin=1.5, ymax=6.2,  ylabel={\footnotesize\bfseries Outcome\\regression}, ylabel style={align=center, yshift=-4pt}, xlabel={Replay iteration},]
+\addplot[cK, thick, dashed, mark=square, mark size=1.6pt, error bars/.cd, y dir=both, y explicit] table[x=it, y=teacher_R, y error=teacher_Rh, col sep=comma] {figures/data/sr-OUT.csv};
+\addplot[cE, very thick, mark=*, mark size=1.6pt, error bars/.cd, y dir=both, y explicit] table[x=it, y=self_R, y error=self_Rh, col sep=comma] {figures/data/sr-OUT.csv};
+\nextgroupplot[ymin=74, ymax=91,   xlabel={Replay iteration},]
+\addplot[cK, thick, dashed, mark=square, mark size=1.6pt, error bars/.cd, y dir=both, y explicit] table[x=it, y=teacher_acc, y error=teacher_acch, col sep=comma] {figures/data/sr-OUT.csv};
+\addplot[cE, very thick, mark=*, mark size=1.6pt, error bars/.cd, y dir=both, y explicit] table[x=it, y=self_acc, y error=self_acch, col sep=comma] {figures/data/sr-OUT.csv};
+\nextgroupplot[ymin=56, ymax=72,   xlabel={Replay iteration},]
+\addplot[cK, thick, dashed, mark=square, mark size=1.6pt, error bars/.cd, y dir=both, y explicit] table[x=it, y=teacher_fact, y error=teacher_facth, col sep=comma] {figures/data/sr-OUT.csv};
+\addplot[cE, very thick, mark=*, mark size=1.6pt, error bars/.cd, y dir=both, y explicit] table[x=it, y=self_fact, y error=self_facth, col sep=comma] {figures/data/sr-OUT.csv};
+\end{groupplot}\end{scope}
+\node[anchor=south west, font=\small] at ([yshift=26pt, xshift=-1.2cm]group c1r1.north west) {\panel{B}{Repeated self-teaching: frozen (dashed) and self-updated (solid) producers}};
+\end{tikzpicture}

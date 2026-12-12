@@ -1,0 +1,32 @@
+% snapshot gain against the producer's ramp (8 and 16 rounds) and the exchange rate against retention
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=3 by 1, horizontal sep=1.45cm}, height=5.3cm, grid=major]
+\nextgroupplot[width=5.6cm, title={\panel{A}{8-round sessions}}, xlabel={Producer's ramp (observations)}, ylabel={Snapshot gain above current round\\(observations)},
+  ylabel style={align=center}, xmin=0, xmax=7.6, ymin=0, ymax=7.6, legend style={at={(0.50,-0.25)}, anchor=north, fill=white, fill opacity=.85, text opacity=1}, legend cell align=left]
+\addplot[cK, densely dotted, forget plot] coordinates {(0,0) (8,8)};
+\addplot[only marks, mark=*, mark size=1.5pt, cGreen, fill opacity=.8] table[x=ramp, y=gain, col sep=comma, restrict expr to domain={\thisrow{memflag}}{1:1}] {figures/data/gs-scatter-N8.csv};
+\addlegendentry{linear (analytic ramp)}
+\addplot[only marks, mark=square*, mark size=1.3pt, cA, fill opacity=.8] table[x=ramp, y=gain, col sep=comma, restrict expr to domain={\thisrow{memflag}}{2:2}] {figures/data/gs-scatter-N8.csv};
+\addlegendentry{GRU (decoded ramp)}
+\addplot[only marks, mark=triangle*, mark size=1.8pt, cE, fill opacity=.8] table[x=ramp, y=gain, col sep=comma, restrict expr to domain={\thisrow{memflag}}{3:3}] {figures/data/gs-scatter-N8.csv};
+\addlegendentry{LSTM (decoded ramp)}
+\nextgroupplot[width=5.6cm, title={\panel{B}{16-round sessions}}, xlabel={Producer's ramp (observations)},
+  xmin=0, xmax=15.5, ymin=0, ymax=15.5]
+\addplot[cK, densely dotted] coordinates {(0,0) (16,16)};
+\node[font=\scriptsize, anchor=south east, fill=white,inner sep=1pt] at (axis cs:14.2,14.4) {equality};
+\addplot[only marks, mark=*, mark size=1.3pt, cGreen, fill opacity=.8] table[x=ramp, y=gain, col sep=comma, restrict expr to domain={\thisrow{memflag}}{1:1}] {figures/data/gs-scatter-N16.csv};
+\addplot[only marks, mark=square*, mark size=1.1pt, cA, fill opacity=.8] table[x=ramp, y=gain, col sep=comma, restrict expr to domain={\thisrow{memflag}}{2:2}] {figures/data/gs-scatter-N16.csv};
+\addplot[only marks, mark=triangle*, mark size=1.6pt, cE, fill opacity=.8] table[x=ramp, y=gain, col sep=comma, restrict expr to domain={\thisrow{memflag}}{3:3}] {figures/data/gs-scatter-N16.csv};
+\nextgroupplot[width=5.3cm, title={\panel{C}{Exchange rate against retention}}, xlabel={Memory retention $\alpha$}, ylabel={Observations per snapshot},
+  xmin=0.45, xmax=1.02, ymin=3, ymax=8.6, legend style={at={(0.50,-0.25)}, anchor=north, font=\scriptsize, fill=white, fill opacity=.85, text opacity=1}, legend cell align=left]
+\addplot[cK, thick] table[x=alpha, y=pred, col sep=comma] {figures/data/gs-exchange-curve.csv};
+\addlegendentry{$1+n_{\mathrm{eff}}(7,\alpha)$, no fit}
+\addplot[only marks, mark=*, mark size=2pt, cA] table[x=alpha, y=slice_dec, col sep=comma] {figures/data/gs-exchange.csv};
+\addlegendentry{fitted linear decoder}
+\addplot[only marks, mark=square*, mark size=2pt, cE] table[x=alpha, y=slice_rec, col sep=comma] {figures/data/gs-exchange.csv};
+\addlegendentry{trained receiver}
+\draw[cK!65,dotted] (axis cs:.7,3.2)--(axis cs:.7,7.65);
+\end{groupplot}
+\node[anchor=north,font=\footnotesize,align=center] at ([yshift=-2.35cm]group c3r1.south)
+ {$\alpha=0.7$: prediction 5.80\\decoder 5.78; receiver 5.27};
+\end{tikzpicture}

@@ -1,0 +1,42 @@
+\section{Further results on distilled students}\label{app:students}
+
+\paragraph{How cleared teaching reshapes the GRU state.}
+For each order we centre the B4 states across tables. We divide the pooled centred energy by the pooled uncentred energy, then average arms within seed. \Cref{tab:imprint} gives the table's share of the GRU state's mean-square magnitude after four blanks and the modes through which it discharges over sixteen blanks. Before adaptation the table accounts for $52.8\%$ of the state's magnitude, and intact teaching leaves it at $42.7\%$; clearing the teacher cuts it to $8.3\%$, and a donor teacher to $10.4\%$. The intact and label-trained students discharge through poles at $0.95$--$0.96$, within a degree of the real axis, and keep $0.89$--$0.93$ of the table's amplitude after eight blanks; cleared teaching pulls the poles inward to $0.687$ at $6.6^\circ$, and the students keep $0.295$ of the amplitude. At four blanks and $\eta=0.1$ these students still hold $4.17$ bits, because their remaining separations are large relative to the noise; when scaling by the current uncentred RMS, a table share $\rho$ acts like a centred noise multiplier $\eta/\sqrt{\rho}$, about $0.35$ here. In the pooled ten-arm study, as the noise multiplier grows from $0.1$ to $0.5$ on the uncentred scale, the state holds $4.17$, $3.62$, $2.92$ and $1.87$ bits, and $0.79$ bits at $1.0$; with the common offset removed it holds $3.07$--$4.25$ bits over the same range. In the update step itself, the prepared receiver holds pair distances ($0.99$ per blank), intact teaching keeps it there, and cleared teaching moves it toward contraction ($0.86$; \cref{tab:foldstretch}).
+
+\begin{table*}[t]
+\centering\small
+\caption{\textbf{Table imprint and discharge in the GRU students.} \emph{Imprint}: the table's share of the state's mean-square magnitude after four blanks (mean and 95\% interval over six seed means; $n$ counts students). Discharge over sixteen blanks: variance-weighted pole modulus $|\zeta|$ and angle $\psi$, the share of variance in angled modes, the largest modulus, and the table amplitude kept after eight blanks.}
+\label{tab:imprint}
+\begin{tabular}{@{}lrlrrrrr@{}}
+\toprule
+Arm & $n$ & Imprint (\%) & $|\zeta|$ & $\psi$ ($^\circ$) & Angled & Largest & Kept\\
+\midrule
+Before adaptation & 6 & 52.8 [47.8, 57.8] & 0.958 & 0.5 & 0.16 & 1.016 & 0.958\\
+\addlinespace[2pt]
+Intact teacher & 24 & 42.7 [39.9, 45.4] & 0.953 & 0.4 & 0.14 & 1.008 & 0.891 \\
+True labels & 6 & 45.0 [41.5, 48.6] & 0.959 & 0.3 & 0.09 & 1.010 & 0.925\\
+\addlinespace[2pt]
+Cleared teacher & 24 & 8.3 [5.4, 11.3] & 0.687 & 6.6 & 0.57 & 0.971 & 0.295 \\
+Donor teacher & 6 & 10.4 [8.5, 12.3] & 0.641 & 4.6 & 0.35 & 0.970 & 0.345\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Four further student families.}
+On the spreading-code source of \cref{sec:ladder}, ten seeds each of an LSTM, a KDA, a selective SSM and a transformer without positional encoding were distilled for $2{,}000$ updates from students prepared on single writes ($32$--$39\%$ per tag). An intact teacher raised them to $52.1\%$, $77.6\%$, $80.3\%$ and $80.2\%$ per tag; a cleared teacher left them at chance ($24.3$--$25.1\%$). Replaying all $256$ received tables across four address banks and $24$ write orders per bank after four writes and eight blanks (\cref{tab:fourfamily}), every cleared-teacher student keeps all $4.25$ available bits in its noiseless state, while the largest greedy-answer reading across seeds is $0.030$ bits (LSTM); KDA and the selective SSM give zero to numerical precision. At $\eta=0.1$ using each evaluated network's own uncentred RMS, the KDA and transformer recordings read $4.25$ bits, the LSTM $3.28$ and the selective SSM $0.34$; centring gives at least $4.24$ bits in every student. The selective SSM thus keeps every distinction, but its large common offset sets a noise amplitude that hides them on the uncentred scale (\cref{tab:fourfamily}).
+
+\begin{table*}[t]
+\centering\small
+\caption{\textbf{Four further families: the noiseless state keeps the whole table while cleared-teacher answers carry almost nothing.} Final states on the spreading source after eight blanks, bits about the table (ceiling $4.25$). \emph{Noiseless}: partition of the noiseless state, minimum over seeds. We average over $96$ public schedules (four address banks by $24$ orders). \emph{Noisy}: mean and range over seeds, with noise SD equal to $0.1$ times each evaluated network's RMS across all schedules and tables. \emph{Centred}: minimum over seeds after subtracting each schedule mean and allowing for one lost degree of freedom per schedule. \emph{Answers}: exact greedy-answer bits, maximum over seeds (cleared) or mean (intact).}
+\label{tab:fourfamily}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrlrrrlrr@{}}
+\toprule
+& \multicolumn{4}{c}{Teacher cleared} & \multicolumn{4}{c}{Teacher intact}\\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+Student & Noiseless & Noisy [range] & Centred & Ans.\ max & Noiseless & Noisy [range] & Centred & Ans.\ mean\\
+\midrule
+\csname @@input\endcsname tables/table-fourfamily.tex 
+\bottomrule
+\end{tabular}
+\end{table*}

@@ -1,0 +1,11 @@
+% Draw only between measured cells, at half-integer boundaries. Arguments are
+% the first x and y centre, the number of columns, and the number of rows.
+\newcommand{\echoCellGrid}[4]{%
+  \pgfmathtruncatemacro{\echoInteriorCols}{#3-1}%
+  \pgfmathtruncatemacro{\echoInteriorRows}{#4-1}%
+  \pgfplotsinvokeforeach{1,...,\echoInteriorCols}{%
+    \draw[gray!70, opacity=.55, line width=.26pt]
+      (axis cs:{#1+##1-.5},{#2-.5}) -- (axis cs:{#1+##1-.5},{#2+#4-.5});}%
+  \pgfplotsinvokeforeach{1,...,\echoInteriorRows}{%
+    \draw[gray!70, opacity=.55, line width=.26pt]
+      (axis cs:{#1-.5},{#2+##1-.5}) -- (axis cs:{#1+#3-.5},{#2+##1-.5});}}

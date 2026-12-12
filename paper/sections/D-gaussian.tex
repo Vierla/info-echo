@@ -1,0 +1,42 @@
+\section{Gaussian handover: protocols and full results}\label{app:gaussian}
+
+\paragraph{Design.}
+The protocol specifies four disjoint sets of $16{,}384$ sessions, for training the writer, training the receiver, fitting readouts and testing. The core grid crosses session lengths $N\in\{8,16\}$, retentions $\alpha\in\{0.5,0.7,0.9,1\}$, three writers (linear accumulator, GRU and LSTM) and ten seeds. The GRU and LSTM writers are trained to predict the session sign at every round and then frozen; an external multiplier $\alpha$ scales their carried state before each update. The receiver is a one-step network of $256$ ReLU units that sees the current round and the writer's state from the round before. Its hidden layer is trained on the current fact, trained on the writer's output, or left at random initialization; readouts for the session sign and for each earlier fact are fitted on held-out sessions. The archive contains aggregate evaluations. Session identifiers are unavailable for a retrospective overlap check. Evidence is reported as $E(p)=(\Phi^{-1}(p)/a)^2$ equivalent observations.
+
+\paragraph{Full results.}
+\Cref{tab:snapshotfull} gives the last round of all $24$ settings. The snapshot lifts accuracy from $68.2$--$68.4\%$ to $82.6$--$97.2\%$; averaged over the $24$ settings within each seed the gain is $23.8$ percentage points. A receiver whose hidden layer stays at initialization differs on average by $0.04$ points, and adding the writer's output changes mean accuracy by $0.001$. For the linear writer the slopes become $0.915$ with a free intercept (intercepts near $-0.06$), and $0.991$ and $0.994$ for the GRU and LSTM.
+
+\begin{table*}[t]
+\centering\footnotesize
+\caption{\textbf{The final-round snapshot in all $24$ settings} (ten seeds each). Session-sign accuracy (\%): current round alone (\emph{Raw}), snapshot, snapshot plus the writer's output (\emph{+ outcome}), and snapshot read by a receiver with an untrained hidden layer. Evidence (observations): \emph{Predicted} from \cref{prop:snapshot} (linear writer); \emph{Writer}, measured in the writer's state; \emph{Decoder}, a linear decoder fitted to the snapshot; \emph{Receiver}, the trained receiver. \emph{Slope}: through-origin slope of the receiver's gain on the writer's evidence across rounds.}
+\label{tab:snapshotfull}
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}lc S[table-format=2.1]S[table-format=2.1]S[table-format=2.1]S[table-format=2.1] S[table-format=2.2]S[table-format=2.2]S[table-format=2.2]S[table-format=2.2] S[table-format=1.3]@{}}
+\toprule
+& & \multicolumn{4}{c}{Accuracy (\%)} & \multicolumn{4}{c}{Evidence (observations)} & \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}
+Writer & $\alpha$ & {Raw} & {Snapshot} & {+ outcome} & {Untrained} & {Predicted} & {Writer} & {Decoder} & {Receiver} & {Slope}\\
+\midrule
+\csname @@input\endcsname tables/table-snapshot.tex 
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Sensitivity to the source and the receiver.}
+Across $27$ Gaussian environments that vary the signal amplitude and dimension, the retention, the tokens per round and the strength of the independent facts, a receiver of fixed size gains $0.40$--$0.99$ of the writer's evidence per unit, over horizons of $4$--$32$ rounds. The shortfall grows with the dimension of the state.
+
+\paragraph{Delay after the handover.}
+Six blanks after the handover, a receiver trained for that delay reaches $84.8\%$ session-sign accuracy, against $75.0\%$ for a frozen random body with the same readout budget; the paired gain is $9.7$ percentage points ($[8.1,11.3]$), and the difference in linear probe accuracy between the two training conditions is $0.4$ points. Training improves the use of delayed evidence more than its storage.
+
+\paragraph{When the writer teaches itself.}
+A writer can also be updated on its own outputs. When a writer is trained on its own outcome over three rounds of replay, its predictions of its own conclusion stay accurate while the evidence it holds about the original sessions falls from $5.61$ to $2.17$ observations, and its receiver's accuracy from $88.8\%$ to $77.1\%$; supervising the current fact instead raises the newest fact's accuracy from $58.1\%$ at the first iteration to $70.1\%$ at the third (frozen control, $58.9\%$ at the third) (\cref{fig:access}B). \Cref{fig:access}A compares protocols that supply the receiver with different access to the writer: methods given the true state reach $5.10$--$5.65$ observations, while an emulator that must infer the state from one round stays below one.
+
+\begin{figure*}[t]
+\centering
+\fitfig{figures/fig-access}
+\caption{\textbf{State access and repeated self-teaching.} \textbf{A}:~protocols grouped by what the receiver is given, in equivalent observations with 95\% intervals; \emph{SMT} labels the seeded-update protocols. \textbf{B}:~frozen (dashed) and self-updated (solid) writers over three replay iterations, under current-fact supervision (top) and outcome regression (bottom): writer evidence, receiver session accuracy and the newest unreplayed fact. Ten paired seeds, 95\% intervals.}
+\label{fig:access}
+\end{figure*}
+
+\paragraph{Bits and observations.}
+Evidence about $y$ grows without bound as observations accumulate, but information about a balanced sign saturates at one bit. At $N=8$ and $\alpha=0.7$ the linear snapshot carries $0.612$ bits about $y$ against $0.161$ for the current round alone. Substituting the trained receiver's mean test accuracy ($87.45\%$ before rounding to one decimal place) into $1-h_2(p)$ gives a plug-in estimate of $0.455$ bits for the population bound. This calculation does not give a confidence limit. We therefore report observations where the question is a decision about $y$, and bits where it is about the history.
